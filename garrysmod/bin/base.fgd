@@ -2850,8 +2850,8 @@
 @PointClass base(Targetname) size(-1 -1 0, 1 1 1) color(80 150 225) studio("models/editor/overlay_helper.mdl") sphere(fademindist) sphere(fademaxdist) overlay() = info_overlay :
 	"An entity that places an overlay on the world."
 [
-	material(material) : "Material"
-	sides(sidelist) : "Brush faces"
+	material(material) : "Material" : : "The material to overlay. It must be a decal shader material."
+	sides(sidelist) : "Brush faces" : : "Surfaces that this overlay should apply to."
 	RenderOrder(integer) : "Render Order" : 0 : "Higher values render after lower values. This value can be 0-3."
 	StartU(float) : "U Start" : "0.0" : "Start coordinates for the image X axis. Adjust to change position and scaling."
 	EndU(float) : "U End" : "1.0" : "End coordinates for the image X axis. Adjust to change position and scaling."
@@ -3817,6 +3817,7 @@
 		512: "[512] Damage Activates": 0
 		1024: "[1024] Use Activates (Otherwise, it will only move by inputs.)": 0
 		2048: "[2048] Starts locked" : 0
+		16384: "Non solid": 0
 	]
 	_minlight(float) : "Minimum Light Level" : : "The minimum level of ambient light that hits this brush."
 ]
@@ -4764,6 +4765,8 @@
 	input Multiply(float): "Multiply the counter by an amount and fire the OutValue output with the result."
 	input SetValue(float): "Set the counter to a new value and fire the OutValue output with the result."
 	input SetValueNoFire(float): "Set the counter to a new value without firing any outputs."
+	input SetMaxValueNoFire(integer): "Set the MaxValue without firing any outputs."
+	input SetMinValueNoFire(integer): "Set the MinValue without firing any outputs."
 	input Subtract(float): "Subtract an amount from the counter and fire the OutValue output with the result."
 	input SetHitMax(float): "Set the upper bound of the counter and fire the OutValue output with the current value."
 	input SetHitMin(float): "Set the lower bound of the counter and fire the OutValue output with the current value."
@@ -4773,6 +4776,8 @@
 	output OutValue(float) : "Fired when the counter value changes."
 	output OnHitMin(void) : "Fired when the counter value meets or goes below the min value. The counter must go back above the min value before the output will fire again."
 	output OnHitMax(void) : "Fired when the counter value meets or exceeds the max value. The counter must go below the max value before the output will fire again."
+	output OnChangedFromMin(void) : "Fired when the counter value changes from the minimum value."
+	output OnChangedFromMax(void) : "Fired when the counter value changes from the max value."
 	output OnGetValue(float) : "Fired in response to the GetValue input. Used for polling the counter when you don't want constant updates from the OutValue output."
 ]
 

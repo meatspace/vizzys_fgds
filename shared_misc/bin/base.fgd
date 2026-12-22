@@ -88,7 +88,7 @@
 		1 : "Yes"
 	]
 	
-	disableflashlight(choices) : "Disable flashlight" : 0 : "Used to disable flashlight,env_projectedtexture lighting and shadows on this entity." =
+	disableflashlight(choices) : "Disable flashlight" : 0 : "Used to disable flashlight, env_projectedtexture lighting and shadows on this entity." =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -2929,7 +2929,7 @@
 		1 : "Yes"
 	]
 	fogcolor(color255) : "Primary Fog Color" : "255 255 255" : "The Primary Color of the Fog in the Skybox."
-	fogcolor2(color255) : "Secondary Fog Color" : "255 255 255" : "The Secondary Color of the Fog in the Skybox that will be blended to"
+	fogcolor2(color255) : "Secondary Fog Color" : "255 255 255" : "The Secondary Color of the Fog in the Skybox that will be blended to."
 	fogdir(string) : "Primary Fog Direction" : "1 0 0"
 	fogstart(float) : "Fog Start" : "500.0" : "Distance at which the skybox fog should start."
 	fogend(float) : "Fog End" : "2000.0" : "Distance at which the skybox fog should be fully opaque."
