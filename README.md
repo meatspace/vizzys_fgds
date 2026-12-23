@@ -2,6 +2,16 @@
 
 .FGD's For Mapbase, Entropy Zero 2, Map Labs, Garrysmod/TTT, Half-life 2
 
+Whats enhanced about it?
+
+* No more blank icons.
+* Better Descriptions. Descriptions where none existed before.
+* Countless Typo Fixes.
+* New Entities. Forgotten Entities. Fixed Entities.
+* Countless Line/Sphere Helpers. (3d view guide lines)
+
+Install Instructions:
+
 <ins>Mapbase install:</ins> Click code, Download .zip, extract, copy & overwrite the `shared_misc` folder at:
 `steamapps\sourcemods\mapbase_shared\shared_misc`
 then add half-life2.fgd to Hammer config.
