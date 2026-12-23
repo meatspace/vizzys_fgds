@@ -3296,7 +3296,7 @@
 		3 : "Don't wait for a cue. (Attack immediately after rallying finish)"
 	]
 
-	RallySelectMethod(choices) : "Rally Point Selection Method" : 0 : "How NPCs will decide which rallypoint to move to." =
+	RallySelectMethod(choices) : "Rally Point Selection Method" : 0 : "How NPCs will decide which rally point to move to." =
 	[
 		0 : "Priority. If multiple tie for priority, then by Distance (default)"
 		1 : "Random"
@@ -3530,7 +3530,7 @@
 		2 : "Don't care"
 	]
 		
-	RequiredTime(float) : "Required Time"	  : "0" : "Duration of time that all the conditions must be true"
+	RequiredTime(float) : "Required Time" : "0" : "Duration of time that all the conditions must be true"
 	MinTimeout(float) : "Minimum time out"  : "0" : "Minimum time before OnConditionsTimeout is fired. 0 = never expire."
 	MaxTimeout(float) : "Maximum time out"  : "0" : "Maximum time before OnConditionsTimeout is fired. 0 = ignore (If you don't specify a Maximum timeout, conditions will time out at exactly Minimum Time Out. If you DO specify a Maximum time out, timeout will occur randomly between Minimum and Maximum time out values.)"
 	
