@@ -227,7 +227,7 @@
 
 @BaseClass = RenderFxChoices
 [
-	renderfx(choices) :"Render FX" : 0 =
+	renderfx(choices) : "Render FX" : 0 =
 	[
 		0: "Normal"
 		1: "Slow Pulse"
@@ -475,7 +475,7 @@
 		4 : "[4] Break on Pressure" : 0
 		512: "[512] Break immediately on Physics" : 0
 		1024: "[1024] Don't take physics damage" : 0
-		2048: "[2048] Don't allow bullet penetration (only for func_breakable, otherwise uncheck)": 0
+		2048: "[2048] Don't allow bullet penetration (only for func_breakable, otherwise uncheck)" : 0
 	]
 
 	propdata(choices) : "Prop Data" : 0 : "Set to the best approximation of the size and material of this entity's brushes. If set, it will override this entity's health and damage taken from various weapons. See the propdata.txt file in the scripts directory of your MOD to get a detailed list of what each entry specifies." =
@@ -647,7 +647,7 @@
 		16384 : "[16384] Ignore player push (Don't give way to player)" : 0
 	]
 
-	//initialidle(string) : "Initial Idle Activity" :: "Activity the NPC should use to idle until becomes alert"
+	//initialidle(string) : "Initial Idle Activity" : : "Activity the NPC should use to idle until becomes alert"
 	sleepstate(choices) : "Sleep State" : 0 : "Holds the NPC in stasis until specified condition. See also 'Wake Radius' and 'Wake Squad'." =
 	[
 		0 : "None (Immediately wake)"
@@ -1100,7 +1100,7 @@
 	[
 		1: "[1] Clients" : 1
 		2: "[2] NPCs" : 0
-		4: "[4] Pushables (Deprecated)": 0
+		4: "[4] Pushables (Deprecated)" : 0
 		8: "[8] VPhysics Objects" : 0
 		8192: "[8192] Items (weapons, items, projectiles)" : 0
 		16: "[16] Only player ally NPCs" : 0
@@ -1258,7 +1258,7 @@
 [
 	message(sound) : "Sound Name" : "" : "Name of the GameSound entry for the sound to play. Also supports direct .wav filenames."
 	health(integer) : "Volume" : 10 : "Sound volume, expressed as a range from 0 to 10, where 10 is the loudest."
-	preset(choices) :"Dynamic Presets" : 0 : "Various DSP (Digital Signal Processing) effects that can be applied." =
+	preset(choices) : "Dynamic Presets" : 0 : "Various DSP (Digital Signal Processing) effects that can be applied." =
 	[
 		0: "None"
 		1: "Huge Machine"
@@ -1310,10 +1310,10 @@
 	spawnflags(flags) =
 	[
 		1 : "[1] Play everywhere (Ignore Max Range, don't fade over distance. No effect on soundscripts)" : 0
-		16 : "[16] Start Silent": 1
-		32 : "[32] Is NOT Looped": 1
+		16 : "[16] Start Silent" : 1
+		32 : "[32] Is NOT Looped" : 1
 	]
-	soundflags(choices) :"Sound Flags" : 0 : "Additional options for your sound." =
+	soundflags(choices) : "Sound Flags" : 0 : "Additional options for your sound." =
 	[
 		0: "None"
 		128: "[128] Pause when game is paused"
@@ -1563,7 +1563,7 @@
 	WindSpeed(integer) : "Wind Speed" : 0 : "The strength of the wind."
 	SmokeMaterial(material) : "Particle material" : "particle/SmokeStack.vmt" : "Material of the smoke particles emitted by this stack."
 	twist(integer) : "Twist" : 0 : "The amount, in degrees per second, that the smoke particles twist around the origin."
-	roll(float)			: "Roll Speed": 0 : "Amount of roll in degrees per second."
+	roll(float)			: "Roll Speed" : 0 : "Amount of roll in degrees per second."
 	
 	rendercolor(color255) : "Base Color (R G B)" : "255 255 255"
 
@@ -2570,7 +2570,7 @@
 	"An entity that shoots models, or sprites, out of its origin."
 [
 	shootmodel(studio) : "Model" : "" : "Thing to shoot out. Can be a .mdl or a .vmt."
-	shootsounds(choices) :"Material Sound" : -1 : "Controls which sound the gib makes on impact." =
+	shootsounds(choices) : "Material Sound" : -1 : "Controls which sound the gib makes on impact." =
 	[
 		-1: "None"
 		0: "Glass"
@@ -2579,7 +2579,7 @@
 		3: "Flesh"
 		4: "Concrete"  
 	]
-	simulation(choices) :"Simulate" : 0 : "How the gibs from this gib shooter will be physically simulated." =
+	simulation(choices) : "Simulate" : 0 : "How the gibs from this gib shooter will be physically simulated." =
 	[
 		0: "Point (very cheap)"
 		1: "Physics"
@@ -2595,7 +2595,7 @@
 		4 : "[4] Strict remove after lifetime (needed if 'Gibs On Fire' is checked)" : 0
 	]
 
-	nogibshadows(choices) :"Disable Shadows on Gibs" : 0 =
+	nogibshadows(choices) : "Disable Shadows on Gibs" : 0 =
 	[
 		0: "No"
 		1: "Yes"
@@ -2609,7 +2609,7 @@
 	"An entity that creates gibs when it's within the influence of a helicopter's rotor wash."
 [
 	shootmodel(studio) : "Model" : "" : "Thing to shoot out.  Can be a .mdl or a .vmt."
-	shootsounds(choices) :"Material Sound" : -1 : "Controls which sound is made on impact." =
+	shootsounds(choices) : "Material Sound" : -1 : "Controls which sound is made on impact." =
 	[
 		-1: "None"
 		0: "Glass"
@@ -2618,7 +2618,7 @@
 		3: "Flesh"
 		4: "Concrete"  
 	]
-	simulation(choices) :"Simulate" : 0 =
+	simulation(choices) : "Simulate" : 0 =
 	[
 		0: "Point (very cheap)"
 		1: "Physics"
@@ -2654,7 +2654,7 @@
 		//"WebGibs" : "WebGibs"
 	]
 	
-	modeltype(choices) :"Model Type" : 0 : "The type of model to use." =
+	modeltype(choices) : "Model Type" : 0 : "The type of model to use." =
 	[
 		0: "Breakable Chunks"
 		1: "Specific Model"
@@ -4145,7 +4145,7 @@
 	pitch(integer) : "Pitch" : 0 : "The downward pitch of the light from the sun. 0 is horizontal, -90 is straight down."
 	_light(color255) : "Brightness and Color" : "255 255 255 200" : "The sunlight color. Last number is the brightness."
 	_ambient(color255) : "Ambient" : "255 255 255 20" : "Color and brightness of diffuse skylight."
-	_lightHDR(color255) : "BrightnessHDR" : "-1 -1 -1 1": "Color and brightness of this light when compiling in HDR mode. '-1 -1 -1 1' copies values from Brightness."
+	_lightHDR(color255) : "BrightnessHDR" : "-1 -1 -1 1" : "Color and brightness of this light when compiling in HDR mode. '-1 -1 -1 1' copies values from Brightness."
 	_lightscaleHDR(float) : "HDR Brightness Scale" : "1" : "Amount to scale the light by when compiling for HDR."
 	_ambientHDR(color255) : "Ambient Color and Brightness" : "-1 -1 -1 1"
 	_AmbientScaleHDR(float) : "HDR Ambient Brightness Scale" : "1" : "Amount to scale the ambient light by when compiling for HDR."
@@ -4634,8 +4634,8 @@
 	[
 		1: "[1] Don't move" : 0
 		32: "[32] Toggle" : 0
-		256: "[256] Touch Activates": 0
-		512: "[512] Damage Activates": 0
+		256: "[256] Touch Activates" : 0
+		512: "[512] Damage Activates" : 0
 		1024: "[1024] Use Activates" : 1
 		2048: "[2048] Starts locked" : 0
 		4096: "[4096] Sparks" : 0
@@ -4717,9 +4717,9 @@
 		32: "[32] Toggle (Disable Auto Return.)" : 0
 		64: "[64] X Axis Rotation" : 0
 		128: "[128] Y Axis Rotation" : 0
-		256: "[256] Touch Activates": 0
-		512: "[512] Damage Activates": 0
-		1024: "[1024] Use Activates (Otherwise, it will only move by inputs.)": 0
+		256: "[256] Touch Activates" : 0
+		512: "[512] Damage Activates" : 0
+		1024: "[1024] Use Activates (Otherwise, it will only move by inputs.)" : 0
 		2048: "[2048] Starts locked" : 0
 	]
 	_minlight(float) : "Minimum Light Level" : : "The minimum level of ambient light that hits this brush."
@@ -5081,7 +5081,7 @@
 		9 : "256x256"
 		10 : "512x512 (Use Sparingly.)" //added by vizzys
 	]
-	sides(sidelist) : "Brush faces": : "(Optional) Brushes faces to directly attach to the env_cubemap. Press Pick then click on faces in the 3D View to select them. Use CTRL while clicking to add or remove from the selection."
+	sides(sidelist) : "Brush faces" : : "(Optional) Brushes faces to directly attach to the env_cubemap. Press Pick then click on faces in the 3D View to select them. Use CTRL while clicking to add or remove from the selection."
 	
 	parallaxobb(target_destination) : "Cubemap Bounds" : : "MAPBASE VBSP ONLY: Optionally assigns this cubemap a bounding box for parallax correction (brush entity tied to parallax_obb). This means the cubemap reflection will move as the camera moves, similar to func_reflective_glass."
 ]
@@ -5257,11 +5257,11 @@
 		2: "[2] Follow Player (Look at the Player)" : 1
 		4: "[4] Freeze Player (Can still be teleported)" : 0
 		8: "[8] Infinite Hold Time (Until told to shut off via Disable)" : 0
-		16:"[16] Snap to goal angles (Instantly rotate to Look At target on Enable, otherwise smoothly glide to face target)" : 0
-		32:"[32] Make Player non-solid (While looking through this camera)" : 0
-		64:"[64] Interruptible by Player (Allow player to regain control by shooting, moving, etc. Freeze Player must be unchecked)" : 0
-		128:"[128] Set FOV" : 0
-		256:"[256] Allow fixed behavior (Can move without look target, removal stops softlock, etc.)" : 1
+		16: "[16] Snap to goal angles (Instantly rotate to Look At target on Enable, otherwise smoothly glide to face target)" : 0
+		32: "[32] Make Player non-solid (While looking through this camera)" : 0
+		64: "[64] Interruptible by Player (Allow player to regain control by shooting, moving, etc. Freeze Player must be unchecked)" : 0
+		128: "[128] Set FOV" : 0
+		256: "[256] Allow fixed behavior (Can move without look target, removal stops softlock, etc.)" : 1
 	]
 	
 	speed(float) : "Initial Speed" : "0" : "The starting speed that the camera moves at, if it's on a path track."
@@ -8597,20 +8597,20 @@
 	
 	InitialInteractions(choices) : "Interaction Override" : "" : "Overrides this prop's default interactions. If you want to combine them, enter each number with a space or comma in between. (e.g. '1 5 7')" =
 	[
-		"": "None"
-		"0": "0 : When punted: Stick to world (sawblades)"
-		"1": "1 : When punted: Break on impact (explosive barrels)"
-		"2": "2 : When punted: Paint surfaces (paint cans)"
-		"3": "3 : When punted: Impale (harpoons)"
-		"4": "4 : When punted: Don't spin"
-		"5": "5 : When punted: Spin on Z axis (sawblades, propellers)"
-		"6": "6 : When broken: Gas explosion (propane tanks, gas cans)"
-		"7": "7 : When punted: No damage on impact"
-		"8": "8 : Fire: Flammable"
-		"9": "9 : Fire: Explosive resistant (doesn't take damage from nearby explosions, only ignites, used in explosive barrels)"
-		"10": "10 : Fire: Ignite on half health (explosive barrels)"
+		"" : "None"
+		"0" : "0 : When punted: Stick to world (sawblades)"
+		"1" : "1 : When punted: Break on impact (explosive barrels)"
+		"2" : "2 : When punted: Paint surfaces (paint cans)"
+		"3" : "3 : When punted: Impale (harpoons)"
+		"4" : "4 : When punted: Don't spin"
+		"5" : "5 : When punted: Spin on Z axis (sawblades, propellers)"
+		"6" : "6 : When broken: Gas explosion (propane tanks, gas cans)"
+		"7" : "7 : When punted: No damage on impact"
+		"8" : "8 : Fire: Flammable"
+		"9" : "9 : Fire: Explosive resistant (doesn't take damage from nearby explosions, only ignites, used in explosive barrels)"
+		"10" : "10 : Fire: Ignite on half health (explosive barrels)"
 		//"11": "11 : Flare" // This is what prop_flare is for
-		"12": "12 : Allow player to hold directly overhead"
+		"12" : "12 : Allow player to hold directly overhead"
 	]
 	
 	preferredcarryangles(angle) : "Preferred Player-carry Angles" : "0" : "The angle which the object should orient to when the player picks it up with the Gravity Gun or +USE. Overrides the prop's own QC carry angles if it has any. '0' doesn't override the carry angles."
@@ -8909,7 +8909,7 @@
 //	spawnflags(flags) =
 //	[
 //		1 : "[1] Starts Open" : 0
-//		256:"[256] Use Only" : 0
+//		256: "[256] Use Only" : 0
 //	]
 //	movedir(angle) : "Move Direction (Pitch Yaw Roll)" : "0 0 0" : "The direction the water will move when it is told to 'Open'."
 //	WaveHeight(string) : "Wave Height" : "3.0"

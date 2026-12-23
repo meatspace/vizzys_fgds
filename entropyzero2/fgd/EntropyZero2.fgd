@@ -216,13 +216,13 @@
 	minspeed(float) : "Min ball speed" : "300.0" : "The minimum speed of balls that fly in the spawner"
 	maxspeed(float) : "Max ball speed" : "600.0" : "The maximum speed of balls that fly in the spawner"
 	ballradius(float) : "Ball radius" : "12.0" : "The size of the sprite and the collision. This is restricted within 1-12 units."
-	balltype(choices) : "Ball Type" : "Combine Energy Ball 1": "BUG: Does Nothing" =
+	balltype(choices) : "Ball Type" : "Combine Energy Ball 1" : "BUG: Does Nothing" =
 	[
 		0 : "Combine Energy Ball 1"
 		1 : "Combine Energy Ball 2"
 		2 : "Combine Energy Ball 3"
 	]
-	ballrespawntime(float) : "Ball Respawn Time" : "4.0f" : "The energy balls respawn time"
+	ballrespawntime(float) : "Ball Respawn Time" : "4.0" : "The energy balls respawn time"
 
 	input Enable(void) : "Enable spawning of combine balls"
 	input Disable(void) : "Disable spawning of combine balls"
@@ -1605,7 +1605,7 @@
 	
 	MissileModel(studio) : "Missile Model" : "models/weapons/w_missile.mdl"
 	LaunchSound(sound) : "Launch Sound" : "npc/waste_scanner/grenade_fire.wav"
-	FlySound(sound) :	"Fly Sound": "Missile.Accelerate"
+	FlySound(sound) :	"Fly Sound" : "Missile.Accelerate"
 
 	SmokeTrail(choices) : "Smoke Trail" : 1 = 
 	[
@@ -1769,7 +1769,7 @@
 	spawnrate(float) : "Spawn Rate (as percentage)" : "25" : "How dense the spore effect is. This percentage is not bound to 100, even values in the thousands are acceptable."
 ]
 
-@PointClass base(Targetname, Parentname, Targetname, EnableDisable) line(255 255 255, targetname, target) iconsprite("editor-ficool2/env_gunfire") = env_gunfire : "Gunfire Effect"
+@PointClass base(Targetname, Parentname, EnableDisable) line(255 255 255, targetname, target) iconsprite("editor-ficool2/env_gunfire") = env_gunfire : "Gunfire Effect"
 [
 	target(target_destination) : "Target" : "" : "Shoot at this target. REMEMBER - this is an effect only! It does not do damage!"
 
@@ -1851,7 +1851,7 @@
 	MaxSkyboxRefireTime(float) : "Max Refire Time" : "0" : "Max number of seconds before the cannister is refired. This will only work for cannisters placed in the skybox."
 	SkyboxCannisterCount(integer) : "Cannister count" : 1 : "Number of cannisters to fire in the skybox (0 means fire continuously, forever)."
 	Damage(float) : "Impact damage" : "150" : "Max damage the canister applies on impact"
-	DamageRadius(float) : "Impact damage radius": "750" : "Max radius of the impact damage for the canister"
+	DamageRadius(float) : "Impact damage radius" : "750" : "Max radius of the impact damage for the canister"
 	SmokeLifetime(float) : "Smoke Duration" : "30" : "Duration that the canister smokes.  -1 means always smoke."
 	LaunchPositionName(target_destination) : "Launch Position Name" : "" : "If the canister should launch to it's origin from another point within the world, this should specify an info_target at the launch origin."
 
@@ -2796,8 +2796,6 @@ GrenadeType(choices) : "Grenade Type" : "" =
 	input VehiclePunted(void) : "If !caller is the vehicle Alyx is riding, she complains about being punted with the Gravity Gun. This is automatically fired by vehicles, but you could also do it manually." //added by vizzys
 	input OutsideTransition(void) : "If the player is in the Scout Car and Always Transition is enabled, Alyx teleports into its passenger seat, instead of a nearby hint node."  //added by vizzys
 
-	// Outputs
-	output OnPlayerUse(void) : "Fires when a player +USEs Alyx"
 ]
 
 @PointClass base(Targetname, EnableDisable) iconsprite("vizzys-icons/ai_goal_operator") = ai_goal_operator : "Indicates items in the world that some NPCs may operate upon"
@@ -2806,7 +2804,7 @@ GrenadeType(choices) : "Grenade Type" : "" =
 
 	target(target_destination) : "Position entity" : "" : "Name of the entity that the NPC should move to in order to perform the operation."
 
-	contexttarget(target_destination) :"Context target" : "" : "(Optional) Name of an entity that the operator will use within context."
+	contexttarget(target_destination) : "Context target" : "" : "(Optional) Name of an entity that the operator will use within context."
 
 	state(choices) : "Initial State" : 0 : "Determines if the item can be used (not blocked or locked)" = 
 	[
@@ -3636,7 +3634,7 @@ GrenadeType(choices) : "Grenade Type" : "" =
 		1 : "Yes"
 	]
 	CustomMinTimeShots(float) : "Custom: Min time wait to shoot"	  : 2 : "Minimum duration of time after a burst of shooting before trying again"
-	CustomMaxTimeShots(float) : "Custom: Max time wait to shoot"	  : 4 : "Minimum duration of time after a burst of shooting before trying again"
+	CustomMaxTimeShots(float) : "Custom: Max time wait to shoot"	  : 4 : "Maximum duration of time after a burst of shooting before trying again"
 	CustomMinShots(integer) : "Custom: Min shots in a burst"	  : 1
 	CustomMaxShots(integer) : "Custom: Max shots in a burst"	  : 4
 	CustomOddsCover(integer) : "Custom: Odds cover on damage"	  : 25 : "If damaged, the chances react by taking immediate cover"
@@ -4366,7 +4364,7 @@ GrenadeType(choices) : "Grenade Type" : "" =
 	input DefaultCitizenType(integer) : "Sets the default citizen type."
 	input SetPlayerSquadAutosummon(bool) : "Sets player squad autosummon."
 	input SetLegacyFlashlight(bool) : "Sets legacy flashlight."
-	input SetStunstickPickupBehavior(bool) : "Sets stunstick pickup behavior."
+	input SetStunstickPickupBehavior(integer) : "Sets stunstick pickup behavior."
 	input SetAllowSPRespawn(bool) : "Sets SP respawning."
 ]
 
@@ -4439,7 +4437,7 @@ GrenadeType(choices) : "Grenade Type" : "" =
 	yawrange(string) : "Yaw range" : "180" : "How far tank can turn left or right."
 	yawtolerance(string) : "Yaw tolerance" : "15" : "Additional left-right range. If the gun tries to turn beyond Yaw range + Yaw tolerance, the gun will snap back to the maximum Yaw range."
 	pitchrate(string) : "Pitch rate" : "0" : "How fast tank can look up or down"
-	pitchrange(string) : "Pitch range" : "0" : "How fast tank can look up or down"
+	pitchrange(string) : "Pitch range" : "0" : "How far tank can look up or down"
 	pitchtolerance(string) : "Pitch tolerance" : "5" : "Additional up-down range. If the gun tries to turn beyond Pitch range + Pitch tolerance, the gun will snap back to the maximum Pitch range."
 	barrel(string) : "Barrel Length" : "0" : "Length of the tank barrel. If the target is closer than the barrel length, it won't aim at its target."
 	barrely(string) : "Barrel Horizontal" : "0" : "Position of the barrel, horizontally. Ignored if Gun Barrel Attachment is set."
@@ -4731,7 +4729,7 @@ GrenadeType(choices) : "Grenade Type" : "" =
 	fademindist(float) : "Start Fade Dist/Pixels" : -1 : "Distance at which the prop starts to fade (<0 = use fademaxdist). If 'Screen Space Fade' is selected, this represents the number of pixels wide covered by the prop when it starts to fade."
 	fademaxdist(float) : "End Fade Dist/Pixels" : 0 : "Maximum distance at which the prop is visible (0 = don't fade out). If 'Screen Space Fade' is selected, this represents the *minimum* number of pixels wide covered by the prop when it fades."
 	fadescale(float) : "Fade Scale" : 1 : "If you specify a fade in the worldspawn, or if the engine is running under dx7, then the engine will forcibly fade out props even if fademindist/fademaxdist isn't specified." +
-												 " This scale factor gives you some control over the fade. Using 0 here turns off the forcible fades." +
+	"This scale factor gives you some control over the fade. Using 0 here turns off the forcible fades."
 
 	spawnflags(Flags) =
 	[
@@ -4961,8 +4959,8 @@ GrenadeType(choices) : "Grenade Type" : "" =
 	
 	model(studio) : "Model" : "models/props_combine/health_charger001.mdl"
 	
-	Charge(integer) : "Juice" : 0 : "Overrides the amount of suit power this charger contains. Use 0 for the default charge, which is usually the maximum juice. Use -1 if you want the charger to start empty."
-	MaxCharge(integer) : "Max Juice" : 0 : "Overrides the maximum suit power this charger contains. Use 0 for the default charge, 75."
+	Charge(integer) : "Juice" : 0 : "Overrides the amount of health power this charger contains. Use 0 for the default charge, which is usually the maximum juice. Use -1 if you want the charger to start empty."
+	MaxCharge(integer) : "Max Juice" : 0 : "Overrides the maximum health power this charger contains. Use 0 for the default charge, 75."
 	SetIncrementValue(integer) : "Increment Health" : 0 : "How much charge should be given each 'increment', or each tenth-of-a-second interval in which the player is given health while using this charger. Juice is also decreased accordingly. Use 0 for the default increment, 1."
 	
 	// Inputs
@@ -4998,10 +4996,9 @@ GrenadeType(choices) : "Grenade Type" : "" =
 
 	// Inputs
 	input Recharge(void) : "Recharge to full"
-	input SetCharge(integer) : "Sets the *maximum* charge, refilling the charger in the process."
+	input SetCharge(float) : "Sets the *maximum* charge, refilling the charger in the process."
 	input SetChargeNoMax(float) : "Sets the charger's current juice without doing anything with the maximum."
 	input SetIncrementValue(integer) : "Sets the charger's increment value."
-	input SetCharge(float) : "Set charge and total charge to a specific amount." //added by vizzys
 
 	// Outputs
 	output OutRemainingCharge(float) : "Outputs this charger's remaining juice while used."
@@ -5061,7 +5058,7 @@ GrenadeType(choices) : "Grenade Type" : "" =
 	fademindist(float) : "Start Fade Dist/Pixels" : "-1" : "Distance at which the prop starts to fade (<0 = use fademaxdist). If 'Screen Space Fade' is selected, this represents the number of pixels wide covered by the prop when it starts to fade."
 	fademaxdist(float) : "End Fade Dist/Pixels" : "0" : "Maximum distance at which the prop is visible (0 = don't fade out). If 'Screen Space Fade' is selected, this represents the *minimum* number of pixels wide covered by the prop when it fades."
 	fadescale(float) : "Fade Scale" : "1" : "If you specify a fade in the worldspawn, or if the engine is running under dx7, then the engine will forcibly fade out props even if fademindist/fademaxdist isn't specified." +
-												 " This scale factor gives you some control over the fade. Using 0 here turns off the forcible fades." +
+	"This scale factor gives you some control over the fade. Using 0 here turns off the forcible fades." 
 ]
 
 @PointClass base(Weapon) studioprop("models/weapons/w_crowbar.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_crowbar : "Crowbar" []
@@ -5078,7 +5075,6 @@ GrenadeType(choices) : "Grenade Type" : "" =
 @PointClass base(Weapon) studioprop("models/weapons/w_bugbait.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_bugbait: "Bugbait" []
 @PointClass base(Weapon) studioprop("models/weapons/W_Alyx_Gun.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_alyxgun: "Alyx Vance's pistol." []
 @PointClass base(Weapon) studioprop("models/weapons/W_annabelle.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_annabelle: "Annabelle (Grigori's Shotgun)" []
-@PointClass base(Weapon) studioprop("models/weapons/w_slam.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_slam: "SLAM tripmine from HL2:MP.\n\nCome on and slam, and welcome to the jam!\nCome on and slam, if you wanna jam!" []
 @PointClass base(Weapon) studioprop("models/manhack.mdl") = weapon_manhacktoss: "Deployable Manhack" []
 
 // TODO: Move to its own FGD? Needs to access Weapon base class somehow
@@ -5103,13 +5099,13 @@ GrenadeType(choices) : "Grenade Type" : "" =
 	]
 
 	// New with EZ2
-	TripmineClass(choices) : "Tripmine class" : "CLASS_NONE": "Classification used to determine what this tripmine views as friendly. Only three classes have been added to the FGD as they are the ones I think will be useful, but if you turn smart edit off any valid CLASS will work." =
+	TripmineClass(choices) : "Tripmine class" : "CLASS_NONE" : "Classification used to determine what this tripmine views as friendly. Only three classes have been added to the FGD as they are the ones I think will be useful, but if you turn smart edit off any valid CLASS will work." =
 	[
 		"CLASS_NONE" : "CLASS_NONE - Rebel tripmines"
 		"CLASS_COMBINE" : "CLASS_COMBINE"
 		"CLASS_COMBINE_NEMESIS" : "CLASS_COMBINE_NEMESIS"
 	] 	
-	TripmineColor(color255) : "Tripmine Color" : "255, 192, 0, 64" : "Color of the tripmine laser. Combine lasers are 255, 55, 52. Rebel lasers are 255, 192, 0. Nemesis lasers are 0, 255, 255."
+	TripmineColor(color255) : "Tripmine Color" : "255 192 0 64" : "Color of the tripmine laser. Combine lasers are 255, 55, 52. Rebel lasers are 255, 192, 0. Nemesis lasers are 0, 255, 255."
 	
 	// Inputs
 	input Activate(void) : "Recharge to full"
