@@ -776,7 +776,6 @@
 		1 : "Yes"
 	]
 
-	model(studio) : "Override Model"
 	noglow(choices) : "Glowing Butt"	: 0 =
 	[
 		0 : "Glow"
@@ -5163,7 +5162,7 @@ GrenadeType(choices) : "Grenade Type" : "" =
 	input SetLinearForce(float) : "Linear force (0 disables)"
 
 	SetLinearForceAngles(angle) : "Direction of linear force (Pitch Yaw Roll (Y Z X))" : "0 0 0" : "Which way to push things."
-//	input SetLinearForceAngles(angle) : "Direction of linear force (Pitch Yaw Roll (Y Z X))"
+	input SetLinearForceAngles(angle) : "Direction of linear force (Pitch Yaw Roll (Y Z X))"
 
 	ParticleTrailMaterial(string) : "Particle Trail Material" : : "Name of a material to use for the particle trail, no name means no particle trail"
 	ParticleTrailLifetime(float) : "Particle Trail Lifetime" : 4 : "Lifetime of the particles to emit"
@@ -6013,28 +6012,6 @@ GrenadeType(choices) : "Grenade Type" : "" =
 	output OnDamagedByPlayer(void) : "Fired when the APC is damaged by the player."
 ]
 
-// --- EZ2
-@PointClass base(BaseDriveableVehicle) studioprop() = prop_vehicle_drivable_apc :
-	"Driveable studiomodel APC."
-[
-	model(studio) : "World model" : "models/vehicles/combine_apc.mdl"
-	vehiclescript(string) :	"Vehicle Script File" : "scripts/vehicles/drivable_apc.txt"
-
-	cannotmove(choices) : "Cannot Move" : 0 =
-	[
-		0 : "No"
-		1 : "Yes"
-	]
-
-	// Inputs
-	input DisableMove(void) : "Disable APC movement, machine gun and rockets only."
-	input EnableMove(void) : "Enable APC movement."
-	input ForcePlayerOut(void) : "Force the player out of the vehicle."
-	
-	// Outputs
-	output OnOverturned(void) : "Fired when the APC is overturned."
-	output OnObjectAttached(void) : "Fired when an object is attached to the APC."
-]
 
 @SolidClass base(Targetname, Origin, Angles, EnableDisable) line(255 0 0, targetname, target) = info_apc_missile_hint :
 	"Something that helps APC missiles guide. If the missile can hit the associated target entity"+
@@ -6602,6 +6579,10 @@ GrenadeType(choices) : "Grenade Type" : "" =
 	
 	input HeadlightOn(void) : "Turns on the headlight."
 	input HeadlightOff(void) : "Turns off the headlight."
+
+	// Outputs
+	output OnOverturned(void) : "Fired when the APC is overturned."
+	output OnObjectAttached(void) : "Fired when an object is attached to the APC."
 ]
 
 @BaseClass base(BaseNPC) = BaseFlora
@@ -6620,7 +6601,7 @@ GrenadeType(choices) : "Grenade Type" : "" =
 @NPCClass base(BaseFlora) studio("models/fungus.mdl") = npc_xenspore : "Xen Spore" []
 
 // Reverse engineered from Left 4 Dead 2 - new code, same functionality
-@PointClass base(Origin,Targetname) sphere() iconsprite("vizzys-icons/info_remarkable") = info_remarkable : "An object in the world such that characters seeing it will speak a TLK_REMARK concept"
+@PointClass base(Origin,Targetname) sphere(radius) iconsprite("vizzys-icons/info_remarkable") = info_remarkable : "An object in the world such that characters seeing it will speak a TLK_REMARK concept"
 [
 	contextsubject(string) : "Subject context" : "" : "Text to put in the SUBJECT context of the TLK_REMARK fired upon sighting this object." 
 	radius(string) : "Helper radius for Placement" : "500" : "Set a helper radius visual aid. Does not have any impact whatsoever. Actual radius is found in the talker scripts."

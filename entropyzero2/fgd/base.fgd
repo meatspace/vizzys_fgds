@@ -2343,7 +2343,7 @@
 	input TurnOff(void) : "Turn the fog off."
 	input SetColor(color255) : "Set the primary fog color."
 	input SetColorSecondary(color255) : "Set the secondary fog color."
-	input SetFarZ(integer): "Set the far clip plane distance."
+	input SetFarZ(float): "Set the far clip plane distance."
 	input SetAngles(string) : "Set the angles to use for the secondary fog direction."
 
 	input SetColorLerpTo(color255) : "Set the primary fog color."
@@ -2977,7 +2977,7 @@
 	input TurnOffFog(void) : "Turns the fog off."
 	input SetFogColor(color255) : "Sets the primary fog color."
 	input SetFogColorSecondary(color255) : "Sets the secondary fog color."
-	input SetFarZ(integer): "Sets the far clip plane distance."
+	input SetFarZ(float): "Sets the far clip plane distance."
 	input SetFogMaxDensity(float) : "0 to 1, set the fog's max density"  //added by vizzys
 	input SetSkyColor(color255) : "Sets the sky color."
 	
@@ -3240,11 +3240,11 @@
 	input Pause(void) : "Pause the timer."
 	input Resume(void) : "Resume the timer."
 	input SetTime(float) : "Set the timer to this value (in seconds)."
-	input AddTime(float) : "Add time to the timer (in seconds). Added time cannot excede the max timer length."
+	input AddTime(float) : "Add time to the timer (in seconds). Added time cannot exceed the max timer length."
 	input RemoveTime(float) : "Remove time from the timer (in seconds)."
 	input Restart(void) : "Restart the timer."
 	//input ShowInHUD(integer) : "Show this timer in the HUD (0 no, 1 Yes)."
-	input SetMaxTime(integer) : "Set the max timer length to this value (in seconds). The timer's time will never excede this value."
+	input SetMaxTime(float) : "Set the max timer length to this value (in seconds). The timer's time will never exceed this value."
 	input SetTimerCaption(string) : "Set the timer caption."
 	input SetProgressBarMaxSegments(integer) : "Set the progress bar's max segments."
 	input SetProgressBarOverride(integer) : "Set the progress bar's progress override."
@@ -3719,7 +3719,7 @@
 	cpoint18(target_destination) : "Control Point 18" : : "If set, control point 18 of the effect will be at this entity's location. If control point 17 is not set, this will be ignored."
 	cpoint19(target_destination) : "Control Point 19" : : "If set, control point 19 of the effect will be at this entity's location. If control point 18 is not set, this will be ignored."
 	cpoint20(target_destination) : "Control Point 20" : : "If set, control point 20 of the effect will be at this entity's location. If control point 19 is not set, this will be ignored."
-	cpoint21(target_destination) : "Control Point 21" : : "If set, control point 21 of the effect will be at this entity's location. If control point 10 is not set, this will be ignored."
+	cpoint21(target_destination) : "Control Point 21" : : "If set, control point 21 of the effect will be at this entity's location. If control point 20 is not set, this will be ignored."
 	cpoint22(target_destination) : "Control Point 22" : : "If set, control point 22 of the effect will be at this entity's location. If control point 21 is not set, this will be ignored."
 	cpoint23(target_destination) : "Control Point 23" : : "If set, control point 23 of the effect will be at this entity's location. If control point 22 is not set, this will be ignored."
 	cpoint24(target_destination) : "Control Point 24" : : "If set, control point 24 of the effect will be at this entity's location. If control point 23 is not set, this will be ignored."
@@ -3811,7 +3811,7 @@
 	cpoint18(origin) : "Control Point 18" : : "If set, control point 18 of the effect will be at this location. If control point 17 is not set, this will be ignored."
 	cpoint19(origin) : "Control Point 19" : : "If set, control point 19 of the effect will be at this location. If control point 18 is not set, this will be ignored."
 	cpoint20(origin) : "Control Point 20" : : "If set, control point 20 of the effect will be at this location. If control point 19 is not set, this will be ignored."
-	cpoint21(origin) : "Control Point 21" : : "If set, control point 21 of the effect will be at this location. If control point 10 is not set, this will be ignored."
+	cpoint21(origin) : "Control Point 21" : : "If set, control point 21 of the effect will be at this location. If control point 20 is not set, this will be ignored."
 	cpoint22(origin) : "Control Point 22" : : "If set, control point 22 of the effect will be at this location. If control point 21 is not set, this will be ignored."
 	cpoint23(origin) : "Control Point 23" : : "If set, control point 23 of the effect will be at this location. If control point 22 is not set, this will be ignored."
 	cpoint24(origin) : "Control Point 24" : : "If set, control point 24 of the effect will be at this location. If control point 23 is not set, this will be ignored."
@@ -4128,7 +4128,7 @@
 // Lights
 //
 //-------------------------------------------------------------------------
-@PointClass light() iconsprite("editor/light.vmt") base(Targetname, Light) sphere(_fifty_percent_distance) sphere(_zero_percent_distance) sphere(_hardfalloff) sphere(_distance) = light :
+@PointClass light() iconsprite("editor/light.vmt") base(Targetname, Light) sphere(_fifty_percent_distance) sphere(_zero_percent_distance) sphere(_distance) = light :
 	"An invisible omnidirectional lightsource."
 [
 	target(target_destination) : "Entity To Point At" : : "The name of an entity in the map that the spotlight will point at. This will override the spotlight's angles."
@@ -4149,11 +4149,10 @@
 	_lightscaleHDR(float) : "HDR Brightness Scale" : "1" : "Amount to scale the light by when compiling for HDR."
 	_ambientHDR(color255) : "Ambient Color and Brightness" : "-1 -1 -1 1"
 	_AmbientScaleHDR(float) : "HDR Ambient Brightness Scale" : "1" : "Amount to scale the ambient light by when compiling for HDR."
-	pitch(integer) : "Pitch" : 0 : "The downward pitch of the light from the sun. 0 is horizontal, -90 is straight down."
 	SunSpreadAngle(float) : "Sun Spread Angle" : "0" : "The angular extent of the sun for casting soft shadows. Higher numbers are more diffuse. 0.5 is a good starting value. 3 for cloudy skies."
 ]
 
-@PointClass base(Targetname, Angles, Light) lightprop("models/editor/spot.mdl") lightcone() sphere(_fifty_percent_distance) sphere(_zero_percent_distance) sphere(_hardfalloff) sphere(_distance) line(0 128 0, targetname, target) = light_spot :
+@PointClass base(Targetname, Angles, Light) lightprop("models/editor/spot.mdl") lightcone() sphere(_fifty_percent_distance) sphere(_zero_percent_distance) sphere(_distance) line(0 128 0, targetname, target) = light_spot :
 	"An invisible and directional spotlight."
 [
 	target(target_destination) : "Entity to point at" : : "The name of an entity in the map that the spotlight will point at. This will override the spotlight's angles."
@@ -4211,8 +4210,8 @@
 	input spotlight_radius(float) : "Set the radius of the spotlight at the end point."
 	input style(integer) : "Change the lightstyle (see Appearance field for possible values)."
 
-	input TurnOn(void) : "Turn the light off."
-	input TurnOff(void) : "Turn the light on."
+	input TurnOn(void) : "Turn the light on."
+	input TurnOff(void) : "Turn the light off."
 	input Toggle(void) : "Toggle the light on/off."
 ]
 
@@ -5284,7 +5283,7 @@
 	input SetFOV(float) : "Set the player's FOV when using the camera."	
 	input SetFOVRate(float) : "Set how quickly the FOV should be set."
 	input SetTrackSpeed(float) : "Set the cameras track speed. TODO check: Might be hardcoded at 40 making this input useless?"	
-	input SetTargetAttachment(float) : "Set the camera to focus on the specified attachment."
+	input SetTargetAttachment(string) : "Set the camera to focus on the specified attachment."
 
 	// Outputs
 	output OnEndFollow(void) : "Fired when the point_viewcontrol deactivates, due to the Disable input being received, the Entity to Look At being destroyed, or the Hold Time expiring."
@@ -5354,7 +5353,7 @@
 	output OnNotEqualTo(float) : "Fired when the input value is different from the compare value. Sends the input value as data." 
 	output OnGreaterThan(float) : "Fired when the input value is greater than the compare value. Sends the input value as data."
 	output OnGreaterThanOrEqualTo(float) : "Fired when the input value is greater than or equal to the compare value. Sends the input value as data."
-	output OnLessThanOrEqualTo(float) : "Fired when the input value is greater than or equal to the compare value. Sends the input value as data."
+	output OnLessThanOrEqualTo(float) : "Fired when the input value is less than or equal to the compare value. Sends the input value as data."
 ]
 
 @PointClass base(Targetname, ColorCoding) iconsprite("editor/logic_branch.vmt") = logic_branch :
@@ -5510,7 +5509,7 @@
 
 	// Outputs
 	output OnEqual(string) : "Fires if the compared value is equal to all of our inputs. Passes the compared value."
-	output OnNotEqual(string) : "Fires if the compared value is equal to all of our inputs. Passes the violator."
+	output OnNotEqual(string) : "Fires if the compared value is NOT equal to all of our inputs. Passes the violator."
 ]
 
 // Mapbase - Taken directly from Portal 2 base FGD.
@@ -5713,7 +5712,7 @@
 	]
 
 	// Inputs
-	input RefireTime(integer) : "Set a new Refire Interval."
+	input RefireTime(float) : "Set a new Refire Interval."
 	input ResetTimer(void) : "Reset the timer. It will fire after the Refire Interval expires."
 	input FireTimer(void) : "Force the timer to fire immediately."
 	input Enable(void) : "Enable the timer."
@@ -5865,7 +5864,7 @@
 	spawnflags(flags) = 
 	[
 		1 : "[1] Ignore out of range input values (Completely ignore inputs outside the min/max range)" : 1
-		2 : "[2] Clamp output to output range (If input is outside min/max output the min/max value instead of going outside it)" : 2
+		2 : "[2] Clamp output to output range (If input is outside min/max output the min/max value instead of going outside it)" : 1
 	]
 
 	in1(integer) : "Minimum Valid Input Value" : 0 : "Input values below this value will be ignored."
@@ -6035,7 +6034,7 @@
 	
 	// Inputs
 	input Enable(void) : "Enable the entity"
-	input Disable(void) : "Enable the entity"
+	input Disable(void) : "Disable the entity"
 ]
 
 @PointClass base(Targetname) iconsprite("editor/logic_playmovie.vmt") = logic_playmovie : "Plays a movie and allows for various playback options"
@@ -6342,7 +6341,7 @@
 	// Inputs
 	input ClampValue(string) : "Clamps the specified value. Can be an integer, a float, or a vector."
 	input SetMax(string) : "Sets the max value. Can be an integer, a float, or a vector."
-	input SetMin(string) : "Sets the max value. Can be an integer, a float, or a vector."
+	input SetMin(string) : "Sets the min value. Can be an integer, a float, or a vector."
 	
 	// Outputs
 	output OutValue(string) : "Outputs the clamped value."
@@ -9148,7 +9147,7 @@
 	newtarget(target_destination) : "New Target Entity" : : "The entity to tell the tanktrain_ai to target."
 ]
 
-@PointClass base(Targetname) iconsprite("editor/tanktrain_ai.vmt") line(255 255 255, targetname, target) = tanktrain_ai : 
+@PointClass base(Targetname) iconsprite("editor/tanktrain_ai.vmt") line(255 255 255, targetname, TargetEntity) = tanktrain_ai : 
 	"Train chase AI"			// NEEDHELP
 [
 	TargetEntity(target_destination) : "Target" :  : "The entity that the train should move towards."
@@ -9443,7 +9442,7 @@
 						"so it will be 0 when the entity is on the point, and 1 when the entity is at the edge of the radius."
 ]
 
-@SolidClass base(Trigger)  line(255 255 255, targetname, filtername) line(255 255 0, targetname, target) line(0 255 0, target, landmark) = trigger_teleport : 
+@SolidClass base(Trigger) line(255 255 255, targetname, filtername) line(255 255 0, targetname, target) line(0 255 0, target, landmark) = trigger_teleport : 
 	"A trigger volume that teleports entities that touch it. Entities are teleported to the Remote Destination, and have their angles "+
 	"set to that of the Remote Destination's. If a Local Destination Landmark is specified, teleported entities are offset from the target "+
 	"by their initial offset from the landmark, and their angles are left alone."
@@ -10094,7 +10093,7 @@
 [
 	distance(float)				: "Distance" : "10000" : "Height above the player where the projection originates from."
 	fov(float)					: "FOV" : "5.0" : "This is the field of view that the sunlight casts in. Use lower values to simulate a more distant sun and sharper shadows."
-	nearz(float)				: "NearZ" : "512" : "Distance from the player where the near Z plane is. Anything closer to the projection origin"
+	nearz(float)				: "NearZ" : "512" : "Distance from the player where the near Z plane is. Anything closer to the projection origin is clipped."
 	northoffset(float)			: "North Offset" : "200" : "This offsets the from the player position where the sun is attached. (???)"	
 	
 	eastoffset(float)			: "X Offset" : "0" : "X/East offset the from the player position."	
