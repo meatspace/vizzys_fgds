@@ -4022,8 +4022,8 @@ GrenadeType(choices) : "Grenade Type" : "" =
 	]
 		
 	RequiredTime(float) : "Required Time" : "0" : "Duration of time that all the conditions must be true"
-	MinTimeout(float) : "Minimum time out"  : "0" : "Minimum time before OnConditionsTimeout is fired. 0 = never expire."
-	MaxTimeout(float) : "Maximum time out"  : "0" : "Maximum time before OnConditionsTimeout is fired. 0 = ignore (If you don't specify a Maximum timeout, conditions will time out at exactly Minimum Time Out. If you DO specify a Maximum time out, timeout will occur randomly between Minimum and Maximum time out values.)"
+	MinTimeout(float) : "Minimum time out" : "0" : "Minimum time before OnConditionsTimeout is fired. 0 = never expire."
+	MaxTimeout(float) : "Maximum time out" : "0" : "Maximum time before OnConditionsTimeout is fired. 0 = ignore (If you don't specify a Maximum timeout, conditions will time out at exactly Minimum Time Out. If you DO specify a Maximum time out, timeout will occur randomly between Minimum and Maximum time out values.)"
 	
 	ActorSeePlayer(choices) : "Actor Sees Player" : 2 =
 	[
@@ -6520,13 +6520,8 @@ GrenadeType(choices) : "Grenade Type" : "" =
 @PointClass base(Weapon) studio("models/weapons/w_pulsepistol.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_pulsepistol : "Kinetic Pistol" []
 @PointClass base(Weapon) studio("models/weapons/w_flaregun.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_displacer_pistol : "Displacer Pistol" []
 @PointClass base(Weapon) studio("models/weapons/w_slam.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_slam : "SLAM" []
-@NPCClass base(BaseNPC) studio("models/weapons/w_slam.mdl") sphere(fademindist) sphere(fademaxdist) = npc_satchel : "Active Remote SLAM"
-@PointClass base(Weapon) studio("models/weapons/w_irifle.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_ar2_proto : "AR2 (Pulse Rifle) Prototype" []
+@NPCClass base(BaseNPC) studio("models/weapons/w_slam.mdl") sphere(fademindist) sphere(fademaxdist) = npc_satchel : "Active Remote SLAM" []
 @PointClass base(Weapon) studio("models/weapons/w_arbeit_shotgun.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_arbeit_shotgun : "Arbeit Shotgun" []
-@PointClass base(Weapon) studio("models/weapons/w_shotgun.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_flechette_shotgun : "Flechette Shotgun" []
-@PointClass base(Weapon) studio("models/weapons/w_frag.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_stasis_grenade : "Zero Entropy (Stasis) Grenade" []
-@PointClass base(Weapon) studio("models/weapons/w_oicw.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_oicw : "OICW" []
-
 
 [
 	IsAttached(choices) : "Is Attached" : 0 =
@@ -6551,12 +6546,14 @@ GrenadeType(choices) : "Grenade Type" : "" =
 
 @PointClass base(Weapon) studio("models/weapons/w_mp5k.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_smg2 : "SMG2" []
 @PointClass base(Weapon) studio("models/weapons/w_xengrenade.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_hopwire : "Xen Grenade" []
-@PointClass base(Weapon) studio("models/weapons/w_xengrenade.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_endgame : "Ending Xen Grenade" 
-
+@PointClass base(Weapon) studio("models/weapons/w_xengrenade.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_endgame : "Ending Xen Grenade"  []
 [
 	output OnEndGame(void) : "Fired when the endgame Xen Relay Grenade is thrown."
 ]
-
+@PointClass base(Weapon) studio("models/weapons/w_irifle.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_ar2_proto : "AR2 (Pulse Rifle) Prototype" []
+@PointClass base(Weapon) studio("models/weapons/w_shotgun.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_flechette_shotgun : "Flechette Shotgun" []
+@PointClass base(Weapon) studio("models/weapons/w_frag.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_stasis_grenade : "Zero Entropy (Stasis) Grenade" []
+@PointClass base(Weapon) studio("models/weapons/w_oicw.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_oicw : "OICW" []
 // New items for EZ2
 @PointClass base(Item) studioprop() = item_hopwire_holder : "Xen Grenade Holder"
 [
