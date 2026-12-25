@@ -3509,7 +3509,7 @@
 	]
 	
 	// Inputs
-	input FindEntity(void) : "Find an entity that meets the specified criteria.  Will fire OutEntity if found and pass the entity as !Caller."
+	input FindEntity(void) : "Find an entity that meets the specified criteria.  Will fire OnFoundEntity if found and pass the entity as !Caller."
 
 	// Outputs
 	output OnFoundEntity(void) : "Fired when FindEntity is input and an entity was found. Passes the found entity as !Caller."
@@ -4099,7 +4099,7 @@
 
 @PointClass wirebox(mins, maxs) base(info_node_link_controller) iconsprite("vizzys-icons/info_template_link_controller") line(255 255 255, targetname, ReferenceTemplate) = info_template_link_controller :
 	"An entity that controls all connections between nodes that intersect the controller's volume. "+
-	"This allows for mass enabling/disabling of all node connections through a volume.\n\n"+
+	"This allows for mass enabling/disabling of all node connections through a volume."+
 	"NOTE: Due to the way this works, using info_node_link_logic may cause several identical instances of the outputs to be fired instead of one. One way to remedy this by passing your action through a relay with fast refire disabled."
 [
 	ReferenceTemplate(target_destination) : "Reference Template" : : "The point_template whose first template would be used as a reference for all of this controller's links. The first template MUST be info_node_link or an entity derived from it, like info_node_link_filtered."
@@ -6213,9 +6213,9 @@
 	input SetDevLvl(integer) : "Sets the level developer messages should appear at."
 	input SetMsgColor(color255) : "Sets the color of standard messages."
 	input SetWarningColor(color255) : "Sets the color of warning messages."
-	input SetNewLineNotAuto(bool) : "Enables or disables this logic_console's ability to append \n to each message."
-	input NewLine(void) : "Manually sends \n."
-	input DevNewLine(void) : "Manually sends \n in the specified developer level."
+	input SetNewLineNotAuto(bool) : "Enables or disables this logic_console's ability to append to each message."
+	input NewLine(void) : "Manually sends in the new line."
+	input DevNewLine(void) : "Manually sends in the specified developer level."
 	input ClearConsole(void) : "Clears the console of all output."
 	
 	// No way, you wacko!
@@ -6291,7 +6291,7 @@
 	"Use the target and key name options if you want to store a specific target and/or keyvalue. " +
 	"Use the 'Test' input to look for the key within the target's datadesc. " +
 	"The 'OutValue' output will fire with the keyfield's value if it is found." +
-	"\n\nPlease note that some keyvalues do not work with this entity. (most do though, so don't worry about it)"
+	"Please note that some keyvalues do not work with this entity. (most do though, so don't worry about it)"
 [
 	// Keys
 	target(target_destination) : "Target Entity" : : "The entity with the key to measure."
@@ -7148,7 +7148,7 @@
 
 @BaseClass base(Targetname) = BaseFilter
 [
-	Negated(choices) : "Filter mode" : "Allow entities that match criteria" : "If set to Allow, only entities who match the criteria will pass the filter. "+
+	Negated(choices) : "Filter mode" : 0 : "If set to Allow, only entities who match the criteria will pass the filter. "+
 		"If set to Disallow, only entities who do NOT match the criteria will pass the filter." =
 	[
 		0 : "Allow entities that match criteria"
@@ -7768,7 +7768,7 @@
 
 	// Inputs
 	input Teleport(void) : "Teleport the target entity."
-	input TeleportEntity(target_destination) : "Teleport the output parameter box entity."
+	input TeleportEntity(target_destination) : "Teleport the entity specified in the parameter box."
 	input TeleportToCurrentPos(void) : "Teleport to the current position."
 ]
 
@@ -8141,7 +8141,7 @@
 [
 	addlength(float) : "Additional Length" : "0" : "Add (or subtract) this amount to the rest length of the rope."
 	minlength(float) : "Minimum Length" : "0" : "If the constraint is not rigid, this is the minimum length it can be."
-	attachpoint(vecline) : "Attached object 2 point" : "The position the rope attaches to object 2"
+	attachpoint(vecline) : "Attached object 2 point" : : "The position the rope attaches to object 2"
 	spawnflags(flags) =
 	[
 		1: "[1] No Collision until break" : 1
@@ -8683,7 +8683,7 @@
 	input DisableMotion(void) : "Disable physics motion/collision response."
 	input FadeAndRemove(float) : "Fade out then remove (kill) self. Parameter override = duration of fade"
 	input EnableScent(void) : "Start emitting scents that will attract predators to this ragdoll."
-	input DisableScent(void) : "Start emitting scents that will attract predators to this ragdoll."
+	input DisableScent(void) : "Stop emitting scents that will attract predators to this ragdoll."
 	input AddToLRU(void) : "Adds the ragdoll to the cleanup list (ragdoll will fade out when it's the least recently used)"
 	input RemoveFromLRU(void) : "Removes the ragdoll from the cleanup list, allowing it to exist indefinitely"
 	
@@ -9356,8 +9356,8 @@
 	]
 	
 	target(target_destination) : "Look Target" : : "The name of the entity to be looked at."
-	LookTime(string) : "LookTime" : "0.5" : "The time, in seconds, that the player must look at the target before firing the output. Resets if player leaves trigger, or looks outside the Field of View threshold."
-	FieldOfView(string) : "FieldOfView" : "0.9" : "How close the player has to be looking at the target. 1.0 = perfectly straight ahead\n 0.0 = +/- 90 degrees\n -1.0 = all directions. This is actually cos(angle)."
+	LookTime(float) : "LookTime" : "0.5" : "The time, in seconds, that the player must look at the target before firing the output. Resets if player leaves trigger, or looks outside the Field of View threshold."
+	FieldOfView(float) : "FieldOfView" : "0.9" : "How close the player has to be looking at the target. 1.0 = perfectly straight ahead\n 0.0 = +/- 90 degrees\n -1.0 = all directions. This is actually cos(angle)."
 	Timeout(float) : "Timeout" : "0" : "The time, in seconds, to wait after player enters the trigger before firing the OnTimeout output, 0 = never."
 	
 	UseLOS(choices) : "Require LOS" : 0 : "If enabled, the player must have full LOS to the target entity in order to count as ''looking''." =
@@ -9687,10 +9687,10 @@
 	input SetMeasureType(integer) : "Sets the measurement type."
 	input SetMeasureAttachment(string) : "Sets the measurement attachment."
 	input ShouldOutputPosition(bool) : "Sets whether we are allowed to fire position outputs while this entity is active."
-	input GetPosition(void) : "Initiates a single measurement with the current settings, only firing OutPosition and OutAngles without moving anything. (it doesn't need a target to be available)\n"+
-								"This input ignores the 'Fire position outputs' keyvalue and instead repurposes it to modify who the outputs' activator should be.\n"+
-								"If 'Fire position outputs' is enabled, the target will be used as the activator if it is available.\n"+
-								"If 'Fire position outputs' is disabled, the activator that fired GetPosition will be used instead."
+	input GetPosition(void) : "Initiates a single measurement with the current settings, only firing OutPosition and OutAngles without moving anything. (it doesn't need a target to be available)"+
+	"This input ignores the 'Fire position outputs' keyvalue and instead repurposes it to modify who the outputs' activator should be."+
+	"If 'Fire position outputs' is enabled, the target will be used as the activator if it is available."+
+	"If 'Fire position outputs' is disabled, the activator that fired GetPosition will be used instead."
 	input Enable(void) : "Enable the logic_measure_movement."
 	input Disable(void) : "Disable the logic_measure_movement."
 	
@@ -9708,9 +9708,9 @@
 	Target(target_destination) : "Entity to Move" : "" : "This entity will be mirrored across the motions of Entity to Measure. (Movement target)"
 	TargetReference(target_destination) : "Movement Reference" : "" : "The Entity to Move will be mirrored relative to this entity. (Mirror target)"
 	input SetTarget(target_destination) : "Set the Target Entity."									//added by vizzys
-	input SetMirrorTarget(string) : "Set the Mirror Target Entity."			//added by vizzys
-	input SetRemoteTarget(string) : "Set the Remote Target Entity."		//added by vizzys
-	input SetMirrorRelative(string) : "Set the Mirror Relative Entity."	//added by vizzys
+	input SetMirrorTarget(target_destination) : "Set the Mirror Target Entity."			//added by vizzys
+	input SetRemoteTarget(target_destination) : "Set the Remote Target Entity."		//added by vizzys
+	input SetMirrorRelative(target_destination) : "Set the Mirror Relative Entity."	//added by vizzys
 ]
 
 @PointClass base(logic_measure_movement, Angles) sphere(TraceDistance) iconsprite("vizzys-icons/logic_measure_direction") = logic_measure_direction :

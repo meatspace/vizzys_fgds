@@ -2316,7 +2316,7 @@
 	input TurnOff(void) : "Turn the fog off."
 	input SetColor(color255) : "Set the primary fog color."
 	input SetColorSecondary(color255) : "Set the secondary fog color."
-	input SetFarZ(integer): "Set the far clip plane distance."
+	input SetFarZ(float): "Set the far clip plane distance."
 	input SetAngles(string) : "Set the angles to use for the secondary fog direction."
 
 	input SetColorLerpTo(color255) : "Set the primary fog color."
@@ -2951,7 +2951,7 @@
 	input TurnOffFog(void) : "Turns the fog off."
 	input SetFogColor(color255) : "Sets the primary fog color."
 	input SetFogColorSecondary(color255) : "Sets the secondary fog color."
-	input SetFarZ(integer): "Sets the far clip plane distance."
+	input SetFarZ(float): "Sets the far clip plane distance."
 	input SetFogMaxDensity(float) : "0 to 1, set the fog's max density"  //added by vizzys
 	input SetSkyColor(color255) : "Sets the sky color."
 	
@@ -3215,11 +3215,11 @@
 	input Pause(void) : "Pause the timer."
 	input Resume(void) : "Resume the timer."
 	input SetTime(float) : "Set the timer to this value (in seconds)."
-	input AddTime(float) : "Add time to the timer (in seconds). Added time cannot excede the max timer length."
+	input AddTime(float) : "Add time to the timer (in seconds). Added time cannot exceed the max timer length."
 	input RemoveTime(float) : "Remove time from the timer (in seconds)."
 	input Restart(void) : "Restart the timer."
 	//input ShowInHUD(integer) : "Show this timer in the HUD (0 no, 1 Yes)."
-	input SetMaxTime(integer) : "Set the max timer length to this value (in seconds). The timer's time will never excede this value."
+	input SetMaxTime(float) : "Set the max timer length to this value (in seconds). The timer's time will never exceed this value."
 	input SetTimerCaption(string) : "Set the timer caption."
 	input SetProgressBarMaxSegments(integer) : "Set the progress bar's max segments."
 	input SetProgressBarOverride(integer) : "Set the progress bar's progress override."
@@ -3484,7 +3484,7 @@
 	]
 	
 	// Inputs
-	input FindEntity(void) : "Find an entity that meets the specified criteria.  Will fire OutEntity if found and pass the entity as !Caller."
+	input FindEntity(void) : "Find an entity that meets the specified criteria.  Will fire OnFoundEntity if found and pass the entity as !Caller."
 
 	// Outputs
 	output OnFoundEntity(void) : "Fired when FindEntity is input and an entity was found. Passes the found entity as !Caller."
@@ -3694,7 +3694,7 @@
 	cpoint18(target_destination) : "Control Point 18" : : "If set, control point 18 of the effect will be at this entity's location. If control point 17 is not set, this will be ignored."
 	cpoint19(target_destination) : "Control Point 19" : : "If set, control point 19 of the effect will be at this entity's location. If control point 18 is not set, this will be ignored."
 	cpoint20(target_destination) : "Control Point 20" : : "If set, control point 20 of the effect will be at this entity's location. If control point 19 is not set, this will be ignored."
-	cpoint21(target_destination) : "Control Point 21" : : "If set, control point 21 of the effect will be at this entity's location. If control point 10 is not set, this will be ignored."
+	cpoint21(target_destination) : "Control Point 21" : : "If set, control point 21 of the effect will be at this entity's location. If control point 20 is not set, this will be ignored."
 	cpoint22(target_destination) : "Control Point 22" : : "If set, control point 22 of the effect will be at this entity's location. If control point 21 is not set, this will be ignored."
 	cpoint23(target_destination) : "Control Point 23" : : "If set, control point 23 of the effect will be at this entity's location. If control point 22 is not set, this will be ignored."
 	cpoint24(target_destination) : "Control Point 24" : : "If set, control point 24 of the effect will be at this entity's location. If control point 23 is not set, this will be ignored."
@@ -3786,7 +3786,7 @@
 	cpoint18(origin) : "Control Point 18" : : "If set, control point 18 of the effect will be at this location. If control point 17 is not set, this will be ignored."
 	cpoint19(origin) : "Control Point 19" : : "If set, control point 19 of the effect will be at this location. If control point 18 is not set, this will be ignored."
 	cpoint20(origin) : "Control Point 20" : : "If set, control point 20 of the effect will be at this location. If control point 19 is not set, this will be ignored."
-	cpoint21(origin) : "Control Point 21" : : "If set, control point 21 of the effect will be at this location. If control point 10 is not set, this will be ignored."
+	cpoint21(origin) : "Control Point 21" : : "If set, control point 21 of the effect will be at this location. If control point 20 is not set, this will be ignored."
 	cpoint22(origin) : "Control Point 22" : : "If set, control point 22 of the effect will be at this location. If control point 21 is not set, this will be ignored."
 	cpoint23(origin) : "Control Point 23" : : "If set, control point 23 of the effect will be at this location. If control point 22 is not set, this will be ignored."
 	cpoint24(origin) : "Control Point 24" : : "If set, control point 24 of the effect will be at this location. If control point 23 is not set, this will be ignored."
@@ -4075,7 +4075,7 @@
 
 @PointClass wirebox(mins, maxs) base(info_node_link_controller) iconsprite("vizzys-icons/info_template_link_controller") line(255 255 255, targetname, ReferenceTemplate) = info_template_link_controller :
 	"An entity that controls all connections between nodes that intersect the controller's volume. "+
-	"This allows for mass enabling/disabling of all node connections through a volume.\n\n"+
+	"This allows for mass enabling/disabling of all node connections through a volume."+
 	"NOTE: Due to the way this works, using info_node_link_logic may cause several identical instances of the outputs to be fired instead of one. One way to remedy this by passing your action through a relay with fast refire disabled."
 [
 	ReferenceTemplate(target_destination) : "Reference Template" : : "The point_template whose first template would be used as a reference for all of this controller's links. The first template MUST be info_node_link or an entity derived from it, like info_node_link_filtered."
@@ -4104,7 +4104,7 @@
 // Lights
 //
 //-------------------------------------------------------------------------
-@PointClass light() iconsprite("editor/light.vmt") base(Targetname, Light) sphere(_fifty_percent_distance) sphere(_zero_percent_distance) sphere(_hardfalloff) sphere(_distance) = light :
+@PointClass light() iconsprite("editor/light.vmt") base(Targetname, Light) sphere(_fifty_percent_distance) sphere(_zero_percent_distance) sphere(_distance) = light :
 	"An invisible omnidirectional light source."
 [
 	target(target_destination) : "Entity To Point At" : : "The name of an entity in the map that the spotlight will point at. This will override the spotlight's angles."
@@ -4125,11 +4125,10 @@
 	_lightscaleHDR(float) : "HDR Brightness Scale" : "1" : "Amount to scale the light by when compiling for HDR."
 	_ambientHDR(color255) : "Ambient Color and Brightness" : "-1 -1 -1 1"
 	_AmbientScaleHDR(float) : "HDR Ambient Brightness Scale" : "1" : "Amount to scale the ambient light by when compiling for HDR."
-	pitch(integer) : "Pitch" : 0 : "The downward pitch of the light from the sun. 0 is horizontal, -90 is straight down."
 	SunSpreadAngle(float) : "Sun Spread Angle" : "0" : "The angular extent of the sun for casting soft shadows. Higher numbers are more diffuse. 0.5 is a good starting value. 3 for cloudy skies."
 ]
 
-@PointClass base(Targetname, Angles, Light) lightprop("models/editor/spot.mdl") lightcone() sphere(_fifty_percent_distance) sphere(_zero_percent_distance) sphere(_hardfalloff) sphere(_distance) line(0 128 0, targetname, target) = light_spot :
+@PointClass base(Targetname, Angles, Light) lightprop("models/editor/spot.mdl") lightcone() sphere(_fifty_percent_distance) sphere(_zero_percent_distance) sphere(_distance) line(0 128 0, targetname, target) = light_spot :
 	"An invisible and directional spotlight."
 [
 	target(target_destination) : "Entity to point at" : : "The name of an entity in the map that the spotlight will point at. This will override the spotlight's angles."
@@ -4187,8 +4186,8 @@
 	input spotlight_radius(float) : "Set the radius of the spotlight at the end point."
 	input style(integer) : "Change the lightstyle (see Appearance field for possible values)."
 
-	input TurnOn(void) : "Turn the light off."
-	input TurnOff(void) : "Turn the light on."
+	input TurnOn(void) : "Turn the light on."
+	input TurnOff(void) : "Turn the light off."
 	input Toggle(void) : "Toggle the light on/off."
 ]
 
@@ -4269,7 +4268,7 @@
 [
 	fadeDuration(float) : "Lookup Fade Duration"  : "10.0" : "This is the duration for the lookup to fade in/out on entry/exit"
 	maxweight(float)    : "Maximum Weight"		  : "1.0"  : "This is the maximum weight for this lookup"
-	filename(string)    : "Lookup Table Filename" : ""     : "This is the lookup table filename"
+	filename(string)    : "Lookup Table Filename" : ""     : "This is the lookup table filename, relative to the base game folder, where materials folder is, including .raw extension. Lookup files can be generated in-game via 'colorcorrectionui' console command."
 ]
 
 
@@ -5245,7 +5244,7 @@
 	input SetFOV(float) : "Set the player's FOV when using the camera."	
 	input SetFOVRate(float) : "Set how quickly the FOV should be set."
 	input SetTrackSpeed(float) : "Set the cameras track speed. TODO check: Might be hardcoded at 40 making this input useless?"	
-	input SetTargetAttachment(float) : "Set the camera to focus on the specified attachment."
+	input SetTargetAttachment(string) : "Set the camera to focus on the specified attachment."
 
 	// Outputs
 	output OnEndFollow(void) : "Fired when the point_viewcontrol deactivates, due to the Disable input being received, the Entity to Look At being destroyed, or the Hold Time expiring."
@@ -5315,7 +5314,7 @@
 	output OnNotEqualTo(float) : "Fired when the input value is different from the compare value. Sends the input value as data." 
 	output OnGreaterThan(float) : "Fired when the input value is greater than the compare value. Sends the input value as data."
 	output OnGreaterThanOrEqualTo(float) : "Fired when the input value is greater than or equal to the compare value. Sends the input value as data."
-	output OnLessThanOrEqualTo(float) : "Fired when the input value is greater than or equal to the compare value. Sends the input value as data."
+	output OnLessThanOrEqualTo(float) : "Fired when the input value is less than or equal to the compare value. Sends the input value as data."
 ]
 
 @PointClass base(Targetname, ColorCoding) iconsprite("editor/logic_branch.vmt") = logic_branch :
@@ -5471,7 +5470,7 @@
 
 	// Outputs
 	output OnEqual(string) : "Fires if the compared value is equal to all of our inputs. Passes the compared value."
-	output OnNotEqual(string) : "Fires if the compared value is equal to all of our inputs. Passes the violator."
+	output OnNotEqual(string) : "Fires if the compared value is NOT equal to all of our inputs. Passes the violator."
 ]
 
 // Mapbase - Taken directly from Portal 2 base FGD.
@@ -5673,7 +5672,7 @@
 	]
 
 	// Inputs
-	input RefireTime(integer) : "Set a new Refire Interval."
+	input RefireTime(float) : "Set a new Refire Interval."
 	input ResetTimer(void) : "Reset the timer. It will fire after the Refire Interval expires."
 	input FireTimer(void) : "Force the timer to fire immediately."
 	input Enable(void) : "Enable the timer."
@@ -5825,7 +5824,7 @@
 	spawnflags(flags) = 
 	[
 		1 : "[1] Ignore out of range input values (Completely ignore inputs outside the min/max range)" : 1
-		2 : "[2] Clamp output to output range (If input is outside min/max output the min/max value instead of going outside it)" : 2
+		2 : "[2] Clamp output to output range (If input is outside min/max output the min/max value instead of going outside it)" : 1
 	]
 
 	in1(integer) : "Minimum Valid Input Value" : 0 : "Input values below this value will be ignored."
@@ -5995,7 +5994,7 @@
 	
 	// Inputs
 	input Enable(void) : "Enable the entity"
-	input Disable(void) : "Enable the entity"
+	input Disable(void) : "Disable the entity"
 ]
 
 @PointClass base(Targetname) iconsprite("editor/logic_playmovie.vmt") = logic_playmovie : "Plays a movie and allows for various playback options"
@@ -6174,9 +6173,9 @@
 	input SetDevLvl(integer) : "Sets the level developer messages should appear at."
 	input SetMsgColor(color255) : "Sets the color of standard messages."
 	input SetWarningColor(color255) : "Sets the color of warning messages."
-	input SetNewLineNotAuto(bool) : "Enables or disables this logic_console's ability to append \n to each message."
-	input NewLine(void) : "Manually sends \n."
-	input DevNewLine(void) : "Manually sends \n in the specified developer level."
+	input SetNewLineNotAuto(bool) : "Enables or disables this logic_console's ability to append to each message."
+	input NewLine(void) : "Manually sends in the new line."
+	input DevNewLine(void) : "Manually sends in the specified developer level."
 	input ClearConsole(void) : "Clears the console of all output."
 	
 	// No way, you wacko!
@@ -6252,7 +6251,7 @@
 	"Use the target and key name options if you want to store a specific target and/or keyvalue. " +
 	"Use the 'Test' input to look for the key within the target's datadesc. " +
 	"The 'OutValue' output will fire with the keyfield's value if it is found." +
-	"\n\nPlease note that some keyvalues do not work with this entity. (most do though, so don't worry about it)"
+	"Please note that some keyvalues do not work with this entity. (most do though, so don't worry about it)"
 [
 	// Keys
 	target(target_destination) : "Target Entity" : : "The entity with the key to measure."
@@ -6302,7 +6301,7 @@
 	// Inputs
 	input ClampValue(string) : "Clamps the specified value. Can be an integer, a float, or a vector."
 	input SetMax(string) : "Sets the max value. Can be an integer, a float, or a vector."
-	input SetMin(string) : "Sets the max value. Can be an integer, a float, or a vector."
+	input SetMin(string) : "Sets the min value. Can be an integer, a float, or a vector."
 	
 	// Outputs
 	output OutValue(string) : "Outputs the clamped value."
@@ -7109,7 +7108,7 @@
 
 @BaseClass base(Targetname) = BaseFilter
 [
-	Negated(choices) : "Filter mode" : "Allow entities that match criteria" : "If set to Allow, only entities who match the criteria will pass the filter. "+
+	Negated(choices) : "Filter mode" : 0 : "If set to Allow, only entities who match the criteria will pass the filter. "+
 		"If set to Disallow, only entities who do NOT match the criteria will pass the filter." =
 	[
 		0 : "Allow entities that match criteria"
@@ -7729,7 +7728,7 @@
 
 	// Inputs
 	input Teleport(void) : "Teleport the target entity."
-	input TeleportEntity(target_destination) : "Teleport the output parameter box entity."
+	input TeleportEntity(target_destination) : "Teleport the entity specified in the parameter box."
 	input TeleportToCurrentPos(void) : "Teleport to the current position."
 ]
 
@@ -8084,7 +8083,7 @@
 [
 	addlength(float) : "Additional Length" : "0" : "Add (or subtract) this amount to the rest length of the rope."
 	minlength(float) : "Minimum Length" : "0" : "If the constraint is not rigid, this is the minimum length it can be."
-	attachpoint(vecline) : "Attached object 2 point" : "The position the rope attaches to object 2"
+	attachpoint(vecline) : "Attached object 2 point" : : "The position the rope attaches to object 2"
 	spawnflags(flags) =
 	[
 		1: "[1] No Collision until break" : 1
@@ -9080,7 +9079,7 @@
 	newtarget(target_destination) : "New Target Entity" : : "The entity to tell the tanktrain_ai to target."
 ]
 
-@PointClass base(Targetname) iconsprite("editor/tanktrain_ai.vmt") line(255 255 255, targetname, target) = tanktrain_ai : 
+@PointClass base(Targetname) iconsprite("editor/tanktrain_ai.vmt") line(255 255 255, targetname, TargetEntity) = tanktrain_ai : 
 	"Train chase AI"			// NEEDHELP
 [
 	TargetEntity(target_destination) : "Target" :  : "The entity that the train should move towards."
@@ -9314,8 +9313,8 @@
 	]
 	
 	target(target_destination) : "Look Target" : : "The name of the entity to be looked at."
-	LookTime(string) : "LookTime" : "0.5" : "The time, in seconds, that the player must look at the target before firing the output. Resets if player leaves trigger, or looks outside the Field of View threshold."
-	FieldOfView(string) : "FieldOfView" : "0.9" : "How close the player has to be looking at the target. 1.0 = perfectly straight ahead\n 0.0 = +/- 90 degrees\n -1.0 = all directions. This is actually cos(angle)."
+	LookTime(float) : "LookTime" : "0.5" : "The time, in seconds, that the player must look at the target before firing the output. Resets if player leaves trigger, or looks outside the Field of View threshold."
+	FieldOfView(float) : "FieldOfView" : "0.9" : "How close the player has to be looking at the target. 1.0 = perfectly straight ahead\n 0.0 = +/- 90 degrees\n -1.0 = all directions. This is actually cos(angle)."
 	Timeout(float) : "Timeout" : "0" : "The time, in seconds, to wait after player enters the trigger before firing the OnTimeout output, 0 = never."
 	
 	UseLOS(choices) : "Require LOS" : 0 : "If enabled, the player must have full LOS to the target entity in order to count as ''looking''." =
@@ -9644,10 +9643,10 @@
 	input SetMeasureType(integer) : "Sets the measurement type."
 	input SetMeasureAttachment(string) : "Sets the measurement attachment."
 	input ShouldOutputPosition(bool) : "Sets whether we are allowed to fire position outputs while this entity is active."
-	input GetPosition(void) : "Initiates a single measurement with the current settings, only firing OutPosition and OutAngles without moving anything. (it doesn't need a target to be available)\n"+
-								"This input ignores the 'Fire position outputs' keyvalue and instead repurposes it to modify who the outputs' activator should be.\n"+
-								"If 'Fire position outputs' is enabled, the target will be used as the activator if it is available.\n"+
-								"If 'Fire position outputs' is disabled, the activator that fired GetPosition will be used instead."
+	input GetPosition(void) : "Initiates a single measurement with the current settings, only firing OutPosition and OutAngles without moving anything. (it doesn't need a target to be available)"+
+	"This input ignores the 'Fire position outputs' keyvalue and instead repurposes it to modify who the outputs' activator should be."+
+	"If 'Fire position outputs' is enabled, the target will be used as the activator if it is available."+
+	"If 'Fire position outputs' is disabled, the activator that fired GetPosition will be used instead."
 	input Enable(void) : "Enable the logic_measure_movement."
 	input Disable(void) : "Disable the logic_measure_movement."
 	
@@ -9666,9 +9665,9 @@
 	TargetReference(target_destination) : "Movement Reference" : "" : "The Entity to Move will be mirrored relative to this entity. (Mirror target)"
 	
 	input SetTarget(target_destination) : "Set the Target Entity."				//added by vizzys
-	input SetMirrorTarget(string) : "Set the Mirror Target Entity."			//added by vizzys
-	input SetRemoteTarget(string) : "Set the Remote Target Entity."		//added by vizzys
-	input SetMirrorRelative(string) : "Set the Mirror Relative Entity."	//added by vizzys
+	input SetMirrorTarget(target_destination) : "Set the Mirror Target Entity."			//added by vizzys
+	input SetRemoteTarget(target_destination) : "Set the Remote Target Entity."		//added by vizzys
+	input SetMirrorRelative(target_destination) : "Set the Mirror Relative Entity."	//added by vizzys
 ]
 
 @PointClass base(logic_measure_movement, Angles) sphere(TraceDistance) iconsprite("vizzys-icons/logic_measure_direction") = logic_measure_direction :
@@ -9848,7 +9847,7 @@
 	HandsVMSkin(string) : "Hands Viewmodel Skin" : : "Skin for the custom hands viewmodel."
 	HandsVMBody(string) : "Hands Viewmodel Bodygroup" : : "Bodygroup value for the custom hands viewmodel."
 
-	ProtagonistName(string) : "Protagonist Name" : : "Sets the player to a specific protagonist from scripts/protagonists/protagonists_manifest.txt. [Currently HL2 only]"
+	ProtagonistName(string) : "Protagonist Name" : : "Sets the player to a specific protagonist from scripts/protagonists/protagonists_manifest.txt.(Currently HL2 only)"
 	// Outputs
 	output OnFlashlightOn(float) 	: "Fired when the player turns on their flashlight. This output has the value of how much energy the player had when this happened [0..1]."
 	output OnFlashlightOff(float) 	: "Fired when the player turns off their flashlight. This output has the value of how much energy the player had when this happened [0..1]."
@@ -10044,7 +10043,7 @@
 [
 	distance(float)				: "Distance" : "10000" : "Height above the player where the projection originates from."
 	fov(float)					: "FOV" : "5.0" : "This is the field of view that the sunlight casts in. Use lower values to simulate a more distant sun and sharper shadows."
-	nearz(float)				: "NearZ" : "512" : "Distance from the player where the near Z plane is. Anything closer to the projection origin"
+	nearz(float)				: "NearZ" : "512" : "Distance from the player where the near Z plane is. Anything closer to the projection origin is clipped."
 	northoffset(float)			: "North Offset" : "200" : "This offsets the from the player position where the sun is attached. (???)"	
 	
 	eastoffset(float)			: "X Offset" : "0" : "X/East offset the from the player position."	

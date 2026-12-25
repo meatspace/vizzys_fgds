@@ -93,6 +93,7 @@
 
 	input ForceFlying( void ) : "Forces the stukabat to start flying"
 	input Fly( void ) : "Makes the stukabat start flying"
+	input PerchAt(target_destination) : "Fly to and perch at the given hint node. Must target HINT_PREDATOR_CEILING_PERCH"
 ]
 
 @NPCClass base(PredatorNPC) studio("models/stukabat.mdl" ) = npc_flyingpredator : "Stukabat (Generic)"

@@ -1569,6 +1569,8 @@
 		"2" : "Yes"
 	]
 	
+	maxactivemanhacks(integer) : "Max Active Manhacks" : 1 : "Sets the max number of manhacks this soldier can have deployed at once. When one dies, another can deploy."
+	
 	// Inputs
 	input Assault(target_destination) : "Start an assault. Parameter passed in should be the name of the rally point."
 	input SetTacticalVariant(integer) : "Sets this soldier's tactical variant based on integer value."
@@ -1577,8 +1579,10 @@
 	input AddToPlayerSquad(void) : "Add to player squad, instantly."
 	input RemoveFromPlayerSquad(void) : "Remove from player squad, instantly."
 	
-	input SetMaxActiveManhacks(integer) : "Sets Max Active manhacks."
-	input TrackManhackAsTossed(string) : "TrackManhackAsTossed."
+	input SetMaxActiveManhacks(integer) : "Sets the max number of manhacks this soldier can have active."  //added by vizzys
+	input TrackManhackAsTossed(string) : "Registers living manhacks deployed by this soldier, counting them against Max Active Manhacks."  //added by vizzys
+	input DropGrenade(void) : "Force a grenade drop/throw."  //added by vizzys, might be in base but adding it here for now.
+	input SetThrowXenGrenades(bool) : "Change grenades to Xen Grenades"  //added by vizzys,  might be in base but adding it here for now.
 
 	
 	// Outputs
