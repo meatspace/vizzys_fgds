@@ -27,7 +27,7 @@
 
 @BaseClass = PlayerAlly
 [
-	GameEndAlly(choices) : "Is this a vital ally?" : "No" : "If yes, this NPC will cause the game to end if killed." =
+	GameEndAlly(choices) : "Is this a vital ally?" : 0 : "If yes, this NPC will cause the game to end if killed." =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -46,13 +46,13 @@
 	input EnableSpeakWhileScripting(void) : "Allow this NPC to speak responses while in a scripted sequence or while StartScripting is active."
 	input DisableSpeakWhileScripting(void) : "Cancels this NPC's ability to speak responses while in a scripted sequence or while StartScripting is active if it was previously enabled by EnableSpeakWhileScripting."
 
-	AlwaysTransition(choices) : "Always transition" : "No" : "If yes, this NPC will always teleport to a Player Squad Transition Point if they're not within the trigger_transition volume." =
+	AlwaysTransition(choices) : "Always transition" : 0 : "If yes, this NPC will always teleport to a Player Squad Transition Point if they're not within the trigger_transition volume." =
 	[
 		0 : "No"
 		1 : "Yes"
 	]
 
-	DontPickupWeapons(choices) : "Prevent picking up weapons?" : "No" : "If yes, this NPC will NOT be allowed to pick up weapons they find on the ground." =
+	DontPickupWeapons(choices) : "Prevent picking up weapons?" : 0 : "If yes, this NPC will NOT be allowed to pick up weapons they find on the ground." =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -71,12 +71,12 @@
 
 	//input ClearAllOutputs(void) : "Obliterate every output that this NPC has."
 
-	output OnWeaponPickup(void) : "Fires when this NPC picks a weapon off the ground or a gun rack."
+	output OnWeaponPickup(void) : "Fires when this NPC picks up a weapon off the ground or a gun rack."
 ]
 
 @BaseClass base(BaseNPC ) = RappelNPC
 [
-	waitingtorappel(choices) : "Waiting to Rappel?" : "No" : "If yes, this NPC spawns suspended in air and awaits a BeginRappel input. It will then spawn a zipline and slide down. When it hits the ground, NPC will cut away the line and try to move forward a few feet to make room for the next NPC. The NPC will not attempt to clear its landing space if it cannot do so by taking a few steps forward" =
+	waitingtorappel(choices) : "Waiting to Rappel?" : 0 : "If yes, this NPC spawns suspended in air and awaits a BeginRappel input. It will then spawn a zipline and slide down. When it hits the ground, NPC will cut away the line and try to move forward a few feet to make room for the next NPC. The NPC will not attempt to clear its landing space if it cannot do so by taking a few steps forward" =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -102,21 +102,21 @@
 [
 	spawnflags(Flags) =
 	[
-		4096 : "Start inactive" : 1
-		8192 : "Combine power supply" : 0
+		4096 : "[4096] Start inactive" : 1
+		8192 : "[8192] Combine power supply (Balls behave like the ones in Overwatch Nexus and bounce around)" : 0
 	]
 
 	ballcount(integer) : "Ball count" : 3 : "This is how many balls will be bouncing around inside the spawner"
 	minspeed(float) : "Min ball speed" : "300.0" : "The minimum speed of balls that fly in the spawner"
 	maxspeed(float) : "Max ball speed" : "600.0" : "The maximum speed of balls that fly in the spawner"
-	ballradius(float) : "Ball radius" : "20.0" : "The radius of the energy balls"
-	balltype(choices) : "Ball Type" : "Combine Energy Ball 1" =
+	ballradius(float) : "Ball radius" : "12.0" : "The size of the sprite and the collision. This is restricted within 1-12 units."
+	balltype(choices) : "Ball Type" : 0 =
 	[
 		0 : "Combine Energy Ball 1"
 		1 : "Combine Energy Ball 2"
 		2 : "Combine Energy Ball 3"
 	]
-	ballrespawntime(float) : "Ball Respawn Time" : "4.0f" : "The energy balls respawn time"
+	ballrespawntime(float) : "Ball Respawn Time" : "4.0" : "The energy balls respawn time"
 
 	input Enable(void) : "Enable spawning of combine balls"
 	input Disable(void) : "Disable spawning of combine balls"
@@ -125,22 +125,24 @@
 	output OnBallReinserted(void) : "Fired when a combine ball is reinserted into the field (only gets triggered when Combine Power supply is checked)"
 	output OnBallHitTopSide(void) : "Fired when a combine ball in hits the top side of the field (only gets triggered when Combine Power supply is checked)"
 	output OnBallHitBottomSide(void) : "Fired when a combine ball in hits the bottom side of the field (only gets triggered when Combine Power supply is checked)"
-	output OnLastBallGrabbed(void) : "Fired when the last combine ball is grabbed from the field by a mega Gravity Gun"
+	output OnLastBallGrabbed(void) : "Fired when the last combine ball is grabbed from the field by a super Gravity Gun"
 	output OnFirstBallReinserted(void) : "Fired when the first combine ball is reinserted into the field (only gets triggered when Combine Power supply is checked)"
 ]
 
-@PointClass base(BasePropPhysics) studioprop() = prop_combine_ball :
+@PointClass base(BasePropPhysics) studioprop("models/effects/combineball.mdl") = prop_combine_ball :
 	"A prop that physically simulates as a single rigid body. It can be constrained to other physics objects using hinges "+
 	"or other constraints. It can also be configured to break when it takes enough damage."
 [
 	// Inputs
 	input Explode(void) : "Explode"
+	input FadeAndRespawn(void) : "Fade And Respawn Ball" //added by vizzys
+	input Socketed(void) : "Episodic Only. Ball is 'Socketed' in place then deleted." //added by vizzys
 ]
 
 @SolidClass base(Trigger, Angles) = trigger_physics_trap :
 	"A volumetric trigger that disintegrates enemies"
 [
-	dissolvetype(choices) : "Dissolve Type" : "Energy" =
+	dissolvetype(choices) : "Dissolve Type" : 0 =
 	[
 		0 : "Energy"
 		1 : "Heavy electrical"
@@ -164,7 +166,7 @@
 @SolidClass base(Trigger) = trigger_weapon_strip :
 	"A volumetric trigger that strips combat characters of all weapons"
 [
-	KillWeapons(choices) : "Kill Weapons" : "No" =
+	KillWeapons(choices) : "Kill Weapons" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -172,13 +174,11 @@
 ]
 
 @SolidClass base(CombineBallSpawners) = func_combine_ball_spawner :
-	"Spawns Combine balls."
+	"A brush that creates and contains prop_combine_balls. The balls inside this entity behave like the ones seen in light beams throughout the Citadel."
 [
-	output OnBallReinserted(void) : "Fired when a combine ball is reinserted into the field (only gets triggered when Combine Power supply is checked)"
-	output OnLastBallGrabbed(void) : "Fired when the last combine ball is grabbed from the field by a super Gravity Gun"
 ]
 
-@PointClass base(CombineBallSpawners) iconsprite("vizzys-icons/point_combine_ball_launcher") = point_combine_ball_launcher :
+@PointClass base(CombineBallSpawners, Parentname) iconsprite("vizzys-icons/point_combine_ball_launcher") = point_combine_ball_launcher :
 	"Launches Combine balls."
 [
 	launchconenoise(float) : "Noise to launch direction" : "0.0" : "Noise in degrees added to the launch direction."
@@ -187,8 +187,8 @@
 
 	spawnflags(Flags) =
 	[
-		1 : "Attach Bullseye" : 0
-		2 : "Balls should collide against player" : 0
+		1 : "[1] Attach Bullseye" : 0
+		2 : "[2] Balls should collide against player" : 0
 	]
 
 	// Inputs
@@ -203,7 +203,7 @@
 ]
 
 
-@NPCClass base(BaseNPC) studio("models/Weapons/w_grenade.mdl") = npc_grenade_frag : "Hand Grenade"
+@NPCClass base(Targetname) studio("models/Weapons/w_grenade.mdl") = npc_grenade_frag : "Hand Grenade"
 [
 	input SetTimer(float) : "This input makes the grenade live, and specifies how many seconds before it explodes."
 	input Detonate(void) : "This input makes the grenade Detonate." //added by vizzys
@@ -221,9 +221,9 @@
 [
 	spawnflags(Flags) =
 	[
-		32 : "Always Become Angry On New Enemy" : 1
-		64 : "Ignore Enemies (Scripted Targets Only)" : 0
-		128 : "Start Inactive" : 0
+		32 : "[32] Always Become Angry On New Enemy (Camera will automatically be angry when it sees the player)" : 1
+		64 : "[64] Ignore Enemies (Scripted Targets Only)" : 0
+		128 : "[128] Start Inactive" : 0
 	]
 
 	innerradius(integer) : "Inner radius" : 300 : "The camera will only lock onto enemies that are within the inner radius."
@@ -240,8 +240,9 @@
 	input SetTargetEntity(target_destination) : "Sets the entity for the camera to track now, by name."
 	input SetAngry(void) : "Causes the camera to become angry as if it has seen something upsetting."
 	input SetIdle(void) : "Causes the camera to calm down if it is angry."
+	input SetRelationship(string) : "Changes this entity's relationship with another entity or class. Format: <entityname/classname> <D_HT/D_FR/D_LI/D_NU> <priority>"
 
-	output OnFoundPlayer(string) : "Fired when the player is spotted within the inner radius"
+	output OnFoundPlayer(string) : "Fired when the player is spotted within the inner radius."
 	output OnFoundEnemy(void) : "Fired when a non-player enemy is spotted within the inner radius."
 ]
 
@@ -258,10 +259,10 @@
 [
 	spawnflags(Flags) =
 	[
-		32 : "Autostart" : 1
-		64 : "Start Inactive" : 0
-		128 : "Never Retire" : 0
-		256 : "Out of Ammo" : 0
+		32 : "[32] Autostart (When enabled, automatically deploy when enemy seen. Otherwise, deploy by Enable input.)" : 1
+		64 : "[64] Start Inactive (Wait for Enable input before looking for enemies)" : 0
+		128 : "[128] Never Retire (Stay deployed even when enemy is lost)" : 0
+		256 : "[256] Out of Ammo" : 0
 	]
 
 	minhealthdmg(integer) : "Min req'd damage for hurting turret" : 0
@@ -269,7 +270,7 @@
 	// Inputs
 	input Enable(void) : "If closed, open."
 	input Disable(void) : "If open, close."
-	input Toggle(void) : "Toggle - If open, close. If closed, open."
+	input Toggle(void) : "Toggle (If open, close. If closed, open.)"
 
 	// Outputs
 	output OnDeploy(void) : "Turret is becoming active and dangerous."
@@ -298,6 +299,7 @@
 	input DepleteAmmo(void) : "Depletes all the ammo from a turret, causing it to dry-fire."
 	input RestoreAmmo(void) : "Restores ammo to a turret, allowing it to fire live rounds again."
 	input SelfDestruct(void) : "Causes the turret to warn and then explode."
+	input SetRelationship(string) : "Changes this entity's relationship with another entity or class. Format: <entityname/classname> <D_HT/D_FR/D_LI/D_NU> <priority>"
 
 	// Outputs
 	output OnDeploy(void) : "Turret is becoming active and dangerous."
@@ -324,8 +326,8 @@
 @NPCClass base(VehicleDriverNPC) studio("models/roller.mdl") = npc_vehicledriver :
 	"NPC used to drive a target vehicle."
 [
-	drivermaxspeed(float) : "Maxspeed (percentage of vehicle's maxspeed)." : 1
-	driverminspeed(float) : "MinSpeed (percentage of vehicle's maxspeed)." : 0
+	drivermaxspeed(float) : "Maxspeed (percentage of vehicle's maxspeed)." : "1"
+	driverminspeed(float) : "MinSpeed (percentage of vehicle's maxspeed)." : "0"
 
 	input SetDriversMaxSpeed(float) : "Set the Maxspeed (percentage of vehicle's maxspeed)."
 	input SetDriversMinSpeed(float) : "Set the Minspeed (percentage of vehicle's maxspeed)."
@@ -336,7 +338,7 @@
 @NPCClass base(VehicleDriverNPC) studio("models/roller.mdl") = npc_cranedriver :
 	"NPC used to drive cranes."
 [
-	releasepause(float) : "Pause time before dropping a ForceDrop specified object." : 0
+	releasepause(float) : "Pause time before dropping a ForceDrop specified object." : "0"
 
 	// Inputs
 	input ForcePickup(target_destination) : "Force the driver to pickup the specified entity (by targetname)"
@@ -357,8 +359,8 @@
 		131072 : "[131072] No Gun Attacks" : 0
 	]
 
-	drivermaxspeed(float) : "Maxspeed (percentage of vehicle's maxspeed)." : 1
-	driverminspeed(float) : "MinSpeed (percentage of vehicle's maxspeed)." : 0
+	drivermaxspeed(float) : "Maxspeed (percentage of vehicle's maxspeed)." : "1"
+	driverminspeed(float) : "MinSpeed (percentage of vehicle's maxspeed)." : "0"
 
 	input SetDriversMaxSpeed(float) : "Set the Maxspeed (percentage of vehicle's maxspeed)."
 	input SetDriversMinSpeed(float) : "Set the Minspeed (percentage of vehicle's maxspeed)."
@@ -379,7 +381,7 @@
 		262144 : "Spawn as Alyx-hacked" : 0 // GMOD
 	]
 
-	startburied(choices) : "Start Buried" : "No" =
+	startburied(choices) : "Start Buried" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -453,7 +455,7 @@
 
 @PointClass base(Targetname, Parentname, EnableDisable) iconsprite("vizzys-icons/info_radar_target") sphere(radius) = info_radar_target : "Jalopy Radar Beacon"
 [
-	radius(float) : "Effective Radius" : 6000 : "How close the Jalopy must be to detect this beacon. If this radius is -1, the range is infinite"
+	radius(float) : "Effective Radius" : "6000" : "How close the Jalopy must be to detect this beacon. If this radius is -1, the range is infinite"
 
 	type(choices) : "Type of target" : 0 =
 	[
@@ -495,7 +497,7 @@
 [
 	model(studio) : "World model" : "models/props_combine/CombineThumper002.mdl"
 
-	dustscale(choices) : "Dust Scale" : "Small Thumper" =
+	dustscale(choices) : "Dust Scale" : 128 =
 	[
 		128 : "Small Thumper"
 		256 : "Large Thumper"
@@ -512,7 +514,7 @@
 @NPCClass base(BaseNPC) studio("models/antlion.mdl") sphere(radius) = npc_antlion :
 	"Antlions will run away from ai_sound, type: Thumper."
 [
-	startburrowed(choices) : "Start Burrowed" : "No" =
+	startburrowed(choices) : "Start Burrowed" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -528,13 +530,13 @@
 	radius(integer) : "Alert Radius" : 256
 	eludedist(integer) : "Distance until eluded" : 1024 : "Only available when Burrow When Eluded is flagged"
 
-	ignorebugbait(choices) : "Ignore Bugbait" : "No" =
+	ignorebugbait(choices) : "Ignore Bugbait" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
 	]
 
-	unburroweffects(choices) : "Suppress unburrow effects" : "No" =
+	unburroweffects(choices) : "Suppress unburrow effects" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -544,7 +546,7 @@
 	input Burrow(void) : "Burrow into the ground"
 	input BurrowAway(void) : "Burrow into the ground and remove the antlion"
 	input FightToPosition(target_destination) : "Fight to reach the specified entity."
-	input StopFightToPosition(target_destination) : "Stop fighting to reach a position, if it currently is. The parameter is ignored."
+	input StopFightToPosition(void) : "Stop fighting to reach a position, if it currently is. The parameter is ignored."
 	input EnableJump(void) : "Allow non-navigational jumping"
 	input DisableJump(void) : "Disallow non-navigational jumping"
 	input IgnoreBugbait(void) : "Ignore bugbait"
@@ -563,25 +565,25 @@
 		131072 : "[131072] Use inside footsteps" : 0
 	]
 
-	startburrowed(choices) : "Start Burrowed" : "No" =
+	startburrowed(choices) : "Start Burrowed" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
 	]
 
-	allowbark(choices) : "Allow Bark (Antlion Summon)" : "No" =
+	allowbark(choices) : "Allow Bark (Antlion Summon)" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
 	]
 
-	cavernbreed(choices) : "Cavern Guard Model and Texture" : "No" =
+	cavernbreed(choices) : "Cavern Guard Model and Texture" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
 	]
 
-	incavern(choices) : "Use inside-Cavern Behavior" : "No" =
+	incavern(choices) : "Use inside-Cavern Behavior" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -592,7 +594,7 @@
 	// Inputs
 	input Unburrow(void) : "Unburrow from the ground"
 	input SetShoveTarget(target_destination) : "Sets a shove target to attack"
-	input SetChargeTarget(target_destination) : "Sets a charge target to attack. Parameters are the name of the entity to start at and the name of the entity to charge towards, separated by a space (i.e. start target)"
+	input SetChargeTarget(string) : "Sets a charge target to attack. Parameters are the name of the entity to start at and the name of the entity to charge towards, separated by a space (i.e. start target)"
 	input ClearChargeTarget(void) : "Clear the charge target"
 	input SetCoverFromAttack(integer) : "Sets whether or not the creature will protect itself from attacks"
 	input Ragdoll(void) : "Causes the antlion guard to die, regardless of health"
@@ -614,7 +616,7 @@
 
 @NPCClass base(BaseNPC) studio("models/crow.mdl") = npc_crow : "Crow"
 [
-	input FlyAway( target_destination ) : "Forces the crow to fly to the nearest crow flyto hint node."
+	input FlyAway( target_destination ) : "Forces the crow to fly to the nearest  'fly to' hint node."
 
 	deaf(choices) : "Deaf?" : 0 =
 	[
@@ -651,7 +653,7 @@
 
 @BaseClass base(BaseNPC) = BaseHeadcrab
 [
-	startburrowed(choices) : "Start burrowed" : "No" =
+	startburrowed(choices) : "Start burrowed" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -684,7 +686,7 @@
 
 @NPCClass base(BaseNPC) studio("models/Stalker.mdl") = npc_stalker : "Stalker"
 [
-	BeamPower(choices) : "Beam Power" : "Low" =
+	BeamPower(choices) : "Beam Power" : 0 =
 	[
 		0 : "Low (Red, 1 damage)"
 		1 : "Medium (Orange, 3 damage)"
@@ -693,12 +695,12 @@
 ]
 
 
-@NPCClass base(Parentname, BaseNPC) iconsprite("vizzys-icons/bullseye") color(255 0 0) sphere(mindist) = npc_bullseye : "Bullseye"
+@NPCClass base(Parentname, BaseNPC) iconsprite("vizzys-icons/bullseye") color(255 0 0) sphere(mindist) = npc_bullseye : "A target for NPCs to shoot. Useful for making them shoot at anything which isn't another NPC. See ai_relationship. The center of a bullseye must not be directly on the surface of anything that could block LOS. NPCs will not find them unless they're in the air on all sides."
 [
 	// Unlike other NPCs level designers are allowed to set the health on bullseyes
 	health(Integer) : "Health" : 35
 
-	minangle(string) : "Minimum Angle" : "360" : "Angle from the bullseye required for bullseye to be a valid enemy"
+	minangle(float) : "Minimum Angle" : "360" : "Angle from the bullseye required for bullseye to be a valid enemy"
 	mindist(float) : "Minimum Distance" : "0" : "Distance from the bullseye required for bullseye to be a valid enemy"
 
 	autoaimradius(float) : "Autoaim Radius" : "0" : "Radius of autoaim influence. Use ent_autoaim <picker> to visualize."
@@ -730,11 +732,11 @@
 	MinSearchDist(integer) : "Min Search Distance" : 0 : "Sets the minimum search distance." 
 	MaxSearchDist(integer) : "Max Search Distance" : 2048 : "Sets the maximum search distance." 
 
-	freepass_timetotrigger(float) : "Player pass issue time" : 0 : "Amount of time an enemy is hidden after which a 'free pass' on reacquire is granted"
-	freepass_duration(float) : "Player pass duration" : 0 : "After granted 'free pass', the amount of time a target is allowed before reacquire"
+	freepass_timetotrigger(float) : "Player pass issue time" : "0" : "Amount of time an enemy is hidden after which a 'free pass' on reacquire is granted"
+	freepass_duration(float) : "Player pass duration" : "0" : "After granted 'free pass', the amount of time a target is allowed before reacquire"
 	freepass_movetolerance(float) : "Player pass move tolerance" : 120 : "After granted 'free pass', the distance the target is allowed to move before reacquire"
 	freepass_refillrate(float) : "Player pass refill rate" : "0.5" : "After free pass begins expiring, how much the time the target gets back for every second they hide again"
-	freepass_peektime(float) : "Player pass peek time" : 0 : "How long targets in cover are allowed to peek without penalty"
+	freepass_peektime(float) : "Player pass peek time" : "0" : "How long targets in cover are allowed to peek without penalty"
 
 	StartOn(choices) : "Start On" : 1 =
 	[
@@ -768,11 +770,11 @@
 
 	SnapToEnt(target_destination) : "Name of entity to snap to" : "" : "Since it can be hard to position these entities with respect to the func_tank brushwork, you can specify an entity name here and this enemyfinder will position itself at the center of that entity."
 
-	freepass_timetotrigger(float) : "Player pass issue time" : 0 : "Amount of time an enemy is hidden after which a 'free pass' on reacquire is granted"
-	freepass_duration(float) : "Player pass duration" : 0 : "After granted 'free pass', the amount of time a target is allowed before reacquire"
-	freepass_movetolerance(float) : "Player pass move tolerance" : 120 : "After granted 'free pass', the distance the target is allowed to move before reacquire"
+	freepass_timetotrigger(float) : "Player pass issue time" : "0" : "Amount of time an enemy is hidden after which a 'free pass' on reacquire is granted"
+	freepass_duration(float) : "Player pass duration" : "0" : "After granted 'free pass', the amount of time a target is allowed before reacquire"
+	freepass_movetolerance(float) : "Player pass move tolerance" : "120" : "After granted 'free pass', the distance the target is allowed to move before reacquire"
 	freepass_refillrate(float) : "Player pass refill rate" : "0.5" : "After free pass begins expiring, how much the time the target gets back for every second they hide again"
-	freepass_peektime(float) : "Player pass peek time" : 0 : "How long targets in cover are allowed to peek without penalty"
+	freepass_peektime(float) : "Player pass peek time" : "0" : "How long targets in cover are allowed to peek without penalty"
 
 	StartOn(choices) : "Start On" : 1 =
 	[
@@ -831,7 +833,7 @@
 	]
 	ammoamount(integer) : "Amount of ammo to give" : 1
 
-	citizentype(choices) : "Type" : "Default" =
+	citizentype(choices) : "Type" : 0 =
 	[
 		0 : "Default"
 		1 : "Downtrodden (Clean, blue uniform)"
@@ -840,7 +842,7 @@
 		4 : "Unique (Set a particular model)"
 	]
 
-	expressiontype(choices) : "Expression Type" : "Random" =
+	expressiontype(choices) : "Expression Type" : 0 =
 	[
 		0 : "Random"
 		1 : "Scared"
@@ -916,7 +918,7 @@
 
 @NPCClass base(BaseNPC, PlayerAlly) studio("models/Barney.mdl") = npc_fisherman : "Fisherman"
 [
-	ExpressionOverride(string) : "Facial expression override"
+	ExpressionOverride(string) : "Facial expression override" : : "Enter a VCD file to override facial expressions on this NPC."	
 	input SetExpressionOverride(string) : "Set facial expression override"
 ]
 
@@ -1003,7 +1005,7 @@
 ]
 
 
-@PointClass base(Parentname, BaseNPC) studio("models/editor/cone_helper.mdl") sphere(maxrange) line(255 0 0, targetname, pathcornername) = npc_launcher : "Missile launcher entity"
+@PointClass base(Parentname, BaseNPC) studio("models/editor/cone_helper.mdl") sphere(MaxRange) line(255 0 0, targetname, pathcornername) = npc_launcher : "Missile launcher entity"
 [
 	spawnflags(Flags) =
 	[
@@ -1031,22 +1033,22 @@
 		0: "Off"
 		1: "On"
 	]
-	LaunchDelay(integer) : "Launch Delay" : 8	    : "When ON, how long to wait between each launch"
-	LaunchSpeed(string) : "Launch Speed" : 200   : "Initial launch speed of missile (in up direction)"
+	LaunchDelay(integer) : "Launch Delay" : 8 : "When ON, how long to wait between each launch"
+	LaunchSpeed(float) : "Launch Speed" : "200" : "Initial launch speed of missile (in up direction)"
 	PathCornerName(target_destination) : "Path Corner Name" : "" : "Name of a path corner. If set launches a path-following missile, rather than a homing missile"
-	HomingSpeed(string) : "Homing Speed" : 0	    : "Speed to reach when homing"
-	HomingStrength(integer) : "Homing Strength" : 10    : "How strong in homing effect (0-100)"
+	HomingSpeed(float) : "Homing Speed" : "0" : "Speed to reach when homing"
+	HomingStrength(integer) : "Homing Strength" : 10 : "How strong in homing effect (0-100)"
 	HomingDelay(string) : "Homing Delay" : 0 : "Number of seconds to delay before homing starts"
 	HomingRampUp(string) : "Homing Ramp Up" : "0.5" : "Number of seconds it takes to reach full homing strength after homing delay"
-	HomingDuration(string) : "Homing Duration" : 5     : "Number of seconds the homing effect lasts"
-	HomingRampDown(string) : "Homing Ramp Down" : "1.0" : "Number of seconds it takes homing effect to decay after homing duration"
+	HomingDuration(string) : "Homing Duration" : 5 : "Number of seconds the homing effect lasts"
+	HomingRampDown(float) : "Homing Ramp Down" : "1.0" : "Number of seconds it takes homing effect to decay after homing duration"
 	Gravity(string) : "Gravity" : "1.0" : "Scale for effect of gravity. (1.0 = normal gravity)"
 	MinRange(integer) : "Min Range" : 100   : "Minimum distance a target can be to be attacked"
 	MaxRange(integer) : "Max Range" : 2048  : "Maximum distance a target can be to be attacked"
-	SpinMagnitude(string) : "Spin Magnitude" : 0	    : "Strength of spin in missile trajectory"
-	SpinSpeed(string) : "Spin Speed" : 0     : "How fast does the spin rotate through 360"
-	Damage(string) : "Damage" : 50    : "How much damage does each missile do"
-	DamageRadius(string) : "DamageRadius" : 200   : "How far away from impact does the missile do damage"
+	SpinMagnitude(float) : "Spin Magnitude" : "0" : "Strength of spin in missile trajectory"
+	SpinSpeed(string) : "Spin Speed" : 0 : "How fast does the spin rotate through 360"
+	Damage(string) : "Damage" : 50 : "How much damage does each missile do"
+	DamageRadius(string) : "DamageRadius" : 200 : "How far away from impact does the missile do damage"
 
 	// Outputs
 	output OnLaunch(void) : "Fires when missile is launched"
@@ -1072,7 +1074,7 @@
 	input FollowStrider(target_destination) : "Sets the name of the strider that this hunter should follow."
 
 	input SetMinigunTime(float) : "Time to shoot at any set minigun target."
-	input SetMinigunTarget(string) : "Hunter will shoot minigun at the named target."
+	input SetMinigunTarget(target_destination) : "Hunter will shoot minigun at the named target."
 
 	input DisableShooting(void) : "Forces the hunter to be melee-only."
 	input EnableShooting(void) : "Allows the hunter to use range attacks or melee attacks."
@@ -1142,15 +1144,15 @@
 	spawnrate(float) : "Spawn Rate (as percentage)" : "25" : "How dense the spore effect is. This percentage is not bound to 100, even values in the thousands are acceptable."
 ]
 
-@PointClass base(Targetname, Parentname, Targetname, EnableDisable) line(255 255 255, targetname, target) iconsprite("editor-ficool2/env_gunfire") = env_gunfire : "Gunfire Effect"
+@PointClass base(Targetname, Parentname, EnableDisable) line(255 255 255, targetname, target) iconsprite("editor-ficool2/env_gunfire") = env_gunfire : "Gunfire Effect"
 [
 	target(target_destination) : "Target" : "" : "Shoot at this target. REMEMBER - this is an effect only! It does not do damage!"
 
 	minburstsize(integer) : "Min Burst Size" : 2 : "Minimum number of rounds in a burst."
 	maxburstsize(integer) : "Max Burst Size" : 7 : "Maximum number of rounds in a burst."
 
-	minburstdelay(float) : "Min Delay Between Bursts" : 2 : "Minimum delay between bursts. (seconds)"
-	maxburstdelay(float) : "Max Delay Between Bursts" : 5 : "Maximum delay between bursts. (seconds)"
+	minburstdelay(float) : "Min Delay Between Bursts" : "2" : "Minimum delay between bursts. (seconds)"
+	maxburstdelay(float) : "Max Delay Between Bursts" : "5" : "Maximum delay between bursts. (seconds)"
 
 	rateoffire(float) : "Rate of fire" : 10 : "Expressed as rounds per second"
 
@@ -1187,7 +1189,7 @@
 	]
 ]
 
-@PointClass base(Parentname,Angles,Targetname) sphere(DamageRadius) studio("models/props_combine/headcrabcannister01b.mdl")  line(255 255 0, targetname, launchpositionname) = env_headcrabcanister : "Headcrab canister"
+@PointClass base(Parentname ,Angles, Targetname, Shadow) sphere(DamageRadius) studio("models/props_combine/headcrabcannister01b.mdl")  line(255 255 0, targetname, LaunchPositionName) = env_headcrabcanister : "Headcrab canister"
 [
 	spawnflags(Flags) =
 	[
@@ -1209,15 +1211,15 @@
 		2 : "Poison Headcrabs"
 	]
 	HeadcrabCount(integer) : "Headcrab count" : 6 : "Number of headcrabs to spawn on impact"
-	FlightSpeed(float) : "Flight Speed" : 3000 : "Speed to fly through the air"
-	FlightTime(float) : "Flight Time" : 5 : "Time to fly through the air in seconds"
-	StartingHeight(float) : "Starting Height" : 0 : "Relative height from the landing position at which the canister should be launched. Positive values mean launch it above the impact point, negative values mean launch it below."
-	MinSkyboxRefireTime(float) : "Min Refire Time" : 0 : "Min number of seconds before the cannister is refired. This will only work for cannisters placed in the skybox."
-	MaxSkyboxRefireTime(float) : "Max Refire Time" : 0 : "Max number of seconds before the cannister is refired. This will only work for cannisters placed in the skybox."
+	FlightSpeed(float) : "Flight Speed" : "3000" : "Speed to fly through the air"
+	FlightTime(float) : "Flight Time" : "5" : "Time to fly through the air in seconds"
+	StartingHeight(float) : "Starting Height" : "0" : "Relative height from the landing position at which the canister should be launched. Positive values mean launch it above the impact point, negative values mean launch it below."
+	MinSkyboxRefireTime(float) : "Min Refire Time" : "0" : "Min number of seconds before the cannister is refired. This will only work for cannisters placed in the skybox."
+	MaxSkyboxRefireTime(float) : "Max Refire Time" : "0" : "Max number of seconds before the cannister is refired. This will only work for cannisters placed in the skybox."
 	SkyboxCannisterCount(integer) : "Cannister count" : 1 : "Number of cannisters to fire in the skybox (0 means fire continuously, forever)."
-	Damage(float) : "Impact damage" : 150 : "Max damage the canister applies on impact"
-	DamageRadius(float) : "Impact damage radius": 750 : "Max radius of the impact damage for the canister"
-	SmokeLifetime(float) : "Smoke Duration" : 30 : "Duration that the canister smokes. -1 means always smoke."
+	Damage(float) : "Impact damage" : "150" : "Max damage the canister applies on impact"
+	DamageRadius(float) : "Impact damage radius": "750" : "Max radius of the impact damage for the canister"
+	SmokeLifetime(float) : "Smoke Duration" : "30" : "Duration that the canister smokes. -1 means always smoke."
 	LaunchPositionName(target_destination) : "Launch Position Name" : "" : "If the canister should launch to it's origin from another point within the world, this should specify an info_target at the launch origin."
 
 	// Inputs
@@ -1242,7 +1244,7 @@
 		1 : "Yes"
 	]
 
-	HealthRegenerateEnabled(choices) : "Regenerate Health" : 0 : "Whether or not the vortigaunt will recover his own health over time like vital allies, while in combat" =
+	HealthRegenerateEnabled(choices) : "Regenerate Health" : 0 : "Whether or not the vortigaunt will recover it's own health over time like vital allies, while in combat" =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -1253,8 +1255,8 @@
 	input DisableArmorRecharge(void) : "Do not allow armor recharging on players"
 	input ExtractBugbait(target_destination) : "Causes the vortigaunt to extract bugbait from the named target passed in."
 	input ChargeTarget(target_destination) : "Force the vortigaunt to charge the named target."
-	input EnableHealthRegeneration(void) : "Allow the vortigaunt to start regenerating his health over time, like vital allies."
-	input DisableHealthRegeneration(void) : "Stop the vortigaunt from regenerating his health. (Default behavior)"
+	input EnableHealthRegeneration(void) : "Allow the vortigaunt to start regenerating it's health over time, like vital allies."
+	input DisableHealthRegeneration(void) : "Stop the vortigaunt from regenerating it's health. (Default behavior)"
 	input TurnBlue(bool) : "If true, turn blue. If false, turn green. (Episodic)."
 	input TurnBlack(bool) : "If true, turn black. If false, be seen. (Episodic)."
 	input BeginCarryNPC(void) : "Begin to override our animations for 'carrying' an NPC. (Episodic)"
@@ -1312,8 +1314,8 @@
 
 	spawnflags(Flags) =
 	[
-		65536 : "Can Stomp Player" : 0
-		131072 : "Minimal damage taken from NPCs (1 point per missile)" : 0
+		65536 :  "[65536] Can Stomp Player (500 damage)" : 0		
+		131072 :  "[131072] Minimal damage taken from NPCs (1 point per missile)" : 0
 	]
 
 	//Inputs
@@ -1322,33 +1324,33 @@
 	input DisableMinigun(void) : "Disables the minigun until further notice by the EnableMinigun input."
 	input EnableMinigun(void) : "Enables the minigun if it was disabled by the DisableMinigun input."
 	input SetCannonTarget(target_destination) : "Strider will shoot cannon at this"
-	input FlickRagdoll(void) : "Strider will flick anyone he's skewered"
+	input FlickRagdoll(void) : "Strider will flick anyone it's skewered"
 
 	input StartPatrol(void) : "Start patrolling back and forth along the current track."
-	input StopPatrol(void) : "Stop patrolling back and forth along the track. This will cause the helicopter to come to rest at the track which he's currently flying toward."
-	input ChooseFarthestPathPoint(void) : "When tracking an enemy, choose the point on the path furthest from the enemy, but still in firing range"
-	input ChooseNearestPathPoint(void) : "When tracking an enemy, choose the point on the path nearest from the enemy"
-	input Crouch(void) : "Crouch down"
+	input StopPatrol(void) : "Stop patrolling back and forth along the track. This will cause the helicopter to come to rest at the track which it's currently flying toward."
+	input ChooseFarthestPathPoint(void) : "When tracking an enemy, choose the point on the path furthest from the enemy, but still in firing range."
+	input ChooseNearestPathPoint(void) : "When tracking an enemy, choose the point on the path nearest from the enemy."
+	input Crouch(void) : "Crouch down."
 	input CrouchInstantly(void) : "Crouch instantly. This makes the Strider pop to a crouch. Do not do this where players can observe."
-	input Stand(void) : "Stand up from crouch"
-	input DisableCrouchWalk(void)
-	input EnableCrouchWalk(void)
+	input Stand(void) : "Stand up from crouch."
+	input DisableCrouchWalk(void) : "Prevents the strider from crouch walking."
+	input EnableCrouchWalk(void) : "Allows the strider to crouch walk."
 
 	input SetTargetPath(target_destination) : "Set a path for the strider to patrol. The strider will first move to the closest point on the path"
 	input ClearTargetPath(void) : "Clear the strider patrol path"
 
-	input EnableAggressiveBehavior(void) : "Use aggressive behavior. Fire faster, more frequently"
+	input EnableAggressiveBehavior(void) : "Use aggressive behavior. Fire faster, more frequently."
 	input DisableAggressiveBehavior(void) : "Stop using aggressive behavior. (Revert to normal)"
 
 	input StopShootingMinigunForSeconds(float) : "Stop shooting the minigun for a period of time (specify seconds as parameter)"
 
-	input DisableCrouch(void) : "Prevent the Strider from crouching"
+	input DisableCrouch(void) : "Prevent the Strider from crouching."
 	input DisableMoveToLOS(void) : "Prevent the Strider from seeking Line of Sight to target. (Hold position)"
 
 	input DisableCollisionWith(target_destination) : "Disable collision with a given object."
 	input EnableCollisionWith(target_destination) : "Reenable collision with a given object."
 
-	input ScaleGroundSpeed(float) : "Scale the movement speed of the strider"
+	input ScaleGroundSpeed(float) : "Scale the movement speed of the strider."
 
 	disablephysics(choices) : "Disable physics (reduce CPU)" : 0 =
 	[
@@ -1361,11 +1363,11 @@
 [
 	spawnflags(Flags) =
 	[
-		65536 : "Cheap death" : 0
-		131072 : "Ambush Mode"		: 0
+		65536 : "[65536] Cheap death (Will not spawn gibs 50% of the time it dies)" : 0
+		131072 :  "[131072] Ambush Mode (Starts with tongue retracted, waiting for input to drop it)"		: 0
 	]
 
-	RestDist(float) : "Rest Distance" : 16 : "Distance above the ground that the tongue should lie when the barnacle is at rest"
+	RestDist(float) : "Rest Distance" : "16" : "Distance above the ground that the tongue should lie when the barnacle is at rest"
 
 	input DropTongue(void) : "Drop tongue"
 	input SetDropTongueSpeed(integer) : "Set Drop Tongue speed"
@@ -1383,7 +1385,7 @@
 	input OmniscientOn(void) : "Gunship knows target's location even when target is out of sight or behind cover"
 	input OmniscientOff(void) : "Gunship relies on normal sight functions to locate target"
 	input BlindfireOn(void ) : "Gunship will fire at an unseen target, attempting to punch through to them"
-	input BlindfireOff(void ) : "Gunship only fires at viusible target"
+	input BlindfireOff(void ) : "Gunship only fires at visible target"
 	input SetPenetrationDepth( float ) : "Set penetration depth of bullets"
 
 	input SetDockingBBox( void ) : "Shrink Bounding Box"
@@ -1416,7 +1418,7 @@
 [
 ]
 
-@PointClass base(Targetname, Parentname) iconsprite("editor/info_target.vmt") iconsprite("vizzys-icons/info_target_gunshipcrash") = info_target_gunshipcrash : "Gunship Crash Target"
+@PointClass base(Targetname, Parentname) iconsprite("vizzys-icons/info_target_gunshipcrash") = info_target_gunshipcrash : "Gunship Crash Target"
 [
 	input Enable(void) : "Enable the crash target."
 	input Disable(void) : "Disable the crash target."
@@ -1426,11 +1428,11 @@
 [
 	spawnflags(Flags) =
 	[
-		32768 : "Wait for input before dropoff" : 0
+		32768 : "[32768] Wait for input before dropoff (Waits for the StopWaitingForDropoff input before releasing cargo)" : 0
 	]
 
 	LandTarget(target_destination) : "Land target name"
-	GunRange(float) : "Crate Gun Range" : 2048 : "If the dropship's carrying a crate with a gun on it, it'll only shoot targets within this range."
+	GunRange(float) : "Crate Gun Range" : "2048" : "If the dropship's carrying a crate with a gun on it, it'll only shoot targets within this range."
 
 	RollermineTemplate(target_destination) : "Name of Rollermine Template" : "" : "If this dropship drops any rollermines due to the 'DropMines' input being fired, it will use this template for the rollermines it creates. If left blank, ordinary rollermines will be dropped."
 
@@ -1464,8 +1466,8 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	CrateType(Choices) : "Crate Type" : 2 =
 	[
 		-3 : "Jeep (No crate)"
-		-2 : "APC (No crate)"
-		-1 : "Strider (No crate)"
+		-2 : "APC (No crate, Deploy with DropAPC)"
+		-1 : "Strider (No crate, Deploy with DropStrider)"
 		0 : "Roller Hopper"
 		1 : "Soldier Crate"
 		2 : "None"
@@ -1478,7 +1480,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	input DropStrider(void) : "Drop the Strider you're carrying. Now."
 	input DropAPC(void) : "Drop the APC you're carrying. Now."
 	input Hover(target_destination) : "Hover over a named target entity until told to fly to a path."
-	input Pickup(target_destination) : "Pickup an entity."
+	input Pickup(target_destination) : "Pick up that entity."
 	input SetLandTarget(target_destination) : "Set my land target name."
 	input SetGunRange(float) : "Set my crate gun's range."
 
@@ -1501,18 +1503,18 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 [
 	spawnflags(Flags) =
 	[
-		65536 : "Loud rotor wash sound" : 0
-		131072 : "Electrical drone" : 0
-		262144 : "Helicopter lights" : 0
-		524288 : "Ignore avoid spheres+boxes" : 0
-		1048576 : "More aggressive attacks" : 0
-		2097152 : "Cast long shadow" : 0
+		65536 :  "[65536] Loud rotor wash sound (Makes the propeller noise 10 times as loud)" : 0
+		131072 : "[131072] Electrical drone (Replaces heli with bomb, make zapping noises, and damages enemies within a small radius. Beta)" : 0
+		262144 : "[262144] Helicopter lights (Puts red blinking lights on the helicopter)" : 0
+		524288 : "[524288] Ignore avoid spheres+boxes" : 0
+		1048576 : "[1048576] More aggressive attacks (Repositions more, holds gun charge if enemy hides, always knows where enemy is)" : 0
+		2097152 : "[2097152] Cast long shadow (2048 units)" : 0
 	]
 
 	GracePeriod(float) : "Grace Period" : "2.0" : "Time in seconds the helicopter has to see the player before he starts shooting"
 	PatrolSpeed(float) : "Patrol Speed" : "0" : "Speed at which the helicopter moves if he has no enemy."
 
-	noncombat(choices) : "Non-combat (Do not precache gibs)" : "No" =
+	noncombat(choices) : "Non-combat (Do not precache gibs)" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -1567,7 +1569,8 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 [
 	spawnflags(Flags) =
 	[
-		65536 : "Is a dud" : 0
+		1 :  "[1] Megabomb (Bombs explode automatically, roll less, and are quiet until explosion)" : 0
+		65536 :  "[65536] Is a dud (Bomb will only explode after being launched by the gravity gun)" : 0
 	]
 
 	// Inputs
@@ -1584,10 +1587,10 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	[
 		65536 : "Avoid the sphere above and below" : 0
 	]
-	radius(float) : "Radius" : 128
+	radius(float) : "Radius" : "128" : "Sphere Radius"
 ]
 
-@SolidClass base(Origin, Angles, Parentname) color(255 255 0) = npc_heli_avoidbox : "Helicopter avoidance box"
+@SolidClass base(Origin, Angles, Parentname, Targetname) color(255 255 0) = npc_heli_avoidbox : "Helicopter avoidance box"
 [
 	spawnflags(Flags) =
 	[
@@ -1691,32 +1694,32 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 [
 	spawnflags(Flags) =
 	[
-		65536 : "No Dynamic Light" : 0
-		131072: "Strider Scout Scanner" : 0
+		65536 :  "[65536] No Dynamic Light" : 0
+		131072: "[131072] Strider Scout Scanner (Tells npc_striders where the enemy in the picture is)" : 0
 	]
 
-	spotlightlength(integer) : "SpotlightLength" : 500
-	spotlightwidth(integer) : "SpotlightWidth" : 50
+	spotlightlength(integer) : "Spotlight Length" : 500 : "Length of scanner's spotlight."
+	spotlightwidth(integer) : "Spotlight Width" : 50 : "Width of scanner's spotlight."
 
-	spotlightdisabled(choices) : "SpotlightDisabled" : 0 =
+	spotlightdisabled(choices) : "SpotlightDisabled" : 0 : "Should this scanner's spotlight be disabled?" =
 	[
 		0 : "No"
 		1 : "Yes"
 	]
 
-	ShouldInspect(choices) : "Should inspect" : 1 =
+	ShouldInspect(choices) : "Should inspect" : 1 : "Should this scanner locate and inspect NPCs?" =
 	[
 		0 : "No"
 		1 : "Yes"
 	]
 
-	OnlyInspectPlayers(choices) : "Only Inspect Players" : 0 =
+	OnlyInspectPlayers(choices) : "Only Inspect Players" : 0 : "Should this scanner inspect only the player?" =
 	[
 		0 : "No"
 		1 : "Yes"
 	]
 
-	NeverInspectPlayers(choices) : "Never Inspect Players" : 0 =
+	NeverInspectPlayers(choices) : "Never Inspect Players" : 0 : "Should this scanner avoid the player?" =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -1725,7 +1728,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	input DisableSpotlight(void) : "DisableSpotlight"
 	input InspectTargetPhoto(target_destination) : "Tells the scanner to photograph the given entity, named by classname or by target name. !activator or !player works here also."
 	input InspectTargetSpotlight(target_destination) : "Tells the scanner to spotlight the given entity, named by classname or by target name. !activator or !player works here also."
-	input InputSetFlightSpeed(integer) : "Sets the flight speed of the scanner"
+	input SetFlightSpeed(integer) : "Sets the flight speed of the scanner"
 	input InputShouldInspect(integer) : "Set whether should inspect or not"
 	input SetFollowTarget(target_destination) : "Set target to follow until told otherwise"
 	input ClearFollowTarget(void) : "Stop following our target"
@@ -1743,10 +1746,11 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 [
 	spawnflags(Flags) =
 	[
-		65536 : "Start packed up (folded and engine off)" : 0
-		131072 : "Don't use any damage effects" : 0
-		262144 : "Use Air Nodes" : 0
-		1048576 : "No Danger Sounds" : 0
+		65536 : "[65536] Start packed up (Folded and engine off)" : 0
+		131072 : "[131072] Don't use any damage effects (Smoke trail)" : 0
+		262144 : "[262144] Use Air Nodes" : 0
+		524288 : "[524288] Carried (Disables movement, solidity, and the engine sound)" : 0
+		1048576 : "[1048576] No Danger Sounds (Does not tell NPCs to back away from the manhack)" : 0
 	]
 
 	input DisableSwarm(void) : "Disable the manhack swarm behavior."
@@ -1790,15 +1794,15 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 	spawnflags(Flags) =
 	[
-		131072 : "Simple cops" : 0
-		262144 : "Rappel (UNCHECK THIS IF IT IS CHECKED!)" : 0
-		524288 : "Always stitch" : 0
-		1048576 : "No chatter" : 0
-		2097152 : "Arrest enemies" : 0
-		4194304 : "No far stitching" : 0
-		8388608 : "Prevent manhack toss" : 0
-		16777216: "Allowed to respond to thrown objects" : 0
-		33554432: "Mid-range attacks (halfway between normal + long-range)" : 0
+		131072 : "[131072] Simple cops (Sets health to 26 instead of 40, more dramatic flinch animations)" : 0
+		262144 : "[262144] Rappel (UNCHECK THIS IF IT IS CHECKED!)" : 0
+		524288 : "[524288] Always stitch (If cop has SMG & player is beneath, shoot a meandering path of bullets even if player isnt in boat)" : 0
+		1048576 : "[1048576] No chatter" : 0
+		2097152 : "[2097152] Arrest enemies (Enemies are 'arrested')" : 0
+		4194304 : "[4194304] No far stitching (Stop stitching if the player is over 6000 units away)" : 0
+		8388608 : "[8388608] Prevent manhack toss (Deploying them can be allowed with EnableManhackToss)" : 0
+		16777216: "[16777216] Respond to thrown objects (If I have stunstick and I get something thrown at me, allow me to chase player)" : 0
+		33554432: "[33554432] Mid-range attacks (halfway between normal + long-range: 3500 units)" : 0
 	]
 
 	// Inputs
@@ -1854,7 +1858,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 		1 : "Yes"
 	]
 
-	ShouldHaveEMP(choices) : "Should alyx have her EMP?" : "1" =
+	ShouldHaveEMP(choices) : "Should Alyx have her EMP?" : "1" =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -1865,7 +1869,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	input AllowInteraction(void) : "Allow Alyx's 'hacking' AI to run."
 	input DisallowInteraction(void) : "Disallow Alyx's 'hacking' AI."
 	input AllowDarknessSpeech(bool) : "Enables or disables Alyx's darkness speech ('where are you', etc)."
-	input SetAnimLockedEntity(string) : "Sets Alyx to take her animation and cycle position from another entity."
+	input SetAnimLockedEntity(target_destination) : "Sets Alyx to take her animation and cycle position from another entity."
 	input ClearAnimLockedEntity(void) : "Stops Alyx from taking her animation locking from another character."
 	input GiveEMP(bool): "Gives or removes the EMP tool."
 
@@ -1874,13 +1878,11 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	output OnPlayerUse(void) : "Fires when a player +USEs Alyx."
 
 	// Vehicle entry/exit input (ultimately will reside in TalkNPC)
-	input EnterVehicle(string) : "Make Alyx enter the vehicle specified by name."
-	input EnterVehicleImmediately(string) : "Make Alyx enter the vehicle specified by name immediately via teleportation."
+	input EnterVehicle(target_destination) : "Make Alyx enter the vehicle specified by name."
+	input EnterVehicleImmediately(target_destination) : "Make Alyx enter the vehicle specified by name immediately via teleportation."
 	input ExitVehicle(void) : "Make Alyx exit the vehicle she's in."
 	input CancelEnterVehicle(void) : "Stops Alyx from trying to enter the vehicle if she's outside of it."
 
-	// Outputs
-	output OnPlayerUse(void) : "Fires when a player +USEs Alyx"
 ]
 
 @PointClass base(Targetname, EnableDisable) iconsprite("vizzys-icons/ai_goal_operator") = ai_goal_operator : "Indicates items in the world that some NPCs may operate upon"
@@ -1891,13 +1893,13 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 	contexttarget(target_destination) :"Context target" : "" : "(Optional) Name of an entity that the operator will use within context."
 
-	state(choices) : "Initial State" : 0 =
+	state(choices) : "Initial State" : 0 : "Determines if the item can be used (not blocked or locked)" =
 	[
 		0 : "Not ready (closed, locked, etc)"
 		1 : "Ready (open and accessible)"
 	]
 
-	moveto(choices) : "How should NPC approach?" : 1 =
+	moveto(choices) : "How should NPC approach?" : 1 : "Should this entity's NPCs run or walk?" =
 	[
 		0 : "DO NOT USE THIS SETTING"
 		1 : "Walk"
@@ -1941,7 +1943,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 	spawnflags(Flags) =
 	[
-		65536 : "Ignore speech semaphore" : 0
+		65536 : "[65536] Ignore speech semaphore (Set to allow NPCs to talk over Breen. Same as Don't Use Speech Semaphore keyvalue)" : 0
 	]
 ]
 
@@ -1956,14 +1958,14 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 @NPCClass base(BaseNPC) studio("models/dog.mdl") = npc_dog : "d0g"
 [
 	//Inputs
-	input SetPickupTarget(string) : "Sets the target entity for dog to pickup."
-	input StartCatchThrowBehavior(string) : "Tells d0g to start playing with the player. You can pass in the name of the object you want him to play with otherwise he'll find the closes phys_object."
-	input StopCatchThrowBehavior(string) : "Stop the catch and throw behavior."
+	input SetPickupTarget(target_destination) : "Sets the target entity for dog to pickup."
+	input StartCatchThrowBehavior(target_destination) : "Tells d0g to start playing with the player. You can pass in the name of the object you want him to play with otherwise he'll find the closes phys_object."
+	input StopCatchThrowBehavior(void) : "Stop the catch and throw behavior."
 	input PlayerPickupObject(void) : "Tells d0g the Gravity Gun just picked up an object."
 	input StartWaitAndCatch(void) : "Tells d0g to wait for the player to throw an object at him."
 	input StopWaitAndCatch(void) : "Tells d0g to stop waiting for the player."
 	input SetThrowArcModifier(float) : "Used to pass in a modifier for d0g's object flight arc."
-	input SetThrowTarget(string) : "Set d0g's throw target (pass in !player if you want the player)"
+	input SetThrowTarget(target_destination) : "Set d0g's throw target (pass in !player if you want the player)"
 	input TurnBoneFollowersOff(void) : "Turn dog's bone followers off"
 	input TurnBoneFollowersOn(void) : "Turn dog's bone followers on"
 
@@ -1988,7 +1990,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 [
 	model(studio) : "Model"
 
-	hull_name(choices) : "Hull type" : "Human" =
+	hull_name(choices) : "Hull type" : "HUMAN_HULL" =
 	[
 		"HUMAN_HULL" : "Human"
 		"WIDE_HUMAN_HULL" : "Wide"
@@ -2021,7 +2023,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	additionalequipment(choices) : "Weapons" : "0" =
 	[
 		"weapon_pistol" : "Pistol"
-		"weapon_ar2" : "AR2"
+		"weapon_ar2" : "AR2 (Pulse Rifle)"
 		"weapon_shotgun" : "Shotgun"
 		"weapon_smg1" : "SMG1"
 		"weapon_stunstick" : "Stun Stick"
@@ -2034,16 +2036,16 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 [
 	spawnflags(Flags) =
 	[
-		1024 : "Random spawn node" : 0
-		2048 : "Try to spawn close to the current target" : 0
-		4096 : "Pick a random fight target" : 0
-		8192 : "Try to play blocked effects near the player" : 0
+		1024 : "[1024] Random spawn node (If using Hint Group spawning, picks any valid hint instead of the nearest one)" : 0
+		2048 : "[2048] Try to spawn close to the current target (Enables Near Target spawning behavior instead of Hint Group or Simple)" : 0
+		4096 : "[4096] Pick a random fight target (If the string in Fight target matches multiple entities, up to 4, pick randomly)" : 0
+		8192 : "[8192] Try to play blocked effects near the player (If burrow points get blocked, play effects of antlions hitting blocker)" : 0
 	]
 
 	TemplateName(target_destination) : "Name of template NPC"
 
-	spawngroup(target_destination) : "Spawn on Hint Group" : "" : "If specified, children will spawn on a hint node from this group, nearest the target."
-	spawnradius(float) : "Spawn radius" : 512 : "Target must be within this distance of any node in the hint group specified above. If the target is outside the radius, no NPC will spawn."
+	spawngroup(string) : "Spawn on Hint Group" : "" : "If specified, children will spawn on a hint node from this group, nearest the target."
+	spawnradius(float) : "Spawn radius" : "512" : "Target must be within this distance of any node in the hint group specified above. If the target is outside the radius, no NPC will spawn."
 	spawntarget(target_destination): "Spawn target" : "" : "Targetname of the entity to try and spawn near."
 	fighttarget(target_destination): "Fight target" : "" : "Targetname of an entity used as a goal for the children to fight to."
 	followtarget(target_destination): "Follow target" : "" : "Targetname of an entity used as a goal for the children to follow."
@@ -2085,7 +2087,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 @PointClass base(Targetname) sphere(repelradius) color(0 0 255) iconsprite("vizzys-icons/point_antlion_repellant") = point_antlion_repellant : "Antlion Repellant"
 [
-	repelradius(float): "Repell radius" : 512 : "Antlions aren't allowed to be inside this radius"
+	repelradius(float): "Repel radius" : "512" : "Antlions aren't allowed to be inside this radius"
 	input Enable(void) : "Enable"
 	input Disable(void) : "Disable"
 ]
@@ -2120,7 +2122,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	m_iszPlay(string) : "Action Animation" : "" : "The name of the main sequence (such as 'reload02') or activity (such as 'ACT_RELOAD') to play."
 	m_iszPostIdle(string) : "Post Action Idle Animation" : "" : "The name of the sequence (such as 'idle01') or activity (such as 'ACT_IDLE') to play after the action animation."
 	m_iszCustomMove(string) : "Custom Move Animation" : "" : "Used in conjunction with the 'Custom movement' setting for the 'Move to Position' property, specifies the sequence (such as 'crouch_run01') or activity (such as 'ACT_RUN') to use while moving to the scripted position."
-	m_bLoopActionSequence(Choices) : "Loop Action Animation?" : 0 =
+	m_bLoopActionSequence(Choices) : "Loop Action Animation?" : 0 : "Loops the action animation until the sequence is cancelled or interrupted." =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -2178,11 +2180,11 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 [
 	spawnflags(Flags) =
 	[
-		1 : "Fire Once" : 1
-		2 : "Followers Only" : 0
-		4 : "Interrupt Speech" : 1
-		8 : "Concurrent" : 0
-		16 : "Speak to Activator" : 1
+		1 : "[1] Fire Once"  : 1
+		2 : "[2] Followers Only (Can only be spoken by NPCs following the player)" : 0
+		4 : "[4] Interrupt Speech" : 1
+		8 : "[8] Concurrent (Allow other NPCs to keep talking during this sentence)" : 0
+		16 : "[16] Speak to Activator (NPC turns to face the !activator)" : 1
 	]
 
 	sentence(string) : "Sentence Name" : ""
@@ -2210,20 +2212,20 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 @PointClass base(Targetname, Parentname) iconsprite("vizzys-icons/scripted_target") = scripted_target : "Scripted Target"
 [
-	StartDisabled(choices) : "Start Disabled" : 1 =
+	StartDisabled(choices) : "Start Disabled" : 1 : "Should this entity be disabled on spawn?" =
 	[
 		0 : "No"
 		1 : "Yes"
 	]
 
-	m_iszEntity(npcclass) : "Target NPC"
+	m_iszEntity(npcclass) : "Target NPC" : : "Targeted NPC Class."
 	m_flRadius(integer) : "Search Radius (0=everywhere)" : 0 : "Radius to search within for an NPC to use. 0 searches everywhere."
 
-	MoveSpeed(integer) : "Move Speed" : 5 : "How quickly should target move between scripted targets"
-	PauseDuration(integer) : "Pause Duration" : 0 : "How long should target pause at scripted target"
-	EffectDuration(integer) : "Effect Duration" : 2 : "How long should any associated effect last"
+	MoveSpeed(integer) : "Move Speed" : 5 : "How quickly should target move between scripted targets."
+	PauseDuration(integer) : "Pause Duration" : 0 : "How long should target pause at scripted target."
+	EffectDuration(integer) : "Effect Duration" : 2 : "How long should any associated effect last."
 
-	target(target_destination) : "Next Target" : : "Next scripted target"
+	target(target_destination) : "Next Target" : : "Next scripted target."
 
 	// Inputs
 	input Enable(void) : "Enable this entity"
@@ -2248,11 +2250,11 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 		4 : "Neutral"
 	]
 
-	radius(float) : "Radius for subject" : 0
+	radius(float) : "Radius for subject" : "0" : "Only NPCs within the radius distance of this entity will have their dispositions changed."
 
 	rank(integer) : "Disposition Priority" : 0 : "How much the Subject(s) should Like/Hate/Fear the Target(s). Higher priority = stronger feeling."
 
-	StartActive(choices) : "Start Active" : 0 =
+	StartActive(choices) : "Start Active" : 0 : "Should this entity relationship be active on entity spawn?" =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -2266,8 +2268,8 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 	spawnflags(flags) =
 	[
-		1 : "Notify subject of target's location" : 0
-		2 : "Notify target of subject's location" : 0
+		1 : "[1] Notify subject of target's location" : 0
+		2 : "[2] Notify target of subject's location" : 0
 	]
 
 	// Inputs
@@ -2279,8 +2281,8 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 @PointClass base(Targetname) iconsprite("editor-ficool2/ai_ally_manager") = ai_ally_manager : "AI Ally Manager"
 [
-	maxallies(integer) : "Maximum number of allies" : 5
-	maxmedics(integer) : "Maximum number of medics" : 1
+	maxallies(integer) : "Maximum number of allies" : 5 : "Maximum number of allies."
+	maxmedics(integer) : "Maximum number of medics" : 1 : "Maximum number of allies that are medics."
 
 	// Inputs
 	input SetMaxAllies(integer) : "Set maximum number of allies"
@@ -2307,19 +2309,19 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 @BaseClass base(Targetname) = LeadGoalBase
 [
 	actor(target_name_or_class) : "Actor(s) to affect"
-	goal(target_destination) : "Target Entity"
-	WaitPointName(target_destination) : "Point to wait at if the target's not visible"
-	WaitDistance(float) : "Wait until player gets this close"
-	LeadDistance(float) : "Lead Distance" : "64" : "The player is considered to be lagging if he's beyond this distance. The Actor will consider retrieving when the player is 4x 'Lead Distance' away."
+	goal(target_destination) : "Target Entity" :  : "The name of the entity that the NPC will lead the player to (i.e. an info_target)."
+	WaitPointName(target_destination) : "Point to wait at if the target's not visible" :  : "If the NPC loses line-of-sight to the player, it will return to this entity (i.e. an info_target)."
+	WaitDistance(float) : "Wait until player gets this close" :  : "The player must be within this distance of the NPC before the NPC initially begins leading them."
+	LeadDistance(float) : "Lead Distance" : "64" : "The player is considered to be lagging if they're beyond this distance. The Actor will consider retrieving when the player is 4x 'Lead Distance' away."
 	RetrieveDistance(float) : "Retrieve Distance" : "96" : "The distance from the player that the NPC should return to when retrieving a lagging player. Must be between ('Lead Distance' + 24) and ('Lead Distance' * 4) to avoid the leader ping-ponging."
 	SuccessDistance(float) : "Success Distance" : "0" : "The distance from the player (to the NPC) that the player must be within for the Lead to succeed, once the NPC has reached the goal. If set to 0, it'll use the lead distance instead (for legacy support)."
-	Run(choices) : "Run instead of Walk" : "0" =
+	Run(choices) : "Run instead of Walk" : "0" : "Should the NPC run instead of walk?" =
 	[
 		"0" : "No"
 		"1" : "Yes"
 	]
 
-	Retrieve(choices) : "Retrieve player?" : 1 =
+	Retrieve(choices) : "Retrieve player?" : 1 : "Should NPC run/walk to retrieve player? No means they will stand and wait." =
 	[
 		0 : "No, just idle and wait"
 		1 : "Yes, move to retrieve"
@@ -2356,20 +2358,21 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	PostArrivalConceptModifier(string)	: "Post-arrival concepts modifier"
 	SuccessConceptModifier(string)		: "Success concept modifier" : "" : "Appended to the keyvalues passed into the response rules when the 'TLK_LEAD_SUCCESS' concept is spoken."
 	FailureConceptModifier(string)		: "Failure concept modifier" : "" : "Appended to the keyvalues passed into the response rules when the 'lead_fail' concept is spoken."
-	ComingBackConceptModifier(string)	: "Coming Back concept modifier" : "" : "Appended to the keyvalues passed into the response rules when the 'TLK_LEAD_RETRIEVE' concept is spoken. Spoken as the NPC starts returning to the player to retrieve him."
-	RetrieveConceptModifier(string)		: "Retrieve concept modifier" : "" : "Appended to the keyvalues passed into the response rules when the 'TLK_LEAD_COMINGBACK' concept is spoken. Spoken when NPC has finally reached the player to retrieve him."
+	ComingBackConceptModifier(string)	: "Coming Back concept modifier" : "" : "Appended to the keyvalues passed into the response rules when the 'TLK_LEAD_RETRIEVE' concept is spoken. Spoken as the NPC starts returning to the player to retrieve them."
+	RetrieveConceptModifier(string)		: "Retrieve concept modifier" : "" : "Appended to the keyvalues passed into the response rules when the 'TLK_LEAD_COMINGBACK' concept is spoken. Spoken when NPC has finally reached the player to retrieve them."
 
 	// Spawnflags
 	spawnflags(Flags) =
 	[
-		1 : "No def success" : 0
-		2 : "No def failure" : 0
-		4 : "Use goal facing" : 1
+		1 : "[1] No def success" : 0
+		2 : "[2] No def failure" : 0
+		4 : "[4] Use goal facing" : 1
 	]
 
 	// Inputs
 	input Activate( void ) : "Begin the leading behavior"
 	input Deactivate( void ) : "Stop the leading behavior"
+	input UpdateActors( void ) : "Forces an update on this goal's actors."
 
 	input SetSuccess( void ) : "Notify success of leading"
 	input SetFailure( void ) : "Notify failure of leading"
@@ -2391,7 +2394,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	]
 ]
 
-@PointClass base(LeadGoalBase) iconsprite("editor/ai_goal_lead.vmt") = ai_goal_lead_weapon :
+@PointClass base(LeadGoalBase) iconsprite("vizzys-icons/ai_goal_lead_weapon.vmt") = ai_goal_lead_weapon :
 	"AI Goal Lead (Weapon). A version of the ai_goal_lead entity that requires the player to have the specified weapon before the Actor(s) will lead the player to their target."
 [
 	WeaponName(choices) : "Weapon" : "weapon_bugbait" =
@@ -2429,17 +2432,21 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 	MaximumState(choices) : "Maximum state" : 1 =
 	[
-		1 : "Idle"
+		1 : "Idle (will never fight)"
 		2 : "Alert"
 		3 : "Combat"
 	]
 
-	Formation(choices) : "Formation" : 0 =
+	Formation(choices) : "Formation" : 0 : "What formation should this entity follow. Some formations are NPC-specific (i.e. Hunter)." =
 	[
 		0 : "Close circle"
 		1 : "Wide circle"
+		2 : "Antlion (For antlions following player)"
+		3 : "Commander (For citizens following player)"
+		4 : "Tight circle"
 		5 : "Medium circle"
 		6 : "Sidekick"
+		7 : "Hunter (For hunters following striders)"
 		8 : "Vortigaunt"
 	]
 
@@ -2479,8 +2486,8 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	]
 
 	// Inputs
-	input Activate(void)
-	input Deactivate(void)
+	input Activate(void) : "Activate the battle line"
+	input Deactivate(void)  : "Deactivate the battle line"
 ]
 
 @PointClass base(Targetname) iconsprite("editor/ai_goal_standoff.vmt") = ai_goal_standoff : "AI Goal Standoff"
@@ -2502,9 +2509,9 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 	HintGroupChangeReaction(Choices) : "Reaction to tactical change" : 1 : "What to do if leader moves, threat is neutralized, hint group changes, etc" =
 	[
-		0 : "Move when ready (default AI)"
-		1 : "Move when seek cover"
-		2 : "Move immediately"
+		0 : "Move when ready (Default AI)"
+		1 : "Move when seek cover (Move when cover is needed)"
+		2 : "Move immediately (Move to a different position, if we want to, when change occurs)"
 	]
 
 	Aggressiveness(Choices) : "Aggressiveness" : 2 =
@@ -2551,6 +2558,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	// Inputs
 	input Activate( void ) : "Begin contesting position"
 	input Deactivate( void ) : "Cease contesting position"
+	input UpdateActors( void ) : "Forces an update on this goal's actors."
 	input SetAggressiveness(integer) : "Set aggressiveness"
 ]
 
@@ -2558,11 +2566,11 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 [
 	spawnflags(Flags) =
 	[
-		2 : "Knock-out target past crossing plane" : 0
-		4 : "Do not leave post" : 0
+		2 : "[2] Knock-out target past crossing plane (screen flashes when going past cop. Teleport player to fake arrest)" : 0
+		4 : "[4] Do not leave post (cop will not move to attack. Another cop might if they're free to)" : 0
 	]
 
-	policeradius(float) : "Radius" : 512 : "Radius to police"
+	policeradius(float) : "Radius" : "512" : "Radius to police"
 	policetarget(target_destination) : "Target" : "" : "Target to police"
 
 	// Inputs
@@ -2581,7 +2589,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	"(Assault) rally point"
 [
 	assaultpoint(target_destination) : "Assault Point" : "" : "Location to move to as assault begins"
-	assaultdelay(float) : "Assault Delay" : 0 : "How long to wait after cue is given before assault begins."
+	assaultdelay(float) : "Assault Delay" : "0" : "How long to wait after cue is given before assault begins."
 	rallysequence(string) : "Rally Sequence" : "" : "Override the NPC's wait activity by entering a sequence name."
 	priority(integer) : "Priority" : 1 : "Higher priority rally points get selected first."
 
@@ -2617,7 +2625,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 		1 : "Yes"
 	]
 
-	allowdiversionradius(float) : "Diversion Proximity" : 0 : "If Allow Diversion is set, NPC will only divert from assault to attack an enemy that is within this distance of the assault point. 0 = No limit."
+	allowdiversionradius(float) : "Diversion Proximity" : "0" : "If Allow Diversion is set, NPC will only divert from assault to attack an enemy that is within this distance of the assault point. 0 = No limit."
 
 	nevertimeout(choices) : "Never Timeout" : 0 : "If set, the assault never ends for NPCs assaulting this point. Useful for forcing NPCs back to a point." =
 	[
@@ -2633,7 +2641,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 	spawnflags(Flags) =
 	[
-		1 : "Clear this point upon arrival, UNCONDITIONALLY" : 0
+		1 : "[1] Clear this point upon arrival, UNCONDITIONALLY" : 0
 	]
 
 	forcecrouch(choices) : "Force Crouch" : 0 : "NPCs using this assault point are forced into crouching while holding it." =
@@ -2686,14 +2694,14 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 	AssaultCue(choices) : "Assault Cue" : 1 =
 	[
-		1 : "Entity System Input"
-		2 : "Gunfire"
-		3 : "Don't wait for a cue."
+		1 : "Entity System Input (BeginAssault)"
+		2 : "Gunfire  (When the entity 'hears' gunfire TODO: Broken?)"
+		3 : "Don't wait for a cue. (Attack immediately after rallying finish)"
 	]
 
-	RallySelectMethod(choices) : "Rally Point Selection Method" : 0 =
+	RallySelectMethod(choices) : "Rally Point Selection Method" : 0 : "How NPCs will decide which rally point to move to." =
 	[
-		0 : "Priority, Distance (default)"
+		0 : "Priority. If multiple tie for priority, then by Distance (default)"
 		1 : "Random"
 	]
 
@@ -2708,7 +2716,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 [
 	actor(target_name_or_class) : "Actor(s) to affect" : "" : "NPC's that should act busy"
 
-	StartActive(choices) : "Start Active" : 0 =
+	StartActive(choices) : "Start Active" : 0 : "Should this entity be active on spawn?" =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -2720,8 +2728,8 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 		1 : "Classname"
 	]
 
-	busysearchrange(float) : "Search Range for Busy Hints" : 2048
-	visibleonly(choices) : "Visible Busy Hints Only" : 0 =
+	busysearchrange(float) : "Search Range for Busy Hints" : "2048" : "Range in which this NPC will search for busy hints."
+	visibleonly(choices) : "Visible Busy Hints Only" : 0 : "Should this NPC use only visible busy hints?" =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -2770,7 +2778,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	]
 
 	output OnNPCLostSeeEntity(void) : "Fired when the NPC loses sight of the see entity (if one is specified)."
-	output OnNPCSeeEnemy(void) : "Fired when this NPC leaves his actbusy because of sighting an enemy."
+	output OnNPCSeeEnemy(void) : "Fired when this NPC leaves their actbusy because of sighting an enemy."
 ]
 
 @PointClass base(BaseActBusy) iconsprite("editor-ficool2/ai_goal_actbusy_queue") = ai_goal_actbusy_queue : "AI Goal Act Busy Queue"
@@ -2809,7 +2817,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	input MoveQueueUp(void) : "Force the queue to move up, sending the front-most NPC out of the queue."
 
 	// Outputs
-	output OnQueueMoved(float) : "Fired when the queue moves. Outputs the number of NPCs left in the queue."
+	output OnQueueMoved(integer) : "Fired when the queue moves. Outputs the number of NPCs left in the queue."
 	output OnNPCStartedLeavingQueue(string) : "Fired when the NPC at the head of the queue starts to leave. The activator is the NPC, and the string is the name of the NPC."
 	output OnNPCLeftQueue(string) : "Fired when the NPC at the head of the queue leaves. The activator is the NPC, and the string is the name of the NPC."
 ]
@@ -2817,7 +2825,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 @PointClass base(Targetname) iconsprite("editor-ficool2/ai_changetarget")= ai_changetarget : "Change Target"
 [
 	target(target_destination) : "Target entity" : : "Name of entity whose target will be changed."
-	m_iszNewTarget(string) : "New Target"
+	m_iszNewTarget(target_destination) : "New Target" : : "New targetname for the targeted entity(s) to target."
 
 	// Inputs
 	input Kill( void ) : "Removes this entity from the world"
@@ -2840,7 +2848,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	]
 	SearchName(string) : "Name to search for"
 	NewHintGroup(string) : "New Hint Group"
-	Radius(string) : "Search Radius" : "0.0" : "Radius to search (0 for all of map)"
+	Radius(float) : "Search Radius" : "0.0" : "Radius to search (0 for all of map)"
 	hintlimiting(choices) : "Hint Limit Nav" : 0 : "Limits NPC to using specified hint group for navigation requests, does not limit local navigation." =
 	[
 		0 : "No"
@@ -2853,11 +2861,11 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 
 
-@PointClass base(Targetname) sphere(PlayerActorProximity) sphere(ActorTargetProximity) sphere(PlayerTargetProximity) iconsprite("editor-ficool2/ai_script_conditions") line(255 255 0, targetname, actor) line(255 255 255, targetname, target) = ai_script_conditions : "AI Script Conditions"
+@PointClass base(Targetname) sphere(PlayerActorProximity) sphere(ActorTargetProximity) sphere(PlayerTargetProximity) iconsprite("editor-ficool2/ai_script_conditions") line(255 255 0, targetname, Actor) line(255 255 255, targetname, target) = ai_script_conditions : "AI Script Conditions"
 [
 	Actor(target_destination) : "Actor" : : "NPC Target"
 
-	StartDisabled(choices) : "Start Disabled" : 1 =
+	StartDisabled(choices) : "Start Disabled" : 1 : "Should this entity be disabled on spawn?" =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -2895,8 +2903,8 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 		2 : "Don't care"
 	]
 
-	PlayerActorProximity(float) : "Player distance" : 0 : "The distance the player must/must not be to the actor. Negative values for NOT, 0 for ignore."
-	PlayerActorFOV(float) : "Player FOV for Actor " : 360 : "Specify angle of view cone in degrees. Negative value = NOT"
+	PlayerActorProximity(float) : "Player distance" : "0" : "The distance the player must/must not be to the actor. Negative values for NOT, 0 for ignore."
+	PlayerActorFOV(float) : "Player FOV for Actor " : "360" : "Specify angle of view cone in degrees. Negative value = NOT"
 	PlayerActorFOVTrueCone(choices ) : "Play FOV to Actor is a true view cone" : 0 : "Player's view cone is evaluated as a true cone, not pie slice " =
 	[
 		0 : "No - Tall pie slice"
@@ -2919,9 +2927,9 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 		2 : "Don't care"
 	]
 
-	ActorTargetProximity(float) : "Target distance" : 0 : "The distance the actor must/must not be to the Target. Negative values for NOT, 0 for ignore."
-	PlayerTargetProximity(float) : "Player distance from Target" : 0 : "The distance the player must/must not be to the Target. Negative values for NOT, 0 for ignore."
-	PlayerTargetFOV(float) : "Player FOV for Target" : 360 : "Specify angle of view cone in degrees. Negative value = NOT"
+	ActorTargetProximity(float) : "Target distance" : "0" : "The distance the actor must/must not be to the Target. Negative values for NOT, 0 for ignore."
+	PlayerTargetProximity(float) : "Player distance from Target" : "0" : "The distance the player must/must not be to the Target. Negative values for NOT, 0 for ignore."
+	PlayerTargetFOV(float) : "Player FOV for Target" : "360" : "Specify angle of view cone in degrees. Negative value = NOT"
 	PlayerTargetFOVTrueCone(choices ) : "Play FOV to Target is a true view cone" : 0 : "Player's view cone is evaluated as a true cone, not pie slice " =
 	[
 		0 : "No - Tall pie slice"
@@ -2975,10 +2983,10 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	// Outputs
 	output OnConditionsSatisfied(void) : "Fires when AI conditions satisfied"
 	output OnConditionsTimeout(void) : "Fires when AI conditions timed out"
-	output NoValidActor(void) : "Fires if/when there are no matching actors in the map."
+	output NoValidActors(void) : "Fires if/when there are no matching actors in the map."
 ]
 
-@PointClass base(BaseScripted, Angles, DXLevelChoice) studio("models/editor/scriptedsequence.mdl") sphere(m_flRadius) line(255 255 255, targetname, m_iszentity) = scripted_sequence :
+@PointClass base(BaseScripted, Angles, DXLevelChoice) studio("models/editor/scriptedsequence.mdl") sphere(m_flRadius) line(255 255 255, targetname, m_iszEntity) = scripted_sequence :
 	"Grabs an NPC and makes them play a specified set of animations. The NPC can be told to move to the scripted sequence position or can "+
 	"be told to play the script wherever they currently are. "+
 	"Multiple scripted sequences of the same name will frame-synchronize in the action animation once all the actors have moved to position. "+
@@ -3015,7 +3023,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 ]
 
 
-@PointClass base(Targetname) sphere(m_flRadius) color(255 0 255) iconsprite("editor/aiscripted_schedule") line(255 255 255, targetname, m_iszentity) line(255 255 255, targetname, m_iszentity, targetname, goalent) = aiscripted_schedule :
+@PointClass base(Targetname) sphere(m_flRadius) color(255 0 255) iconsprite("editor/aiscripted_schedule") line(255 255 255, targetname, m_iszentity) line(255 255 255, targetname, m_iszEntity, targetname, goalent) = aiscripted_schedule :
 	"Issues a command to an NPC without taking the NPC out of its AI. This does not seize control of the NPC as " +
 	"a scripted_sequence does"
 [
@@ -3030,9 +3038,9 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 	spawnflags(Flags) =
 	[
-		4 : "Repeatable" : 1
-		1024 : "Search Cyclically" : 0
-		2048 : "Don't Complain" : 0
+		4 : "[4] Repeatable (Otherwise, mark as unusable after firing)" : 1
+		1024 : "[1024] Search Cyclically (If found multiple entities, cycle through a list instead of random choice)" : 0
+		2048 : "[2048] Don't Complain (Suppresses some error messages)" : 0
 	]
 
 	forcestate(choices) : "AI state to set" : 0 =
@@ -3049,8 +3057,8 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 		1 : "Walk to Goal Entity"
 		2 : "Run to Goal Entity"
 		3 : "Set enemy to Goal Entity"
-		4 : "Walk Goal Path"
-		5 : "Run Goal Path"
+		4 : "Walk Goal Path (Make NPC walk along path made by path_tracks)"
+		5 : "Run Goal Path (Make NPC run along path made by path_tracks)"
 		6 : "Set enemy to Goal Entity AND Run to Goal Entity"
 	]
 
@@ -3066,6 +3074,8 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	// Inputs
 	input StartSchedule(void) : "Starts the scripted schedule. This will first locate an NPC that " +
 		"matches the given target, then tell the NPC to run the specified schedule."
+	input StopSchedule(void) : "Stops the scripted schedule if it is running. This will first locate an NPC that " +
+		"matches the given target, then tell the NPC to stop this schedule if it is running."
 ]
 
 @PointClass base(Targetname) iconsprite("editor-ficool2/ai_citizen_response_system") = ai_citizen_response_system :
@@ -3180,19 +3190,22 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 // Tanks
 //
 //-------------------------------------------------------------------------
-@BaseClass base(Targetname, Parentname, Origin, Angles, RenderFields, Global, Shadow) line(255 255 255, targetname, control_volume) sphere(maxrange) = BaseTank
+@BaseClass base(Targetname, Parentname, Origin, Angles, RenderFields, Global, Shadow) line(255 255 255, targetname, control_volume) sphere(maxRange) = BaseTank
 [
 	spawnflags(flags) =
 	[
-		1 : "Active" : 0
-		16: "Only Direct" : 0
-		32: "Controllable" : 0
-		64: "Damage Kick" : 0
-		1024: "NPC Controllable" : 0
-		2048: "NPC Set Controller" : 0
-		4096: "Allow friendlies to hit player" : 0
-		32768: "Non-solid." : 0
-		131072: "Perfect accuracy every 3rd shot at player" : 0
+		1 : "[1] Start Active (Sets if the tank is allowed to fire via inputs. Affects nothing else.)" : 0
+		16 : "[16] Only Direct (When firing via inputs, tank will only shoot target in LOS)" : 0
+		32: "[32] Controllable (Allows player control)" : 0
+		64: "[64] Damage Kick (Allows the tank to be damaged)" : 0
+		128: "Aim at a particular position" : 0
+		256: "[256] Aiming Assistance (Player Only)" : 0
+		1024: "[1024] NPC Controllable" : 0
+		2048: "[2048] NPC Set Controller (uninterruptible)" : 0
+		4096: "[4096] Allow friendlies to hit player" : 0
+		8192: "[8192] Ignore range when making viewcone checks" : 0
+		32768: "[32768] Non-solid." : 0
+		131072: "[131072] Perfect accuracy every 3rd shot at player" : 0
 	]
 
 	control_volume(target_destination) : "Control Volume" : "" : "Name of a trigger the specifies the volume in which a player must be to control this tank."
@@ -3200,27 +3213,27 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	// Mainly for use with 1009 team settings (game_team_master)
 	master(string) : "(Team) Master"
 
-	yawrate(string) : "Yaw rate" : "30"
-	yawrange(string) : "Yaw range" : "180"
-	yawtolerance(string) : "Yaw tolerance" : "15"
-	pitchrate(string) : "Pitch rate" : "0"
-	pitchrange(string) : "Pitch range" : "0"
-	pitchtolerance(string) : "Pitch tolerance" : "5"
-	barrel(string) : "Barrel Length" : "0"
-	barrely(string) : "Barrel Horizontal" : "0"
-	barrelz(string) : "Barrel Vertical" : "0"
-	spritesmoke(sprite) : "Smoke Sprite" : ""
-	spriteflash(sprite) : "Flash Sprite" : ""
-	spritescale(string) : "Sprite scale" : "1"
-	rotatestartsound(sound) : "Rotate Start Sound" : ""
-	rotatesound(sound) : "Rotate Loop Sound" : ""
-	rotatestopsound(sound) : "Rotate Stop Sound" : ""
-	firerate(string) : "Rate of Fire" : "1"
+	yawrate(string) : "Yaw rate" : "30" : "How fast tank can look left or right."
+	yawrange(string) : "Yaw range" : "180" : "How far tank can turn left or right."
+	yawtolerance(string) : "Yaw tolerance" : "15" : "Additional left-right range. If the gun tries to turn beyond Yaw range + Yaw tolerance, the gun will snap back to the maximum Yaw range."
+	pitchrate(string) : "Pitch rate" : "0" : "How fast tank can look up or down"
+	pitchrange(string) : "Pitch range" : "0" : "How far tank can look up or down"
+	pitchtolerance(string) : "Pitch tolerance" : "5" : "Additional up-down range. If the gun tries to turn beyond Pitch range + Pitch tolerance, the gun will snap back to the maximum Pitch range."
+	barrel(string) : "Barrel Length" : "0" : "Length of the tank barrel. If the target is closer than the barrel length, it won't aim at its target."
+	barrely(string) : "Barrel Horizontal" : "0" : "Position of the barrel, horizontally. Ignored if Gun Barrel Attachment is set."
+	barrelz(string) : "Barrel Vertical" : "0" : "Position of the barrel, vertically. Ignored if Gun Barrel Attachment is set."
+	spritesmoke(sprite) : "Smoke Sprite" : "" : "A specific sprite to use for the muzzle's smoke effect."
+	spriteflash(sprite) : "Flash Sprite" : "" : "A specific sprite to use for the muzzle's flash effect."
+	spritescale(string) : "Sprite scale" : "1" : "The scale for smoke and flash sprites."
+	rotatestartsound(sound) : "Rotate Start Sound" : : "Sound to play when tank starts to turn."
+	rotatesound(sound) : "Rotate Loop Sound" : : "Sound to play when tank is turning."
+	rotatestopsound(sound) : "Rotate Stop Sound" : : "Sound to play when tank stops turning."
+	firerate(string) : "Rate of Fire" : "1" : "Number of bullets to fire in a second."
 	bullet_damage(string) : "Damage Per Bullet" : "0" : "If set to 0, it'll use the base weapon bullet's damage."
 	bullet_damage_vs_player(string) : "Damage Per Bullet Vs Player" : "0" : "If set to 0, it'll use the Damage Per Bullet value."
 	persistence(string) : "Firing persistence" : "1" : "(Seconds) How long to keep firing at last known position after lose sight of target"
 	persistence2(string) : "Firing persistence2" : "0" : "(Seconds) After lost enemy and persistence time has passed, how long to occasionally fire at enemy's last known position"
-	firespread(choices) : "Bullet accuracy" : 0 =
+	firespread(choices) : "Bullet accuracy" : 0 : "How accurately the tank can fire." =
 	[
 		0: "Perfect Shot"
 		1: "Small cone"
@@ -3228,8 +3241,8 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 		3: "Large cone"
 		4: "Extra-large cone"
 	]
-	minRange(string) : "Minmum target range" : "0"
-	maxRange(string) : "Maximum target range" : "0"
+	minRange(string) : "Minimum target range" : "0" : "Minimum range at which the automated turret can see enemies. Not applicable for player controlled tanks."
+	maxRange(string) : "Maximum target range" : "0" : "Maximum range at which the automated turret can see enemies. Not applicable for player controlled tanks."
 	_minlight(string) : "Minimum light level"
 
 	gun_base_attach(string) : "Gun Base Attachment" : "" : "If Parent is specified, this is the attachment point on the parent to aim from."
@@ -3241,7 +3254,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 	ammo_count(integer) : "Ammunition Count" : -1 : "Only applies to player use. -1 = unlimited ammo."
 
-	LeadTarget(choices) : "Lead Target" : "No" =
+	LeadTarget(choices) : "Lead Target" : 0 : "Should this turret lead the target to try to hit it while it is moving? Not applicable for player controlled tanks." =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -3249,7 +3262,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 	npc_man_point(target_destination) : "NPC Man Point" : "" : "Point where NPC must stand to man this func_tank."
 	playergraceperiod(float) : "Post-NPC Attack Grace Period" : "0" : "If specified, NPC's manning this func_tank won't fire at the player, after firing at a non-player, for this amount of time."
-	ignoregraceupto(float) : "Ignore Grace Upto" : "768" : "The player grace period is ignored if the player's under this distance from the func_tank."
+	ignoregraceupto(float) : "Ignore Grace Up To" : "768" : "The player grace period is ignored if the player's under this distance from the func_tank."
 	playerlocktimebeforefire(float) : "Player Lock Time" : "0" : "The tank must have the player as a target for this amount of time before it's allowed to fire."
 
 	effecthandling(choices) : "Effect Handling" : 0 =
@@ -3266,10 +3279,10 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	input SetDamage(string) : "Set the Damage Per Bullet"
 	input SetTargetPosition(string) : "World position that I should aim at"
 	input SetTargetDir(vector) : "Direction to aim at."
-	input SetTargetEntityName(string) : "Name of entity I should follow/attack"
+	input SetTargetEntityName(target_destination) : "Name of entity I should follow/attack"
 	input SetTargetEntity(string) : "Entity I should follow/attack (output from other entity only)"
 	input ClearTargetEntity(void) : "Clear the entity I should be attacking."
-	input FindNPCToManTank(string) : "Find a nearby NPC to man this func_tank."
+	input FindNPCToManTank(target_destination) : "Find a nearby NPC to man this func_tank."
 	input StartFindingNPCs(void) : "Start searching for NPCs to man this func_tank."
 	input StopFindingNPCs(void) : "Stop searching for NPCs to man this func_tank."
 	input ForceNPCOff(void) : "Force the NPC manning this func_tank (if any) to leave."
@@ -3320,20 +3333,16 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 		"CombineHeavyCannon" : "Combine Auto Cannon"
 	]
 
-	spawnflags(flags) =
-	[
-		8192: "Ignore range when making viewcone checks" : 0
-		256 : "Aiming Assistance (Player Only)" : 0
-	]
+
 ]
 
 
-@SolidClass base(BaseTank) line(255 255 255, targetname, control_volume) line(255 255 255, targetname, TraceFilter) = func_tankpulselaser : "Brush Pulse Laser"
+@SolidClass base(BaseTank) line(255 255 255, targetname, control_volume) line(255 255 255, targetname, control_volume) = func_tankpulselaser : "Brush Pulse Laser"
 [
 	PulseSpeed(float) : "Pulse Speed" : 1000 : "How fast does pulse travel"
 	PulseColor(color255) : "Pulse Color" : "255 0 0" : "Color of the pulse"
 	PulseWidth(float) : "Pulse Width" : "20" : "Width of the pulse"
-	PulseLife(float) : "Pulse Life" : 2 : "(Seconds) How long the pulse lasts"
+	PulseLife(float) : "Pulse Life" : "2" : "(Seconds) How long the pulse lasts"
 	PulseLag(float) : "Pulse Lag" : "0.05" : "(Seconds) How far behind is pulse tail"
 	PulseFireSound(sound) : "Pulse Fire Sound" : "" : "Sound played when pulse fires"
 ]
@@ -3364,7 +3373,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 ]
 
 
-@SolidClass base(BaseTank) sphere(radius) = func_tankmortar : "Brush Mortar Turret"
+@SolidClass base(BaseTank) sphere(radius) = func_tankmortar : "Brush Mortar Turret aka the Combine Nexus Suppression Device"
 [
 	iMagnitude(Integer) : "Explosion Magnitude" : 100
 	firedelay(string) : "Shell travel time" : 2 : "How long after the turret fires before the shell impacts"
@@ -3382,15 +3391,15 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	barrel_volume(target_destination) : "Barrel Volume" : "" : "Name of a trigger the specifies the volume in which cannisters must be placed."
 ]
 
-@SolidClass base(BaseTank) = func_tank_combine_cannon : "Combine sentry cannon"
+@SolidClass base(BaseTank) = func_tank_combine_cannon : "Combine  Autocannon"
 [
 	ammotype(choices) : "Ammo type" : "" =
 	[
 		"" : "None"
 		"Pistol" : "Pistol"
 		"SMG1" : "SMG1"
-		"AR2" : "AR2"
-		"CombineHeavyCannon" : "Combine Heavy Cannon"
+		"AR2" : "AR2 (Pulse Rifle)"
+		"CombineHeavyCannon" : "Combine Autocannon"
 	]
 
 	input DisableHarrass(void) : "Disable the cannon tracking an unseen player"
@@ -3544,15 +3553,15 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 	spawnflags(flags) =
 	[
-		8192 : "Citadel recharger" : 0
-		16384 : "Kleiner's recharger" : 0
+		8192  : "[8192] Citadel recharger (Overcharges up to 200 power and gives health)" : 0
+		16384 : "[16384] Kleiner's recharger (Gives only 25 power)" : 0
 	]
 
 	// Inputs
 	input Recharge(void) : "Recharge to full"
 
 	// Outputs
-	output OutRemainingCharge(float) : "Remaining Charge."
+	output OutRemainingCharge(float) : "Outputs this charger's remaining juice while used."
 	output OnHalfEmpty(void) : "Half-Empty"
 	output OnEmpty(void) : "Empty"
 	output OnFull(void) : "Recharged to full."
@@ -3582,17 +3591,18 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 @PointClass base(Weapon) studio("models/weapons/w_crowbar.mdl") = weapon_crowbar : "Crowbar" []
 @PointClass base(Weapon) studio("models/weapons/w_stunbaton.mdl") = weapon_stunstick : "StunStick" []
 @PointClass base(Weapon) studio("models/weapons/w_pistol.mdl") = weapon_pistol : "Pistol" []
-@PointClass base(Weapon) studio("models/weapons/w_irifle.mdl") = weapon_ar2 : "Assault Rifle 2" []
-@PointClass base(Weapon) studio("models/weapons/w_rocket_launcher.mdl") = weapon_rpg : "Missile Launcher" []
+@PointClass base(Weapon) studio("models/weapons/w_irifle.mdl") = weapon_ar2 : "Pulse Rifle (AR2)" []
+@PointClass base(Weapon) studio("models/weapons/w_rocket_launcher.mdl") = weapon_rpg : "RPG Launcher" []
 @PointClass base(Weapon) studio("models/weapons/w_smg1.mdl") = weapon_smg1 : "SMG1" []
-@PointClass base(Weapon) studio("models/weapons/w_357.mdl") = weapon_357 : "357" []
+@PointClass base(Weapon) studio("models/weapons/w_357.mdl") = weapon_357 : ".357 (Magnum Revolver)" []
 @PointClass base(Weapon) studio("models/weapons/w_crossbow.mdl") = weapon_crossbow : "Crossbow" []
 @PointClass base(Weapon) studio("models/weapons/w_shotgun.mdl") = weapon_shotgun : "Shotgun" []
 @PointClass base(Weapon) studio("models/weapons/w_grenade.mdl") = weapon_frag : "Frag Grenade" []
+@PointClass base(Weapon) studio("models/weapons/w_slam.mdl") = weapon_slam : "S.L.A.M. (Tripmine)" []
 @PointClass base(Weapon) studio("models/weapons/w_physics.mdl") = weapon_physcannon : "Gravity Gun" []
-@PointClass base(Weapon) studio("models/weapons/w_bugbait.mdl") = weapon_bugbait: "Bug bait" []
-@PointClass base(Weapon) studio("models/weapons/w_alyx_gun.mdl") = weapon_alyxgun: "Alyx Gun" []
-@PointClass base(Weapon) studio("models/weapons/w_annabelle.mdl") = weapon_annabelle: "Annabelle (Grigori)" []
+@PointClass base(Weapon) studio("models/weapons/w_bugbait.mdl") = weapon_bugbait : "Bug Bait" []
+@PointClass base(Weapon) studio("models/weapons/w_alyx_gun.mdl") = weapon_alyxgun : "Alyx Gun" []
+@PointClass base(Weapon) studio("models/weapons/w_annabelle.mdl") = weapon_annabelle : "Annabelle (Grigori)" []
 
 
 @SolidClass base(Trigger) = trigger_rpgfire :
@@ -3617,13 +3627,13 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	]
 	filtername(filterclass) : "Filter Name" : : "Filter to use to see if activator triggers me. See filter_activator_name for more explanation."
 
-	SetGravityScale(float) : "Scale gravity of objects in the field." : "1.0"
+	SetGravityScale(float) : "Scale gravity of objects in the field." : "1.0" : "Multiplies the gravity experienced by objects in the field."
 	input SetGravityScale(float) : "Scale gravity of objects in the field."
 
-	SetAdditionalAirDensity(float) : "Additional air density for drag" : "0"
+	SetAdditionalAirDensity(float) : "Additional air density for drag" : "0" : "Air drag. Applies to both linear and angular velocity."
 	input SetAdditionalAirDensity(float) : "Additional air density for drag"
 
-	SetVelocityLimit(float) : "Max velocity in field (0 disables)" : "0.0"
+	SetVelocityLimit(float) : "Max velocity in field (0 disables)" : "0.0" : "Maximum velocity of objects in the field. Leave at 0 to not set a maximum."
 	input SetVelocityLimit(float) : "Max velocity in field."
 
 	SetVelocityLimitDelta(float) : "Max amount to reduce velocity per second when it exceeds the velocity limit (0 disables)" : "0.0"
@@ -3631,19 +3641,19 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 	input SetVelocityLimitTime(string) : "Accepts two arguments: the first is the new velocity limit, the second is the time it takes to ramp to that value"
 
-	SetVelocityScale(float) : "Velocity scale/drag" : "1.0"
+	SetVelocityScale(float) : "Velocity scale/drag" : "1.0" : "Multiplies the velocity of objects. Instead of using decimals, the velocity has to be scaled down with negative numbers."
 	input SetVelocityScale(float) : "Velocity scale/drag"
 
-	SetAngVelocityLimit(float) : "Max angular velocity in field (degrees/s, 0 disables)" : "0.0"
+	SetAngVelocityLimit(float) : "Max angular velocity in field (degrees/s, 0 disables)" : "0.0" : "How fast objects should be able to spin, in degrees per second. Leave at 0 to not set a maximum."
 	input SetAngVelocityLimit(float) : "Max angular velocity in field."
 
-	SetAngVelocityScale(float) : "Angular Velocity scale/drag" : "1.0"
+	SetAngVelocityScale(float) : "Angular Velocity scale/drag" : "1.0" : "Multiplies the angular velocity of objects. Instead of using decimals, the velocity has to be scaled down with negative numbers."
 	input SetAngVelocityScale(float) : "Angular Velocity scale/drag"
 
-	SetLinearForce(float) : "Linear force (0 disables)" : "0.0"
+	SetLinearForce(float) : "Linear force (0 disables)" : "0.0" : "If non-zero, objects will be pushed with this much force."
 	input SetLinearForce(float) : "Linear force (0 disables)"
 
-	SetLinearForceAngles(angle) : "Direction of linear force (Pitch Yaw Roll (Y Z X))" : "0 0 0"
+	SetLinearForceAngles(angle) : "Direction of linear force (Pitch Yaw Roll (Y Z X))" : "0 0 0" : "Which way to push things."
 //	input SetLinearForceAngles(angle) : "Direction of linear force (Pitch Yaw Roll (Y Z X))"
 
 	ParticleTrailMaterial(string) : "Particle Trail Material" : : "Name of a material to use for the particle trail, no name means no particle trail"
@@ -3667,9 +3677,9 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 	spawnflags(Flags) =
 	[
-		1: "Do not call antlions to position" : 0
-		2: "Don't activate on thrown bugbait splashes" : 0
-		4: "Don't activate on squeezed bugbait" : 0
+		1: "[1] Do not call antlions to position" : 0
+		2: "[2] Don't fire OnBaited for thrown bugbait." : 0
+		4: "[4] Don't fire OnBaited when bugbait is squeezed." : 0
 	]
 
 	radius(integer) : "Sensor Radius" : 512
@@ -3688,8 +3698,8 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 [
 	spawnflags(Flags) =
 	[
-		1: "Wait for retrigger" : 0
-		2: "Teleport to THIS path_corner" : 0
+		1: "[1] Wait for retrigger" : 0
+		2: "[2] Teleport to THIS path_corner" : 0
 	]
 	target(target_destination) : "Next stop target"
 	wait(integer) : "Wait here (secs)" : 0
@@ -3697,17 +3707,16 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	yaw_speed(integer) : "New Train rot. Speed" : 0
 
 	// Inputs
-	input SetNextPathCorner(string) : "Sets next pathcorner"
+	input SetNextPathCorner(target_destination) : "Sets next path_corner"
 
 	// Outputs
 	output OnPass(void) : "Fires when a path follower passes this point"
 ]
 
-@PointClass base(Targetname) line(255 255 255, targetname, target) color(255 0 0) = path_corner_crash : "Helicopter Crash Path_Corner"
+@PointClass base(path_corner) iconsprite("editor-ficool2/path_corner_crash") color(255 0 0)  line(255 255 255, targetname, target) = path_corner_crash : "Helicopter Crash Path_Corner"
 [
-	target(target_destination) : "Next stop target"
+//inherits from path_corner 
 ]
-
 
 //-------------------------------------------------------------------------
 //
@@ -3732,21 +3741,21 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 [
 	// Inputs
 	input Strip(void) : "Strip player's weapons"
-	input StripWeaponsAndSuit(void) : "Strip player's weapons and his suit"
+	input StripWeaponsAndSuit(void) : "Strip player's weapons and their suit"
 ]
 
 @PointClass base(Targetname) iconsprite("editor-ficool2/player_speedmod") = player_speedmod: "Speeds up or slows down player velocity over time (slow mo/fast forward)"
 [
 	spawnflags(Flags) =
 	[
-		1: "Suppress weapons" : 0
-		2: "Suppress HUD" : 0
-		4: "Suppress jump" : 0
-		8: "Suppress duck" : 0
-		16: "Suppress use" : 0
-		32: "Suppress sprint" : 0
-		64: "Suppress attack" : 0
-		128: "Suppress zoom" : 0
+		1: "[1] Suppress weapons (Hides and disables weapons. Glitchy when weapons are switched)" : 0
+		2: "[2] Suppress HUD (Also Disables weapon switching)" : 0
+		4: "[4] Suppress jump" : 0
+		8: "[8] Suppress duck" : 0
+		16: "[16] Suppress +USE" : 0
+		32: "[32] Suppress sprint" : 0
+		64: "[64] Suppress attack (If holding with Gravity Gun as speed is modified, they wont be able to drop)" : 0
+		128: "[128] Suppress zoom" : 0
 	]
 
 	// Inputs
@@ -3765,7 +3774,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 [
 	// Keys
-	SceneFile(scene) : "Scene file"
+	SceneFile(scene) : "Scene file" : : "The scene that will play when this entity is triggered."
 
 	// Links
 	target1(target_destination) : "Target 1"
@@ -3781,8 +3790,8 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	[
 		0: "Start immediately"
 		1: "Wait for actor to finish"
-		2: "Interrupt at next interrupt event"
-		3: "Cancel at next interrupt event"
+		2: "Interrupt at next interrupt event (Actor waits until good point to quit speaking, then goes back to previous)"
+		3: "Cancel at next interrupt event (Actor waits until good point to quit speaking, then forgets about previous)"
 	]
 
 	// Inputs
@@ -3826,7 +3835,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 ]
 
 @PointClass color(0 0 255) base(Targetname) iconsprite("editor/choreo_manager.vmt") = logic_scene_list_manager :
-	"Manages a list of logic_choreographed_scene entities. Store choreo scenes in them in order that they will be played by other inputs. Whenever a scene plays, the manager will remove all scenes before that one in the list. The name of another logic_scene_list_manager can be entered in a slot instead of an invididual scene, which will cause all scenes in that manager to be removed when a later scene in this list is played."
+	"Manages a list of logic_choreographed_scene entities. Store choreo scenes in them in order that they will be played by other inputs. Whenever a scene plays, the manager will remove all scenes before that one in the list. The name of another logic_scene_list_manager can be entered in a slot instead of an individual scene, which will cause all scenes in that manager to be removed when a later scene in this list is played."
 [
 	scene0(target_destination) : "Scene 1" : "" : "The name of a logic_choreographed_scene, or logic_scene_list_manager."
 	scene1(target_destination) : "Scene 2" : "" : "The name of a logic_choreographed_scene, or logic_scene_list_manager."
@@ -3872,19 +3881,23 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	soundtype(choices) : "Sound Type" : 0 : "The type of sound or smell will determine the reaction of NPCs that sense it." =
 	[
 		0: "Select one"
-		1: "Combat"
-		2: "World"
+		1: "Combat (Face sound. May stop actbusy/AI routines)"
+		2: "World (Gets attention of most NPCs)"
 		//4: "Player (Don't use)"
-		8: "Danger"
-		16: "Bullet Impact"
+		8: "Danger (Gets attention of most NPCs)"
+		16: "Bullet Impact (May stop actbusy/AI routines)"
 		32: "Carcass"
 		64: "Meat"
 		128: "Garbage"
-		256: "Thumper"
-		4096: "Move Away - Most NPCs will clear the radius of this sound when heard."
-		16384 : "Readiness - Low"
-		32768 : "Readiness - Medium"
-		65536 : "Readiness - High"
+		256: "Thumper (Distracts/Repels Antlions)"
+		512: "Bugbait (Attracts Antlions)"
+		1024: "Physics Danger (Scares Antlions, Combine)"
+		2048: "Sniper Danger (Only scares Sniper)"
+		4096: "Move Away (Most NPCs will clear radius)"
+		8192: "Player Vehicle (Alerts Hunters, Metrocops)"
+		16384 : "Readiness - Low (Allies relaxed)"
+		32768 : "Readiness - Medium (Allies alert)"
+		65536 : "Readiness - High (Allies agitated, ready to fight)"
 	]
 
 	soundcontext(choices) : "Additional sound context (optional)" : 0 : "Optional settings specifying such things as who can or cannot hear the sound." =
@@ -4466,7 +4479,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 	// Inputs
 	input StartCharge(float) : "Start charging the core over specified number of seconds."
-	input StartDischarge(void) : "Start discharging the core over specified number of seconds."
+	input StartDischarge(float) : "Start discharging the core over specified number of seconds."
 	input Stop(float) : "Stops the effect at any point."
 ]
 
@@ -4482,7 +4495,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 	// Inputs
 	input StartCharge(float) : "Start charging the effect over specified number of seconds."
-	input StartDischarge(void) : "Start discharging the effect over specified number of seconds."
+	input StartDischarge(float) : "Start discharging the effect over specified number of seconds."
 	input Stop(float) : "Stops the effect at any point."
 	input SetTargetEnt(target_destination) : "Sets the target entity for the effect."
 ]
@@ -4504,7 +4517,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 
 
 @PointClass base(BaseDriveableVehicle, Parentname) studioprop() = prop_vehicle_choreo_generic :
-	"Generic Choreo vehicle used for magical events."
+	"Generic Choreo vehicle used for scripted events."
 [
 	model(studio) : "World model" : "models/vehicles/prisoner_pod.mdl"
 	vehiclescript(string) : "Vehicle Script File" : "scripts/vehicles/choreo_vehicle.txt" : "A file in 'scripts/vehicles/' that defines how the vehicle behaves."
@@ -4514,7 +4527,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	input EnterVehicle(void) : "Forces the activator (or player) into the vehicle."
 	input EnterVehicleImmediate(void) : "Forces the activator (or player) into the vehicle without enter/exit animations."
 	input ExitVehicle(void) : "Boots the prisoner out of the vehicle."
-	input Viewlock(bool) : "Set true to prevent Gordon from looking around *at all*. Set false to let him look within limits."
+	input Viewlock(bool) : "Set true to prevent player from looking around *at all*. Set false to let them look within limits."
 	input SetAnimation(string) : "Force the prop to play an animation. The parameter should be the name of the animation."
 	input SetCanShoot(bool) : "Set if the driver can shoot their weapon."
 	input SetMaxPitch(float) : "Set max pitch for driver."
@@ -4526,9 +4539,16 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	output OnOpen(void) : "Fired when the vehicle is open enough to enter."
 	output OnClose(void) : "Fired when the vehicle too closed to enter."
 
-	ignoremoveparent(boolean) : "Ignore Move Parent on Exit" : 0 : "Should the player ignore this vehicle's move parent went performing exit checks."
-
-	ignoreplayer(boolean) : "Ignore Player collision" : 0 : "The player wont collide against this vehicle when moving around."
+	ignoremoveparent(choices) : "Ignore Move Parent on Exit" : 0 : "Should the player ignore this vehicle's move parent went performing exit checks." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]																					 
+	ignoreplayer(choices) : "Ignore Player collision" : 0 : "The player wont collide against this vehicle when moving around." =
+	[
+		0 : "No"
+		1 : "Yes"
+	]
 	playercanshoot(boolean) : "Can the player shoot" : 0 : "Lets the player shoot their weapon while in the vehicle"
 	useattachmenteyes(boolean) : "Use attachment eyes" : 0 : "Should the driver's view use the attachment's orientation and not blend in the player's look."
 ]
@@ -4536,7 +4556,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 @FilterClass base(BaseFilter) iconsprite("vizzys-icons/filter_combineball_type") = filter_combineball_type :
 	"A filter that filters by combine ball type."
 [
-	balltype(choices) : "Ball Type" : 1 =
+	balltype(choices) : "Ball Type" : 0 =
 	[
 		0 : "Not Thrown (in combine ball field, etc)"
 		2 : "Thrown/Launched by the player's Gravity Gun"
@@ -4552,7 +4572,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 	magnitude(integer) : "Magnitude" : 250 : "How strongly to push away from the center."
 
 
-	dissolvetype(choices) : "Dissolve Type" : "Energy" =
+	dissolvetype(choices) : "Dissolve Type" : 0 =
 	[
 		0 : "Energy"
 		1 : "Heavy electrical"
@@ -4616,7 +4636,7 @@ CanTakeDamageAndDie(Choices) : "Can take damage and die" : 0 : "If enabled, the 
 ]
 
 
-@PointClass base(BasePropPhysics) studioprop() sphere(fademindist) sphere(fademaxdist) studio("models/magnusson_device.mdl") = weapon_striderbuster :
+@PointClass base(BasePropPhysics) sphere(fademindist) sphere(fademaxdist) studio("models/magnusson_device.mdl") = weapon_striderbuster :
 	"Strider Buster"
 [
 	spawnflags(Flags) =

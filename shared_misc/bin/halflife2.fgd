@@ -95,13 +95,13 @@
 	input AnswerQuestionHello(integer) : "Respond to a hello called out by the !activator NPC. The parameter is the same random number used to pick the hello." //added by vizzys
 	input AnswerQuestion(integer) : "Respond to a question asked by the !activator NPC. The parameter is the same random number used to pick the hello." //added by vizzys
 	
-	AlwaysTransition(choices) : "Always transition" : "No" : "If yes, this NPC will always teleport to a Player Squad Transition Point if they're not within the trigger_transition volume." =
+	AlwaysTransition(choices) : "Always transition" : 0 : "If yes, this NPC will always teleport to a Player Squad Transition Point if they're not within the trigger_transition volume." =
 	[
 		0 : "No"
 		1 : "Yes"
 	]
 
-	DontPickupWeapons(choices) : "Prevent picking up weapons?" : "No" : "If yes, this NPC will NOT be allowed to pick up weapons they find on the ground." =
+	DontPickupWeapons(choices) : "Prevent picking up weapons?" : 0 : "If yes, this NPC will NOT be allowed to pick up weapons they find on the ground." =
 	[
 		0 : "No"
 		1 : "Yes"	
@@ -133,7 +133,7 @@
 
 @BaseClass = RappelNPC
 [
-	waitingtorappel(choices) : "Waiting to Rappel?" : "No" : "If yes, this NPC spawns suspended in air and awaits a BeginRappel input. It will then spawn a zipline and slide down. When it hits the ground, NPC will cut away the line and try to move forward a few feet to make room for the next NPC. The NPC will not attempt to clear its landing space if it cannot do so by taking a few steps forward" =
+	waitingtorappel(choices) : "Waiting to Rappel?" : 0 : "If yes, this NPC spawns suspended in air and awaits a BeginRappel input. It will then spawn a zipline and slide down. When it hits the ground, NPC will cut away the line and try to move forward a few feet to make room for the next NPC. The NPC will not attempt to clear its landing space if it cannot do so by taking a few steps forward" =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -175,13 +175,13 @@
 	minspeed(float) : "Min ball speed" : "300.0" : "The minimum speed of balls that fly in the spawner"
 	maxspeed(float) : "Max ball speed" : "600.0" : "The maximum speed of balls that fly in the spawner"
 	ballradius(float) : "Ball radius" : "12.0" : "The size of the sprite and the collision. This is restricted within 1-12 units."
-	balltype(choices) : "Ball Type" : "Combine Energy Ball 1" : "BUG: Does Nothing" =
+	balltype(choices) : "Ball Type" : 0 : "BUG: Does Nothing" =
 	[
 		0 : "Combine Energy Ball 1"
 		1 : "Combine Energy Ball 2"
 		2 : "Combine Energy Ball 3"
 	]
-	ballrespawntime(float) : "Ball Respawn Time" : "4.0f" : "The energy balls respawn time"
+	ballrespawntime(float) : "Ball Respawn Time" : "4.0" : "The energy balls respawn time"
 
 	input Enable(void) : "Enable spawning of combine balls"
 	input Disable(void) : "Disable spawning of combine balls"
@@ -201,7 +201,7 @@
 	// Inputs
 	input Explode(void) : "Explode"
 	input FadeAndRespawn(void) : "Fade And Respawn Ball" //added by vizzys
-	input Socketed(void) : "Episodic Only. Ball is 'Socketed' in place." //added by vizzys
+	input Socketed(void) : "Episodic Only. Ball is 'Socketed' in place then deleted." //added by vizzys
 	input SetLifetime(float) : "Set the lifetime of the ball to the given duration."
 	input AddLifetime(float) : "Add the given amount of additional lifetime."
 ]
@@ -209,7 +209,7 @@
 @SolidClass base(Trigger, Angles) = trigger_physics_trap :
 	"A volumetric trigger that disintegrates enemies"
 [
-	dissolvetype(choices) : "Dissolve Type" : "Energy" =
+	dissolvetype(choices) : "Dissolve Type" : 0 =
 	[
 		0 : "Energy"
 		1 : "Heavy electrical"
@@ -233,7 +233,7 @@
 @SolidClass base(Trigger) = trigger_weapon_strip :
 	"A volumetric trigger that strips combat characters of all weapons"
 [
-	KillWeapons(choices) : "Kill Weapons" : "No" =
+	KillWeapons(choices) : "Kill Weapons" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -327,7 +327,7 @@
 	input SetTargetEntity(target_destination) : "Sets the entity for the camera to track now, by name."
 	input SetAngry(void) : "Causes the camera to become angry as if it has seen something upsetting."
 	input SetIdle(void) : "Causes the camera to calm down if it is angry."
-	input SetRelationship(string) : "Changes this entity's relationship with another entity or class. Format: <entityname/classname> <D_HT/D_FR/D_LI/D_NU> <priority>"								
+	input SetRelationship(string) : "Changes this entity's relationship with another entity or class. Format: <entityname/classname> <D_HT/D_FR/D_LI/D_NU> <priority>"			
 	
 	output OnFoundPlayer(string) : "Fired when the player is spotted within the inner radius."
 	output OnFoundEnemy(void) : "Fired when a non-player enemy is spotted within the inner radius."
@@ -407,7 +407,7 @@
 		1024 : "[1024] No Light Sprite" : 0
 	]
 
-	skin(integer) : "Skin Number" : 0 : "Which skin to use for this turret. If a citizen turret, set to 0 to select randomly."
+	SkinNumber(integer) : "Skin Number" : 0 : "Which skin to use for this turret. If a citizen turret, set to 0 to select randomly."
 
 	// Inputs
 	input Toggle(void) : "Toggle - If open, close. If closed, open."
@@ -418,7 +418,7 @@
 	input CreateSprite(void) : "Creates the turret's light sprite if it was previously destroyed."
 	input DestroySprite(void) : "Destroys the turret's light sprite."
 	input SelfDestruct(void) : "Causes the turret to warn and then explode."
-	input SetRelationship(string) : "Changes this entity's relationship with another entity or class. Format: <entityname/classname> <D_HT/D_FR/D_LI/D_NU> <priority>"									
+	input SetRelationship(string) : "Changes this entity's relationship with another entity or class. Format: <entityname/classname> <D_HT/D_FR/D_LI/D_NU> <priority>"			
 
 	// Outputs
 	output OnDeploy(void) : "Turret is becoming active and dangerous."
@@ -500,7 +500,7 @@
 		131072 : "[131072] Use prop_physics collision rules (Let rollermine go through clip and NPC clip brushes)"	: 0
 	]
 
-	startburied(choices) : "Start Buried" : "No" =
+	startburied(choices) : "Start Buried" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -623,7 +623,7 @@
 [
 	model(studio) : "World model" : "models/props_combine/CombineThumper002.mdl"
 
-	dustscale(choices) : "Dust Scale" : "Small Thumper" =
+	dustscale(choices) : "Dust Scale" : 128 =
 	[
 		128 : "Small Thumper"
 		256 : "Large Thumper"
@@ -642,7 +642,7 @@
 [
 	model(studio) : "Model Override" : ""
 
-	startburrowed(choices) : "Start Burrowed" : "No" =
+	startburrowed(choices) : "Start Burrowed" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -658,13 +658,13 @@
 	radius(integer) : "Alert Radius" : 256
 	eludedist(integer) : "Distance until eluded" : 1024 : "Only available when Burrow When Eluded is flagged"
 	
-	ignorebugbait(choices) : "Ignore Bugbait" : "No" =
+	ignorebugbait(choices) : "Ignore Bugbait" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
 	]
 
-	unburroweffects(choices) : "Suppress unburrow effects" : "No" =
+	unburroweffects(choices) : "Suppress unburrow effects" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -674,7 +674,7 @@
 	input Burrow(void) : "Burrow into the ground"
 	input BurrowAway(void) : "Burrow into the ground and remove the antlion"
 	input FightToPosition(target_destination) : "Fight to reach the specified entity."
-	input StopFightToPosition(target_destination) : "Stop fighting to reach a position, if it currently is. The parameter is ignored."
+	input StopFightToPosition(void) : "Stop fighting to reach a position, if it currently is. The parameter is ignored."
 	input EnableJump(void) : "Allow non-navigational jumping"
 	input DisableJump(void) : "Disallow non-navigational jumping"
 	input IgnoreBugbait(void) : "Ignore bugbait"
@@ -693,25 +693,25 @@
 		131072 : "[131072] Use inside footsteps" : 0
 	]
 
-	startburrowed(choices) : "Start Burrowed" : "No" =
+	startburrowed(choices) : "Start Burrowed" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
 	]
 
-	allowbark(choices) : "Allow Bark (Antlion Summon)" : "No" =
+	allowbark(choices) : "Allow Bark (Antlion Summon)" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
 	]
 
-	cavernbreed(choices) : "Cavern Guard Model and Texture" : "No" =
+	cavernbreed(choices) : "Cavern Guard Model and Texture" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
 	]
 	
-	incavern(choices) : "Use inside-Cavern Behavior" : "No" =
+	incavern(choices) : "Use inside-Cavern Behavior" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -722,7 +722,7 @@
 	// Inputs
 	input Unburrow(void) : "Unburrow from the ground"
 	input SetShoveTarget(target_destination) : "Sets a shove target to attack"
-	input SetChargeTarget(target_destination) : "Sets a charge target to attack.  Parameters are the name of the entity to start at and the name of the entity to charge towards, separated by a space (i.e. start target)"
+	input SetChargeTarget(string) : "Sets a charge target to attack.  Parameters are the name of the entity to start at and the name of the entity to charge towards, separated by a space (i.e. start target)"
 	input ClearChargeTarget(void) : "Clear the charge target"
 	input SetCoverFromAttack(integer) : "Sets whether or not the creature will protect itself from attacks"
 	input Ragdoll(void) : "Causes the antlion guard to die, regardless of health"
@@ -770,7 +770,7 @@
 
 @BaseClass base(BaseNPC) = BaseHeadcrab
 [
-	startburrowed(choices) : "Start burrowed" : "No" =
+	startburrowed(choices) : "Start burrowed" : 0 =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -804,7 +804,7 @@
 
 @NPCClass base(BaseNPC) studio("models/Stalker.mdl") = npc_stalker : "Stalker"
 [
-	BeamPower(choices) : "Beam Power" : "Low" =
+	BeamPower(choices) : "Beam Power" : 0 =
 	[
 		0 : "Low (Red, 1 damage)"
 		1 : "Medium (Orange, 3 damage)"
@@ -830,7 +830,7 @@
 	// Unlike other NPCs level designers are allowed to set the health on bullseyes
 	health(Integer) : "Health" : 35
 
-	minangle(string) : "Minimum Angle" : "360" : "Angle from the bullseye required for bullseye to be a valid enemy"
+	minangle(float) : "Minimum Angle" : "360" : "Angle from the bullseye required for bullseye to be a valid enemy"
 	mindist(float) : "Minimum Distance" : "0" : "Distance from the bullseye required for bullseye to be a valid enemy"
 
 	autoaimradius(float) : "Autoaim Radius" : "0" : "Radius of autoaim influence. Use ent_autoaim <picker> to visualize."
@@ -1005,7 +1005,7 @@
 	]
 	ammoamount(integer) : "Amount of ammo to give" : 1
 
-	citizentype(choices) : "Type" : "Default" =
+	citizentype(choices) : "Type" : 0 =
 	[
 		0 : "Default"	 
 		1 : "Downtrodden (Clean, blue uniform)"
@@ -1014,7 +1014,7 @@
 		4 : "Unique (Set a particular model)"
 	]
 
-	expressiontype(choices) : "Expression Type" : "Random" =
+	expressiontype(choices) : "Expression Type" : 0 =
 	[
 		0 : "Random"
 		1 : "Scared"
@@ -1094,7 +1094,7 @@
 	output OnFollowOrder(void) : "Fires when ordered to follow player"
 	output OnStationOrder(void) : "Fires when ordered to a location by player"
 	output OnPlayerUse(void) : "Fires when a player +USEs the citizen"
-	output OnNavFailBlocked(void) : "Fires when this citizen's movement fails because they are blocked."
+	output OnNavFailBlocked(void) : "Fires when this Citizen's movement fails because they are blocked."
 	
 	output OnHealedNPC(void) : "Fires when this citizen heals a NPC."
 	output OnHealedPlayer(void) : "Fires when this citizen heals a player."
@@ -1238,7 +1238,7 @@
 ]
 
 
-@PointClass base(Parentname, BaseNPC) size( -4 -16 -16, 4 16 16 ) studio("models/weapons/w_rocket_launcher.mdl") sphere(maxrange) line(255 0 0, targetname, pathcornername) = npc_launcher : "Launcher"
+@PointClass base(Parentname, BaseNPC) size( -4 -16 -16, 4 16 16 ) studio("models/weapons/w_rocket_launcher.mdl") sphere(MaxRange) line(255 0 0, targetname, pathcornername) = npc_launcher : "Launcher"
 [
 
 	spawnflags(Flags) = 
@@ -1269,22 +1269,22 @@
 		0: "Off"
 		1: "On"
 	] 
-	LaunchDelay(integer) : "Launch Delay" : 8	    : "When ON, how long to wait between each launch"
-	LaunchSpeed(string) : "Launch Speed" : 200   : "Initial launch speed of missile (in up direction)"
+	LaunchDelay(integer) : "Launch Delay" : 8 : "When ON, how long to wait between each launch"
+	LaunchSpeed(float) : "Launch Speed" : "200" : "Initial launch speed of missile (in up direction)"
 	PathCornerName(target_destination) : "Path Corner Name" : "" : "Name of a path corner.  If set launches a path-following missile, rather than a homing missile"
-	HomingSpeed(string) : "Homing Speed" : 0	    : "Speed to reach when homing"
+	HomingSpeed(float) : "Homing Speed" : "0" : "Speed to reach when homing"
 	HomingStrength(integer) : "Homing Strength" : 10    : "How strong in homing effect (0-100)"
 	HomingDelay(string) : "Homing Delay" : 0 : "Number of seconds to delay before homing starts"
 	HomingRampUp(string) : "Homing Ramp Up" : "0.5" : "Number of seconds it takes to reach full homing strength after homing delay"
-	HomingDuration(string) : "Homing Duration" : 5     : "Number of seconds the homing effect lasts"
-	HomingRampDown(string) : "Homing Ramp Down" : "1.0" : "Number of seconds it takes homing effect to decay after homing duration"
+	HomingDuration(string) : "Homing Duration" : 5 : "Number of seconds the homing effect lasts"
+	HomingRampDown(float) : "Homing Ramp Down" : "1.0" : "Number of seconds it takes homing effect to decay after homing duration"
 	Gravity(string) : "Gravity" : "1.0" : "Scale for effect of gravity. (1.0 = normal gravity)"
 	MinRange(integer) : "Min Range" : 100   : "Minimum distance a target can be to be attacked"
 	MaxRange(integer) : "Max Range" : 2048  : "Maximum distance a target can be to be attacked"
-	SpinMagnitude(string) : "Spin Magnitude" : 0	    : "Strength of spin in missile trajectory"
-	SpinSpeed(string) : "Spin Speed" : 0     : "How fast does the spin rotate through 360"
+	SpinMagnitude(float) : "Spin Magnitude" : "0" : "Strength of spin in missile trajectory"
+	SpinSpeed(string) : "Spin Speed" : 0 : "How fast does the spin rotate through 360"
 	Damage(string) : "Damage" : 50    : "How much damage does each missile do"
-	DamageRadius(string) : "DamageRadius" : 200   : "How far away from impact does the missile do damage"
+	DamageRadius(string) : "DamageRadius" : 200 : "How far away from impact does the missile do damage"
 
 	// Outputs
 	output OnLaunch(void) : "Fires when missile is launched"
@@ -1389,7 +1389,7 @@
 	spawnrate(float) : "Spawn Rate (as percentage)" : "25" : "How dense the spore effect is. This percentage is not bound to 100, even values in the thousands are acceptable."
 ]
 
-@PointClass base(Targetname, Parentname, Targetname, EnableDisable) line(255 255 255, targetname, target) iconsprite("editor-ficool2/env_gunfire")  = env_gunfire : "Gunfire Effect"
+@PointClass base(Targetname, Parentname, EnableDisable) line(255 255 255, targetname, target) iconsprite("editor-ficool2/env_gunfire")  = env_gunfire : "Gunfire Effect"
 [
 	target(target_destination) : "Target" : "" : "Shoot at this target. REMEMBER - this is an effect only! It does not do damage!"
 
@@ -1441,7 +1441,7 @@
 	output OnFire(void) : "Fires for each bullet fired by this entity."
 ]
 
-@PointClass base(Targetname,Parentname,Angles,Shadow) sphere(DamageRadius) studio("models/props_combine/headcrabcannister01b.mdl") line(255 255 0, targetname, launchpositionname) = env_headcrabcanister : "Headcrab canister"
+@PointClass base(Targetname, Parentname, Angles, Shadow) sphere(DamageRadius) studio("models/props_combine/headcrabcannister01b.mdl") line(255 255 0, targetname, LaunchPositionName) = env_headcrabcanister : "Headcrab canister"
 [
 	spawnflags(Flags) = 
 	[
@@ -1590,8 +1590,8 @@
 	input Crouch(void) : "Crouch down."
 	input CrouchInstantly(void) : "Crouch instantly. This makes the Strider pop to a crouch. Do not do this where players can observe."
 	input Stand(void) : "Stand up from crouch."
-	input DisableCrouchWalk(void)
-	input EnableCrouchWalk(void)
+	input DisableCrouchWalk(void) : "Prevents the strider from crouch walking."
+	input EnableCrouchWalk(void) : "Allows the strider to crouch walk."
 	
 	input SetTargetPath(target_destination) : "Set a path for the strider to patrol. The strider will first move to the closest point on the path"
 	input ClearTargetPath(void) : "Clear the strider patrol path"
@@ -2106,7 +2106,8 @@
 	]
 	
 	// Inputs
-	input DisableSpotlight(void) : "DisableSpotlight"
+	input DisableSpotlight(void) : "Disable scanners spotlight effect"
+	input EnableSpotlight(void) : "Enable scanners spotlight effect"
 	input InspectTargetPhoto(target_destination) : "Tells the scanner to photograph the given entity, named by classname or by target name. !activator or !player works here also."
 	input InspectTargetSpotlight(target_destination) : "Tells the scanner to spotlight the given entity, named by classname or by target name. !activator or !player works here also."
 	input SetFlightSpeed(integer) : "Sets the flight speed of the scanner"
@@ -2310,8 +2311,6 @@
 	input VehiclePunted(void) : "If !caller is the vehicle Alyx is riding, she complains about being punted with the Gravity Gun. This is automatically fired by vehicles, but you could also do it manually." //added by vizzys
 	input OutsideTransition(void) : "If the player is in the Scout Car and Always Transition is enabled, Alyx teleports into its passenger seat, instead of a nearby hint node."  //added by vizzys
 
-	// Outputs
-	output OnPlayerUse(void) : "Fires when a player +USEs Alyx"
 ]
 
 @PointClass base(Targetname, EnableDisable) iconsprite("vizzys-icons/ai_goal_operator") = ai_goal_operator : "Indicates items in the world that some NPCs may operate upon"
@@ -2421,7 +2420,7 @@
 [
 	model(studio) : "Model"
 
-	hull_name(choices) : "Hull type" : "Human" =
+	hull_name(choices) : "Hull type" : "HUMAN_HULL" =
 	[
 		"HUMAN_HULL" : "Human"
 		"WIDE_HUMAN_HULL" : "Wide"
@@ -2477,7 +2476,7 @@
 	]
 
 	NPCType(npcclass) : "Class name of spawned NPC"
-	NPCTargetname(target_source) : "Childrens' Name"
+	NPCTargetname(string) : "Childrens' Name"
 	NPCSquadname(string) : "Childrens' Squad Name"
 	NPCHintGroup(string) : "Childrens' Hint Group"
 	relationship(string) : "Relationship" : : "Sets whether the spawned NPC likes or dislikes certain others. Format is: <string|targetname or classname> <string|disposition> <integer|rank>. Values for disposition are: D_HT (Hate), D_FR (Fear), D_LI (Like), D_NU, (Neutral)." //added by vizzys
@@ -2695,7 +2694,7 @@
 		1 : "Yes"
 	]
 
-	m_iszEntity(npcclass) : "Target NPC"
+	m_iszEntity(npcclass) : "Target NPC" : : "Targeted NPC Class."
 	m_flRadius(integer) : "Search Radius (0=everywhere)" : 0 : "Radius to search within for an NPC to use. 0 searches everywhere."
 
 	MoveSpeed(integer) : "Move Speed" : 5 : "How quickly should target move between scripted targets."
@@ -2735,7 +2734,7 @@
 	"AI Relationship - Sets relationships between groups of NPCs in the AI."
 [
 	subject(target_name_or_class) : "Subject(s)" : "" : "This is the NPC(s) whose disposition will change. May be a targetname or a classname."
-	target(target_name_or_class) : "Target(s)" : "" : "This is the NPC(s) about whom the Subject(s) will change their disposition. May be a tarGetname or a classname."
+	target(target_name_or_class) : "Target(s)" : "" : "This is the NPC(s) about whom the Subject(s) will change their disposition. May be a targetname or a classname."
 	disposition(choices) : "Disposition" : 3 : "Choose the way the Subject(s) should feel about the Target(s)" =
 	[
 		// These MUST match the enum in the code! (basecombatcharacter.h)
@@ -3083,8 +3082,8 @@
 	]
 
 	// Inputs
-	input Activate(void)
-	input Deactivate(void)
+	input Activate(void) : "Activate the battle line"
+	input Deactivate(void) : "Deactivate the battle line"
 ]
 
 @PointClass base(Targetname) iconsprite("editor/ai_goal_standoff.vmt") = ai_goal_standoff : "AI Goal Standoff"
@@ -3147,7 +3146,7 @@
 		1 : "Yes"
 	]
 	CustomMinTimeShots(float) : "Custom: Min time wait to shoot"	  : 2 : "Minimum duration of time after a burst of shooting before trying again"
-	CustomMaxTimeShots(float) : "Custom: Max time wait to shoot"	  : 4 : "Minimum duration of time after a burst of shooting before trying again"
+	CustomMaxTimeShots(float) : "Custom: Max time wait to shoot"	  : 4 : "Maximum duration of time after a burst of shooting before trying again"
 	CustomMinShots(integer) : "Custom: Min shots in a burst"	  : 1
 	CustomMaxShots(integer) : "Custom: Max shots in a burst"	  : 4
 	CustomOddsCover(integer) : "Custom: Odds cover on damage"	  : 25 : "If damaged, the chances react by taking immediate cover"
@@ -3196,7 +3195,7 @@
 		1 : "Yes"
 	]
 
-	urgent(choices) : "Urgent" : 0 : "If true, NPCs will consider movement to this rally point as Urgent Navigation.(ignoring prop_physics blockers, eventually teleporting)" =
+	urgent(choices) : "Urgent" : 0 : "If true, NPCs will consider movement to this rally point as Urgent Navigation. (ignoring prop_physics blockers, eventually teleporting)" =
 	[
 		0 : "No"
 		1 : "Yes"
@@ -3338,7 +3337,7 @@
 	input Activate( void ) : "Begin acting busy"
 	input Deactivate( void ) : "Cease acting busy"
 	input SetBusySearchRange( float ) : "Update the busy search range for all actors."
-	input ForceNPCToActBusy( target_destination ) : "Force an NPC to act busy. Takes parameters, separated by spaces: <Targetname> <hint node targetname> <optional:teleport> <optional:$customactivityorsequence> <maximum time to actbusy>. If no hint node targetname is specified, it'll search for a random one. If no max time is specified, it'll use the default. Specifying 0 as the max time will make the NPC act busy until disturbed. If the optional teleport parameter is specified, the NPC will teleport to the act busy point. A custom move animation can be specified by prepending $ to the name of it. i.e. $ACT_RUN will make the NPC Run. Sequence names can be used instead of activities."
+	input ForceNPCToActBusy( string ) : "Force an NPC to act busy. Takes parameters, separated by spaces: <Targetname> <hint node targetname> <optional:teleport> <optional:$customactivityorsequence> <maximum time to actbusy>. If no hint node targetname is specified, it'll search for a random one. If no max time is specified, it'll use the default. Specifying 0 as the max time will make the NPC act busy until disturbed. If the optional teleport parameter is specified, the NPC will teleport to the act busy point. A custom move animation can be specified by prepending $ to the name of it. i.e. $ACT_RUN will make the NPC Run. Sequence names can be used instead of activities."
 	input ForceThisNPCToActBusy( target_destination ) : "Forces the specified NPC to act busy. This is designed for when a NPC outputted from another entity has to act busy."
 	input ForceThisNPCToLeave( target_destination ) : "Forces the specified NPC to find a HINT_NPC_EXIT_POINT hintnode and vanish. This is designed for when a NPC outputted from another entity has to leave."
 	input ForceThisNPCToStopBusy( target_destination ) : "Forces the specified NPC to stop acting busy. This is useful when an ai_goal_actbusy controls several NPCs and you only want one of them to stop."
@@ -3477,9 +3476,9 @@
 		1 : "Classname"
 		2 : "Old Hint Group"
 	] 
-	SearchName(target_destination) : "Name to search for"
+	SearchName(string) : "Name to search for"
 	NewHintGroup(string) : "New Hint Group"
-	Radius(string) : "Search Radius" : "0.0" : "Radius to search (0 for all of map)"
+	Radius(float) : "Search Radius" : "0.0" : "Radius to search (0 for all of map)"
 	hintlimiting(choices) : "Hint Limit Nav" : 0 : "Limits NPC to using specified hint group for navigation requests, does not limit local navigation." =
 	[
 		0 : "No"
@@ -3497,7 +3496,7 @@
 
 
 
-@PointClass base(Targetname) sphere(PlayerActorProximity) sphere(ActorTargetProximity) sphere(PlayerTargetProximity) iconsprite("editor-ficool2/ai_script_conditions") line(255 255 0, targetname, actor) line(255 255 255, targetname, target) = ai_script_conditions : "AI Script Conditions"
+@PointClass base(Targetname) sphere(PlayerActorProximity) sphere(ActorTargetProximity) sphere(PlayerTargetProximity) iconsprite("editor-ficool2/ai_script_conditions") line(255 255 0, targetname, Actor) line(255 255 255, targetname, target) = ai_script_conditions : "AI Script Conditions"
 [
 	Actor(target_destination) : "Actor" : : "NPC Target"
 	
@@ -3625,7 +3624,7 @@
 	output NoValidActors(void) : "Fires if/when there are no matching actors in the map."
 ]
 
-@PointClass base(BaseScripted, Angles, DXLevelChoice) studio("models/editor/scriptedsequence.mdl") sphere(m_flRadius) line(255 255 255, targetname, m_iszentity) = scripted_sequence :
+@PointClass base(BaseScripted, Angles, DXLevelChoice) studio("models/editor/scriptedsequence.mdl") sphere(m_flRadius) line(255 255 255, targetname, m_iszEntity) = scripted_sequence :
 	"Grabs an NPC and makes them play a specified set of animations. The NPC can be told to move to the scripted sequence position or can "+
 	"be told to play the script wherever they currently are. "+
 	"Multiple scripted sequences of the same name will frame-synchronize in the action animation once all the actors have moved to position. "+
@@ -3665,7 +3664,7 @@
 
 
 // line(255 0 255, targetname, goalent)
-@PointClass base(Targetname) sphere(m_flRadius) color(255 0 255) iconsprite("editor/aiscripted_schedule") line(255 255 255, targetname, m_iszentity) line(255 255 255, targetname, m_iszentity, targetname, goalent) = aiscripted_schedule :
+@PointClass base(Targetname) sphere(m_flRadius) color(255 0 255) iconsprite("editor/aiscripted_schedule") line(255 255 255, targetname, m_iszentity) line(255 255 255, targetname, m_iszEntity, targetname, goalent) = aiscripted_schedule :
 	"Issues a command to an NPC without taking the NPC out of its AI. This does not seize control of the NPC as " +
 	"a scripted_sequence does" 
 [
@@ -3869,7 +3868,7 @@
 	input DefaultCitizenType(integer) : "Sets the default citizen type."
 	input SetPlayerSquadAutosummon(bool) : "Sets player squad autosummon."
 	input SetLegacyFlashlight(bool) : "Sets legacy flashlight."
-	input SetStunstickPickupBehavior(bool) : "Sets stunstick pickup behavior."
+	input SetStunstickPickupBehavior(integer) : "Sets stunstick pickup behavior."
 	input SetAllowSPRespawn(bool) : "Sets SP respawning."
 ]
 
@@ -3915,14 +3914,15 @@
 // Tanks
 //
 //-------------------------------------------------------------------------
-@BaseClass base(Targetname, Parentname, Origin, Angles, RenderFields, Global, Shadow) line(255 255 255, targetname, control_volume) sphere(maxrange) = BaseTank
+@BaseClass base(Targetname, Parentname, Origin, Angles, RenderFields, Global, Shadow) line(255 255 255, targetname, control_volume) sphere(maxRange) = BaseTank
 [
 	spawnflags(flags) =
 	[
 		1 : "[1] Start Active (Sets if the tank is allowed to fire via inputs. Affects nothing else.)" : 1
-		16 : "[16] Only Direct (When firing via inputs, tank will only shoot target if visible to the tank)" : 0
+		16 : "[16] Only Direct (When firing via inputs, tank will only shoot target in LOS)" : 0
 		32 : "[32] Controllable (Allows player control)" : 1
 		64 : "[64] Damage Kick (Allows the tank to be damaged)" : 0
+		128: "Aim at a particular position" : 0
 		256 : "[256] Aiming Assistance (Player Only)" : 0
 	    1024 : "[1024] NPC Controllable" : 0
         2048 : "[2048] NPC Set Controller (uninterruptible)" : 0
@@ -3941,7 +3941,7 @@
 	yawrange(string) : "Yaw range" : "180" : "How far tank can turn left or right."
 	yawtolerance(string) : "Yaw tolerance" : "15" : "Additional left-right range. If the gun tries to turn beyond Yaw range + Yaw tolerance, the gun will snap back to the maximum Yaw range."
 	pitchrate(string) : "Pitch rate" : "0" : "How fast tank can look up or down"
-	pitchrange(string) : "Pitch range" : "0" : "How fast tank can look up or down"
+	pitchrange(string) : "Pitch range" : "0" : "How far tank can look up or down"
 	pitchtolerance(string) : "Pitch tolerance" : "5" : "Additional up-down range. If the gun tries to turn beyond Pitch range + Pitch tolerance, the gun will snap back to the maximum Pitch range."
 	barrel(string) : "Barrel Length" : "0" : "Length of the tank barrel. If the target is closer than the barrel length, it won't aim at its target."
 	barrely(string) : "Barrel Horizontal" : "0" : "Position of the barrel, horizontally. Ignored if Gun Barrel Attachment is set."
@@ -3986,7 +3986,7 @@
 
 	npc_man_point(target_destination) : "NPC Man Point" : "" : "Point where NPC must stand to man this func_tank."
 	playergraceperiod(float) : "Post-NPC Attack Grace Period" : "0" : "If specified, NPC's manning this func_tank won't fire at the player, after firing at a non-player, for this amount of time."
-	ignoregraceupto(float) : "Ignore Grace Upto" : "768" : "The player grace period is ignored if the player's under this distance from the func_tank."
+	ignoregraceupto(float) : "Ignore Grace Up To" : "768" : "The player grace period is ignored if the player's under this distance from the func_tank."
 	playerlocktimebeforefire(float) : "Player Lock Time" : "0" : "The tank must have the player as a target for this amount of time before it's allowed to fire."
 	
 	ShouldFindNPCs(choices) : "Automatically search for NPCs" : 1 : "If controllable by NPCs, sets whether we should automatically search for NPCs to use this func_tank or just wait for the player to set it. Identical to StartFindingNPCs and StopFindingNPCs." =
@@ -4090,7 +4090,7 @@
 ]
 
 
-@SolidClass base(BaseTank) line(255 255 255, targetname, control_volume) line(255 255 255, targetname, TraceFilter) = func_tankpulselaser : "Brush Pulse Laser" 
+@SolidClass base(BaseTank) line(255 255 255, targetname, control_volume) line(255 255 255, targetname, control_volume) = func_tankpulselaser : "Brush Pulse Laser" 
 [
 	PulseSpeed(float) : "Pulse Speed" : 1000 : "How fast does pulse travel"
 	PulseColor(color255) : "Pulse Color" : "255 0 0" : "Color of the pulse"
@@ -4233,7 +4233,7 @@
 	fademindist(float) : "Start Fade Dist/Pixels" : -1 : "Distance at which the prop starts to fade (<0 = use fademaxdist). If 'Screen Space Fade' is selected, this represents the number of pixels wide covered by the prop when it starts to fade."
 	fademaxdist(float) : "End Fade Dist/Pixels" : 0 : "Maximum distance at which the prop is visible (0 = don't fade out). If 'Screen Space Fade' is selected, this represents the *minimum* number of pixels wide covered by the prop when it fades."
 	fadescale(float) : "Fade Scale" : 1 : "If you specify a fade in the worldspawn, or if the engine is running under dx7, then the engine will forcibly fade out props even if fademindist/fademaxdist isn't specified." +
-												 " This scale factor gives you some control over the fade. Using 0 here turns off the forcible fades." +
+	"This scale factor gives you some control over the fade. Using 0 here turns off the forcible fades." 
 
 	spawnflags(Flags) =
 	[
@@ -4439,8 +4439,8 @@
 	
 	model(studio) : "Model" : "models/props_combine/health_charger001.mdl"
 	
-	Charge(integer) : "Juice" : 0 : "Overrides the amount of suit power this charger contains. Use 0 for the default charge, which is usually the maximum juice. Use -1 if you want the charger to start empty."
-	MaxCharge(integer) : "Max Juice" : 0 : "Overrides the maximum suit power this charger contains. Use 0 for the default charge, 75."
+	Charge(integer) : "Juice" : 0 : "Overrides the amount of health power this charger contains. Use 0 for the default charge, which is usually the maximum juice. Use -1 if you want the charger to start empty."
+	MaxCharge(integer) : "Max Juice" : 0 : "Overrides the maximum health power this charger contains. Use 0 for the default charge, 75."
 	SetIncrementValue(integer) : "Increment Health" : 0 : "How much charge should be given each 'increment', or each tenth-of-a-second interval in which the player is given health while using this charger. Juice is also decreased accordingly. Use 0 for the default increment, 1."
 	
 	// Inputs
@@ -4476,10 +4476,9 @@
 
 	// Inputs
 	input Recharge(void) : "Recharge to full"
-	input SetCharge(integer) : "Sets the *maximum* charge, refilling the charger in the process."
+	input SetCharge(float) : "Sets the *maximum* charge, refilling the charger in the process."
 	input SetChargeNoMax(float) : "Sets the charger's current juice without doing anything with the maximum."
 	input SetIncrementValue(integer) : "Sets the charger's increment value."
-	input SetCharge(float) : "Set charge and total charge to a specific amount." //added by vizzys
 
 	// Outputs
 	output OutRemainingCharge(float) : "Outputs this charger's remaining juice while used."
@@ -4533,7 +4532,7 @@
 	fademindist(float) : "Start Fade Dist/Pixels" : "-1" : "Distance at which the prop starts to fade (<0 = use fademaxdist). If 'Screen Space Fade' is selected, this represents the number of pixels wide covered by the prop when it starts to fade."
 	fademaxdist(float) : "End Fade Dist/Pixels" : "0" : "Maximum distance at which the prop is visible (0 = don't fade out). If 'Screen Space Fade' is selected, this represents the *minimum* number of pixels wide covered by the prop when it fades."
 	fadescale(float) : "Fade Scale" : "1" : "If you specify a fade in the worldspawn, or if the engine is running under dx7, then the engine will forcibly fade out props even if fademindist/fademaxdist isn't specified." +
-												 " This scale factor gives you some control over the fade. Using 0 here turns off the forcible fades." +
+	"This scale factor gives you some control over the fade. Using 0 here turns off the forcible fades." 
 ]
 
 @PointClass base(Weapon) studioprop("models/weapons/w_crowbar.mdl") sphere(fademindist) sphere(fademaxdist) = weapon_crowbar : "Crowbar" []
@@ -4631,6 +4630,7 @@
 	input SetLinearForce(float) : "Linear force (0 disables)"
 
 	SetLinearForceAngles(angle) : "Direction of linear force (Pitch Yaw Roll (Y Z X))" : "0 0 0" : "Which way to push things."
+	input SetLinearForceAngles(angle) : "Direction of linear force (Pitch Yaw Roll (Y Z X))"
 
 	ParticleTrailMaterial(string) : "Particle Trail Material" : : "Name of a material to use for the particle trail, no name means no particle trail"
 	ParticleTrailLifetime(float) : "Particle Trail Lifetime" : 4 : "Lifetime of the particles to emit"
@@ -5828,7 +5828,7 @@
 	"Generic Choreo vehicle used for scripted events."
 [
 	model(studio) : "World model" : "models/vehicles/prisoner_pod.mdl"
-	vehiclescript(string) : "Vehicle Script File" : "scripts/vehicles/choreo_vehicle.txt"
+	vehiclescript(string) : "Vehicle Script File" : "scripts/vehicles/choreo_vehicle.txt" : "A file in 'scripts/vehicles/' that defines how the vehicle behaves."
 	
 	input Open(void) : "Plays the vehicle's open animation and unlocks the vehicle for entry or exit."
 	input Close(void) : "Plays the vehicle's close animation and locks the vehicle for entry or exit."

@@ -454,7 +454,7 @@
 	pressuredelay(float) : "Pressure Delay" : 0 : "Delay, in seconds, after 'broken' by pressure before breaking apart (allows for sound to play before breaking apart)."
 ]
 
-@BaseClass base(Breakable, DamageFilter) = BreakableProp
+@BaseClass base(Breakable) = BreakableProp
 [
 	spawnflags(flags) =
 	[
@@ -691,7 +691,7 @@
 [
 	// Inputs
 	input TurnOn(void) : "Turn the light on."
-	input TurnOff(void) : "The the light off."
+	input TurnOff(void) : "Turn the light off."
 	input Toggle(void) : "Toggle the light's current state."
 	input SetPattern(string) : "Set a custom pattern of light brightness for this light. Pattern format is a string of characters, where 'a' is total darkness, 'z' fully bright. i.e. 'aaggnnttzz' would be a steppy fade in from dark to light."
 	input FadeToPattern(string) : "Fades from first value in old pattern, to first value in the new given pattern. Pattern format is a string of characters, where 'a' is total darkness, 'z' fully bright. i.e. 'aaggnnttzz' would be a steppy fade in from dark to light."
@@ -909,8 +909,8 @@
 	"sky_borealis01" : "sky_borealis01"
 	"sky_wasteland02" : "sky_wasteland02"
 	"de_cobble_hdr" : "de_cobble_hdr"
-	"militia_hdr " : "militia_hdr"
-	"sky_dust " : "sky_dust"
+	"militia_hdr" : "militia_hdr"
+	"sky_dust" : "sky_dust"
 	"train" : "train"
 	"painted" : "painted"
 	]
@@ -2076,7 +2076,7 @@
 	TextureScroll(integer) : "Texture Scroll Rate (0-100)" : 35 : "Rate at which the beam texture should scroll along the beam."
 	framestart(integer) : "Starting Frame" : 0 : "The frame to start the beam texture on."
 	damage(float) : "Damage / second" : "100" : "How much damage this laser does. per second. to things it hits."
-	dissolvetype(choices) : "Dissolve Type" : "None" =
+	dissolvetype(choices) : "Dissolve Type" : -1 =
 	[
 		-1 : "None"
 		0 : "Energy"
@@ -3216,7 +3216,6 @@
 	_ambient(color255) : "Ambient Color and Brightness" : "255 255 255 20" : "The ambient color of the map, in the shadows/caves where there is no direct sunlight. Last number is the brightness."
 	_ambientHDR(color255) : "Ambient Color and Brightness (HDR)" : "-1 -1 -1 1" : "Color and Brightness for HDR map compiles. Leave as '-1 -1 -1 1' to use the SDR values."
 	_AmbientScaleHDR(float) : "HDR Ambient Brightness Scale" : "1" : "Amount to scale the ambient light by when compiling for hdr."
-	pitch(integer) : "Pitch" : 0 : "The downward pitch of the light from the sun. 0 is horizontal, -90 is straight down."
 	SunSpreadAngle(float) : "Sun Spread Angle" : 0 : "The angular extent of the sun for casting soft shadows. Higher numbers are more diffuse. 5 is a good starting value."
 
 	targetname(target_source) : "Name (Read notes)" : : "The name that other entities refer to this entity by. Setting this will allow scripts to control this entity, but will also substantially increase filesize of the map."
@@ -3287,8 +3286,8 @@
 	input spotlight_radius(float) : "Set the radius of the spotlight at the end point."
 	input style(integer) : "Change the lightstyle (see Appearance field for possible values)."
 
-	input TurnOn(void) : "Turn the light off."
-	input TurnOff(void) : "Turn the light on."
+	input TurnOn(void) : "Turn the light on."
+	input TurnOff(void) : "Turn the light off."
 	input Toggle(void) : "Toggle the light on/off."
 ]
 
@@ -3859,8 +3858,8 @@
 		16384: "[16384] Non solid": 0
 	]
 	_minlight(float) : "Minimum Light Level" : : "The minimum level of ambient light that hits this brush."
-	startposition(float) : "Start Position" : 0 : "Position when spawned. The value is a range between 0.0 and 1.0, where 0 is the unrotated position and 1 is the rotated position + 'Distance'."
-	startdirection(choices) : "Start Direction" : "Forward" =
+	startposition(float) : "Start Position" : "0" : "Position when spawned. The value is a range between 0.0 and 1.0, where 0 is the unrotated position and 1 is the rotated position + 'Distance'."
+	startdirection(choices) : "Start Direction" : -1 =
 	[
 		-1 : "Forward"		 // Reverses upon USE, so are
 		1 : "Backward"	 // reversed here.
@@ -4940,7 +4939,7 @@
 
 @BaseClass base(Targetname) = BaseFilter
 [
-	Negated(choices) : "Filter mode" : "Allow entities that match criteria" : "If set to Allow, only entities who match the criteria will pass the filter. "+
+	Negated(choices) : "Filter mode" : 0 : "If set to Allow, only entities who match the criteria will pass the filter. "+
 		"If set to Disallow, only entities who do NOT match the criteria will pass the filter." =
 	[
 		0 : "Allow entities that match criteria"
@@ -5032,7 +5031,6 @@
 		4 : "[4] SLASH"
 		5 : "[5] Sharp physics objects (Crush+Slash)" //added by vizzys
 		8 : "[8] BURN"
-		16 : "[16] FREEZE" // This does not appear to exist.
 		16 : "[16] VEHICLE (ran over)"
 		32 : "[32] FALL"
 		64 : "[64] BLAST"
@@ -5463,7 +5461,7 @@
 	input SetSpringDamping(float) : "Set the Spring Damping."
 ]
 
-@PointClass halfgridsnap base(TwoObjectPhysics)  iconsprite("editor-ficool2/phys_hinge") base(TwoObjectPhysics)
+@PointClass halfgridsnap base(TwoObjectPhysics)  iconsprite("editor-ficool2/phys_hinge")
 	line(128 128 128, targetname, attach1) 
 	line(128 128 128, targetname, attach2) 
 	line(128 128 128, targetname, attach1, targetname, attach2) 
@@ -5502,9 +5500,7 @@
 	= phys_ballsocket :
 	"A constraint that keeps the position of two objects fixed, relative to the constraint's origin. It does not affect rotation."
 [
-	spawnflags(flags) =
-	[
-	]
+
 ]
 
 @PointClass base(TwoObjectPhysics) studio("models/editor/axis_helper_thick.mdl") 
